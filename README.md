@@ -1,6 +1,8 @@
 # Dify_salong
 
-基于 Dify 搭建航空制造场景智能知识库问答工作流的技术沙龙实施与复现记录仓库。
+Dify 技术沙龙的实施与复现记录。入门课使用虚构的校园图书馆借阅指南，演示知识库、Chatflow 与引用验收。仓库同时保留原航空制造场景的研究方案。
+
+**课堂材料**　[离线播放包](materials/Dify技术沙龙-Slidev本地播放包.zip) · [Slidev 源稿与启动说明](materials/slidev/README.md) · [逐页大纲](materials/Dify技术沙龙逐页Slides大纲.md) · [借阅指南实验文件](materials/slidev/public/library/)
 
 GitHub 仓库：[xupengfeng/Dify_salong](https://github.com/xupengfeng/Dify_salong)（公开仓库，默认分支 `main`）。
 

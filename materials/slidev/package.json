@@ -1,0 +1,16 @@
+{
+  "name": "dify-salon",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "slidev slides.md --open",
+    "build": "slidev build slides.md",
+    "play": "node play.mjs"
+  },
+  "dependencies": {
+    "@slidev/cli": "52.14.2",
+    "@slidev/theme-default": "0.25.0",
+    "roughjs": "4.6.6",
+    "vue": "^3.5.0"
+  }
+}
