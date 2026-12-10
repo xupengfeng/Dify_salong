@@ -1,9 +1,9 @@
 import rough from 'roughjs'
 
 // All coordinates are in slide units. Text stays in a separate, crisp SVG layer.
-const ink = '#293d51'
-const blue = '#1559a8'
-const wash = '#bed6f0'
+const ink = '#171923'
+const blue = '#0033ff'
+const wash = '#c6d1ff'
 
 export function sketchDiagram(kind) {
   const pen = rough.generator({ options: { roughness: 1.15, bowing: 1.25, strokeWidth: 1.7, stroke: ink } })
@@ -29,7 +29,7 @@ export function sketchDiagram(kind) {
 
   function frame(x, y, w, h, emph = false) {
     draw(pen.rectangle(x, y, w, h, options({
-      stroke: emph ? blue : ink, fill: emph ? wash : '#dfe8f1',
+      stroke: emph ? blue : ink, fill: emph ? wash : '#e0e3ed',
       fillStyle: 'hachure', hachureGap: emph ? 8 : 15, fillWeight: emph ? .85 : .5,
     })))
   }
@@ -140,22 +140,22 @@ export function sketchDiagram(kind) {
     case 'diagnosis':
       height = 150
       description = '从回答、召回、切分倒查到原文，定位最早出现偏差的环节。'
-      sequence([['回答','上下文与回答约束'],['召回','改写、模式与阈值'],['切分','表头继承与切分边界'],['原文','资料是否收录条款']])
-      text(450,135,'沿同一次运行往回看：正确片段是否进了模型？原表条件是否留在片段里？',18,450)
+      sequence([['回答','上下文与回答约束'],['召回','改写、模式与阈值'],['切分','表头继承与切分边界'],['原文','原文的条款覆盖范围']])
+      text(450,135,'排查顺序：回答上下文 → 召回片段 → 分段边界 → 源文档',18,450)
       break
     case 'case':
       height = 145
       description = '迁移练习：查询会议室制度、实时空闲状态和办理预约。'
       frame(21,13,855,117)
       text(48,44,'迁移练习  /  校园服务',16,550,blue,'start')
-      text(48,81,'明天下午能预约哪间会议室？',28,650,ink,'start')
+      text(48,81,'会议室预约：制度、实时状态与办理权限',28,650,ink,'start')
       text(48,111,'预约规定可以从制度中检索；实时占用与实际预订需要日历系统。',19,450,ink,'start')
       break
     case 'delivery':
       height = 150
       description = '交付可演示的应用与一页设计，包含正例和反例。'
-      node(16,16,423,111,'现场演示','指出检索节点，从用户端打开依据。',true)
-      node(465,16,419,111,'带走一页设计','写清用户、资料范围以及一正一反两道题。')
+      node(16,16,423,111,'现场演示','检索节点、用户回复与原文引用。',true)
+      node(465,16,419,111,'一页设计说明','使用者、资料范围、正例与反例。')
       break
     default: throw new Error('Unknown teaching diagram: ' + kind)
   }

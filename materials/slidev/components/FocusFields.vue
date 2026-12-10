@@ -40,7 +40,7 @@ const regions = computed(() => {
             <svg :width="r.cropWidth" :height="r.cropHeight" overflow="hidden">
               <image :href="image" :x="-r.left" :y="-r.top" :width="reference.size[0]" :height="reference.size[1]" />
               <rect :x="r.x-r.left" :y="r.y-r.top" :width="r.w" :height="r.h" rx="2"
-                    fill="none" stroke="#0067fd" stroke-width="2" vector-effect="non-scaling-stroke" />
+                    fill="none" stroke="var(--accent)" stroke-width="2" vector-effect="non-scaling-stroke" />
             </svg>
           </svg>
         </div>
