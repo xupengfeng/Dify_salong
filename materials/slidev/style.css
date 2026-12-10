@@ -55,6 +55,9 @@
 .cover-mark { position:absolute; top:34px; right:45px; width:154px; }
 .salon.mode-cover h1 { color:white; font-size:56px; line-height:1.15; letter-spacing:-.035em; max-width:650px; margin:63px 0 16px; text-wrap:balance; }
 .salon.mode-cover h1 span { display:block; }
+.cover-product { align-self:flex-start; margin-top:49px; padding:8px 13px; background:#fff; border-radius:3px; }
+.cover-product img { display:block; width:62px; height:auto; }
+.salon.mode-cover .cover-product + h1 { margin-top:18px; }
 .salon.mode-cover main { display:flex; flex-direction:column; justify-content:space-between; align-items:start; gap:10px; }
 .salon.mode-cover .lesson { align-self:start; max-width:635px; font-size:20px; }
 .salon.mode-cover blockquote { color:#fff; border-color:#82bcff; font-size:22px; font-weight:500; }

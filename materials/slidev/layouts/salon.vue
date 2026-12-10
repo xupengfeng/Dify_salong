@@ -21,6 +21,7 @@ const figure = computed(() => localCapture.value || original.value)
   <article class="salon" :class="['mode-' + mode, { populated: figure, documented: reference }]">
     <header><span>{{ section }}</span><span>AI 共性技术微沙龙</span></header>
     <img v-if="mode === 'cover'" class="cover-mark" src="/salon/beihang-white.png" alt="北京航空航天大学">
+    <div v-if="mode === 'cover'" class="cover-product"><img src="/salon/dify.svg" alt="Dify"></div>
     <h1 v-if="frontmatter.coverLines"><span v-for="line in frontmatter.coverLines" :key="line">{{ line }}</span></h1>
     <h1 v-else>{{ frontmatter.title }}</h1>
     <main>
