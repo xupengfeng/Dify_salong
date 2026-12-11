@@ -1,0 +1,1 @@
+import{o as t,e as r,t as a,T as n}from"./modules/vue-_ZbmkgWm.js";import{u as o}from"./slidev/context-DSE0mDRO.js";import{f as s}from"./captureMedia-CtWiKVJV.js";const i=["href"],_={__name:"ExhibitLink",props:{stem:String,label:String},setup(e){return o(),(l,m)=>(t(),r("a",{href:n(s)(e.stem),target:"_blank",rel:"noopener"},a(e.label)+" ↗",9,i))}};export{_};

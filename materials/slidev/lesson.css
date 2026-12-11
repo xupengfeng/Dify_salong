@@ -1,0 +1,31 @@
+/* Classroom exhibits use the salon theme at the native Slidev canvas size. */
+.lab-page { display:flex; flex-direction:column; flex:1; min-height:0; gap:13px; padding:6px 0 3px; }
+.lab-page .lab-cols { display:grid; grid-template-columns:1fr 1fr; gap:26px; align-items:stretch; min-height:0; flex:1; }
+.lab-page .wide-left { grid-template-columns:1.16fr 1fr; }
+.lab-cols > div { display:flex; flex-direction:column; justify-content:center; min-width:0; min-height:0; gap:10px; }
+.lab-page .intro-line { font-size:18px; line-height:1.5; margin:0; }
+.lab-page .lesson-diagram { width:100%; max-height:230px; object-fit:contain; flex:1; min-height:110px; }
+.lab-page .reading { display:flex; align-items:baseline; gap:18px; background:#edf2ff; border-left:4px solid #0033dd; padding:11px 15px; line-height:1.4; font-size:16px; }
+.lab-page .reading b { white-space:nowrap; color:#1736a2; }
+.lab-page .subhead { font-size:21px; color:#152339; margin:0; }
+.lab-page .fact-row { display:grid; grid-template-columns:minmax(75px,.35fr) 1fr; gap:12px; padding:9px 0; border-top:1px solid #dce1ea; line-height:1.48; font-size:16px; }
+.lab-page .fact-row strong { color:#1937a4; overflow-wrap:anywhere; }
+.lab-page .observation { margin:0; line-height:1.45; color:#40506a; font-size:16px; }
+.lab-page .question { margin:0; font-size:21px; padding:6px 0 6px 12px; }
+.lab-page .data-table { width:100%; font-size:17px; line-height:1.4; }
+.lab-page .data-table td,.lab-page .data-table th { padding:9px 10px; vertical-align:middle; }
+.lab-page .data-table tbody tr:last-child td { border-bottom:1.4px solid #aab5c5; }
+.lab-page .data-table th { background:#edf2ff; color:#1432a0; }
+.lab-page .exhibit-image { display:flex; flex-direction:column; flex:1; min-height:0; gap:4px; text-decoration:none; color:inherit; cursor:zoom-in; }
+.lab-page .exhibit-image > img,.lab-page .exhibit-image > svg { flex:1; object-fit:contain; min-height:0; width:100%; height:0; display:block; background:#f2f4f7; border:1px solid #dae0e8; }
+.lab-page .exhibit-image > span { display:flex; justify-content:space-between; align-items:center; font-size:14px; color:#42536d; line-height:1.35; }
+.lab-page .exhibit-image i { font-style:normal; color:#1943b7; }
+.lab-page .evidence-links { display:flex; flex-wrap:wrap; gap:6px 20px; font-size:14px; line-height:1.45; }
+.evidence-links a,.resources .reference-link { color:#173ac7; text-decoration:underline; text-underline-offset:3px; }
+.lab-page > .lab-cols:has(+ .exhibit-image) { flex:1.4; }
+.lab-page > .exhibit-image { max-height:150px; }
+.lab-page > .lesson-diagram + .lab-cols { flex:0 1 auto; }
+.lab-page:has(> .data-table) .exhibit-image { min-height:72px; }
+.lab-page:has(> .data-table) { justify-content:space-evenly; }
+.lab-page .exhibit-image:focus-visible, .evidence-links a:focus-visible { outline:2px solid #0033ff; }
+

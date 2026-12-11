@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 218" role="img" aria-labelledby="gate-title gate-desc" font-family="Microsoft YaHei, PingFang SC, sans-serif">
+<title id="gate-title">空数组与证据不适用分别处理</title>
+<desc id="gate-desc">判空节点处理空数组，非空时由模型核对业务条件。</desc>
+<defs>
+<marker id="gray" markerWidth="8" markerHeight="7" refX="7" refY="3.5" orient="auto">
+<path d="M0 0L7 3.5L0 7" fill="none" stroke="#42536d"/>
+</marker>
+<marker id="blue" markerWidth="8" markerHeight="7" refX="7" refY="3.5" orient="auto">
+<path d="M0 0L7 3.5L0 7" fill="none" stroke="#0033d9"/>
+</marker>
+</defs>
+<rect x="10" y="73" width="143" height="65" rx="6" fill="#f3f5f8" stroke="#c6cfde"/>
+<text x="81.5" y="100" font-size="20" fill="#152339" font-weight="680" text-anchor="middle">检索结果</text>
+<text x="81.5" y="124" font-size="15" fill="#42536d" font-weight="450" text-anchor="middle">result 数组</text>
+<path d="M153 105H196" fill="none" stroke="#42536d" stroke-width="2.2" marker-end="url(#gray)"/>
+<polygon points="199,105 270,52 341,105 270,158" fill="#edf2ff" stroke="#0033d9" stroke-width="2"/>
+<text x="270" y="112" font-size="20" fill="#0033d9" font-weight="680" text-anchor="middle">为空？</text>
+<path d="M270 52V31H388" fill="none" stroke="#42536d" stroke-width="2.2" marker-end="url(#gray)"/>
+<text x="303" y="24" font-size="15" fill="#42536d" font-weight="500" text-anchor="start">是 · IF</text>
+<rect x="394" y="2" width="224" height="65" rx="6" fill="#f3f5f8" stroke="#c6cfde"/>
+<text x="506" y="29" font-size="20" fill="#152339" font-weight="680" text-anchor="middle">固定回复</text>
+<text x="506" y="53" font-size="15" fill="#42536d" font-weight="450" text-anchor="middle">未检索到可引用条款</text>
+<path d="M341 105H388" fill="none" stroke="#0033d9" stroke-width="2.2" marker-end="url(#blue)"/>
+<text x="343" y="95" font-size="15" fill="#0033d9" font-weight="500" text-anchor="start">否</text>
+<rect x="394" y="74" width="224" height="65" rx="6" fill="#edf2ff" stroke="#0033d9"/>
+<text x="506" y="101" font-size="20" fill="#0033d9" font-weight="680" text-anchor="middle">回答模型核对条件</text>
+<text x="506" y="125" font-size="15" fill="#42536d" font-weight="450" text-anchor="middle">对象、到期、预约</text>
+<path d="M618 106H651V44H684" fill="none" stroke="#42536d" stroke-width="2.2" marker-end="url(#gray)"/>
+<path d="M651 106V171H684" fill="none" stroke="#42536d" stroke-width="2.2" marker-end="url(#gray)"/>
+<rect x="689" y="12" width="200" height="65" rx="6" fill="#f3f5f8" stroke="#c6cfde"/>
+<text x="789" y="39" font-size="20" fill="#152339" font-weight="680" text-anchor="middle">条件匹配</text>
+<text x="789" y="63" font-size="15" fill="#42536d" font-weight="450" text-anchor="middle">给出办理方式和条款</text>
+<rect x="689" y="140" width="200" height="65" rx="6" fill="#f3f5f8" stroke="#c6cfde"/>
+<text x="789" y="167" font-size="20" fill="#152339" font-weight="680" text-anchor="middle">条件或依据不足</text>
+<text x="789" y="191" font-size="15" fill="#42536d" font-weight="450" text-anchor="middle">追问或说明适用范围</text>
+</svg>

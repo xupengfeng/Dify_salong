@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 227" role="img" aria-labelledby="migration-title migration-desc" font-family="Microsoft YaHei, PingFang SC, sans-serif">
+<title id="migration-title">会议室预约需要独立读写权限</title>
+<desc id="migration-desc">迁移设计区分静态场地规则、实时日历读取和用户确认后的写入。</desc>
+<defs>
+<marker id="gray" markerWidth="8" markerHeight="7" refX="7" refY="3.5" orient="auto">
+<path d="M0 0L7 3.5L0 7" fill="none" stroke="#42536d"/>
+</marker>
+<marker id="blue" markerWidth="8" markerHeight="7" refX="7" refY="3.5" orient="auto">
+<path d="M0 0L7 3.5L0 7" fill="none" stroke="#0033d9"/>
+</marker>
+</defs>
+<text x="12" y="26" font-size="15" fill="#0033d9" font-weight="700" text-anchor="start">已有设计</text>
+<text x="12" y="115" font-size="15" fill="#0033d9" font-weight="700" text-anchor="start">拟扩展</text>
+<rect x="126" y="4" width="204" height="65" rx="6" fill="#f3f5f8" stroke="#c6cfde"/>
+<text x="228" y="31" font-size="20" fill="#152339" font-weight="680" text-anchor="middle">借阅指南</text>
+<text x="228" y="55" font-size="15" fill="#42536d" font-weight="450" text-anchor="middle">检索静态条款</text>
+<path d="M330 36H371" fill="none" stroke="#42536d" stroke-width="2.2" marker-end="url(#gray)"/>
+<rect x="376" y="4" width="247" height="65" rx="6" fill="#edf2ff" stroke="#0033d9"/>
+<text x="499.5" y="31" font-size="20" fill="#0033d9" font-weight="680" text-anchor="middle">带出处的规则答复</text>
+<text x="499.5" y="55" font-size="15" fill="#42536d" font-weight="450" text-anchor="middle">本机已验收</text>
+<rect x="126" y="94" width="204" height="65" rx="6" fill="#f3f5f8" stroke="#c6cfde"/>
+<text x="228" y="121" font-size="20" fill="#152339" font-weight="680" text-anchor="middle">场地制度</text>
+<text x="228" y="145" font-size="15" fill="#42536d" font-weight="450" text-anchor="middle">复用知识问答</text>
+<rect x="376" y="94" width="247" height="65" rx="6" fill="#f3f5f8" stroke="#c6cfde"/>
+<text x="499.5" y="121" font-size="20" fill="#152339" font-weight="680" text-anchor="middle">日历空闲查询</text>
+<text x="499.5" y="145" font-size="15" fill="#42536d" font-weight="450" text-anchor="middle">新增授权读取工具</text>
+<rect x="669" y="94" width="218" height="65" rx="6" fill="#f3f5f8" stroke="#c6cfde"/>
+<text x="778" y="121" font-size="20" fill="#152339" font-weight="680" text-anchor="middle">实际预订</text>
+<text x="778" y="145" font-size="15" fill="#42536d" font-weight="450" text-anchor="middle">新增写入接口</text>
+<path d="M623 126H665" fill="none" stroke="#42536d" stroke-width="2.2" marker-end="url(#gray)"/>
+<path d="M605 189H778V163" fill="none" stroke="#42536d" stroke-width="2.2" stroke-dasharray="6 4" marker-end="url(#gray)"/>
+<text x="220" y="197" font-size="17" fill="#42536d" font-weight="500" text-anchor="start">确认时间、房间和身份后才提交写入</text>
+</svg>

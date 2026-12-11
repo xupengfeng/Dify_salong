@@ -25,87 +25,67 @@ mode: cover
 <!--
 **2 分钟 · 讲者演示**
 
-开场说明课程结构（100 分钟）：先认识 Dify 平台能力与编排方式，再动手搭建一个可溯源的图书馆借阅问答 Chatflow，最后通过排障与场景迁移巩固边界判断。
+开场说明课程结构（100 分钟）：先从 token、提示词、向量和 RAG 入手，认识 Dify 平台能力与编排方式，再动手搭建一个可溯源的图书馆借阅问答 Chatflow，最后通过排障与场景迁移巩固边界判断。
 -->
 
 ---
 layout: salon
-title: "Dify 的平台定位"
+title: "谁设计应用，谁使用它？"
 page: 2
 section: 认识 Dify 平台
 mode: stage
 ---
 
-<FlowStage
-  kind="roles"
-  lead="Dify 是大模型应用开发平台：开发者在工作室配置模型、提示词和处理流程，使用者通过网页或 API 提交任务。"
-  summary-label="会议待办示例"
-  summary-text="提取规则保存在应用中，每次运行只需提交新的会议记录，即可按相同规范返回待办清单。"
-/>
+<div class="lab-page"><p class="intro-line">开发者把处理步骤保存在工作室，读者从发布网页提问。</p>
+<img class="lesson-diagram" src="/salon/diagrams/roles.svg" alt="开发者发布编排，用户从网页提问并核对原文">
+<div class="reading"><b>同一套规则</b><span>明天换一份会议记录，只需替换输入。要增加输出字段，则回到工作室修改应用。</span></div></div>
 
 <!--
 **3 分钟 · 讲者演示**
 
-**课堂提问**
-- 若明天输出格式要增加“负责人”字段，应当在工作室修改哪里？使用者提交任务时需要做什么改动？
+请组员区分三种东西：模型是根据输入生成输出的计算服务，工作流是开发者安排的执行顺序，应用则提供可访问的入口并处理一次实际请求。
 
-**讲解要点**
-- 先分清两种角色：写应用的人决定模型拿到什么、怎样处理与输出；用应用的人只需要提供本次输入并获取结果。
+先指左侧的两个人，再沿各自的路径读图。请听众判断：明天会议多了一位负责人，是修改输入还是修改应用？若需求变成输出负责人和截止日，应修改提示词或字段定义，再发布版本。
+
+构图参照：R02 Ray Tsou，An Introduction to RAG，第 8–10 页（按角色、输入与输出拆解架构，结合实际界面。）；R06 Git for Scientists，The concept drawings，Drawing 1、2（区分角色、状态快照与反馈方向。） 原版入口见末页「逐页构图与原版案例」。
 -->
 
 ---
 layout: salon
-title: "Dify 平台能力全景"
+title: "Dify 把模型调用编排成可运行的应用"
 page: 3
 section: 认识 Dify 平台
 mode: stage
 ---
 
-<FlowStage
-  kind="platform"
-  :columns="[
-    { title: '模型（LLM）', text: '会议待办提取：按指令理解文本、抽取要点并生成结果。' },
-    { title: '知识库（RAG）', text: '制度规定查询：从导入文档中召回相关原文作为依据。' },
-    { title: '工具（Tools）', text: '会议室空闲查询：调用已授权日历或接口获取实时结果。' },
-  ]"
-/>
+<div class="lab-page">
+<img class="lesson-diagram" src="/salon/diagrams/stack.svg" alt="三层架构：应用、编排、按需调用的能力">
+<div class="reading"><b>读图方法</b><span>从上往下找调用关系。借阅助手用模型和知识库；会议室空闲查询还需要接入日历。</span></div></div>
 
 <!--
 **3 分钟 · 讲者演示**
 
-**课堂提问**
-- “查制度规定”和“查此刻有没有空会议室”，所需信息分别从哪里来？
+LLM 是大语言模型。它可以生成文本、提取字段或分类意图；应用还要决定输入从哪里来、何时查资料、把结果发给谁。底层三种能力由编排按需调用。图中工具是平台能力，借阅实验没有连接个人账户。
 
-**讲解要点**
-- 先横向读主线：用户提交任务 → 工作流安排处理顺序 → 通过网页或 API 返回结果。
-- 再看下方三条双向线：工作流按需调用模型、查询知识库或调用已授权工具；三类能力按任务组合，不必每个应用都用齐。
-- 预告下一页打开工作区，将编排、资料和工具对应到 Studio、Knowledge 与 Tools；模型配置入口稍后单独演示。
+构图参照：R01 AWS SMB304，PDF 第 8 页，分层架构（层级排列，应用调用编排，编排按需调用能力。）；R02 Ray Tsou，An Introduction to RAG，第 8–10 页（按角色、输入与输出拆解架构，结合实际界面。） 原版入口见末页「逐页构图与原版案例」。
 -->
 
 ---
 layout: salon
-title: "工作区的三个主要入口"
+title: "在工作区分别找到应用、资料和模型"
 page: 4
 section: 认识 Dify 平台
 mode: stage
 ---
 
-<EntryMap
-  :page="4"
-  summary-label="角色分工"
-  summary-text="开发者在工作室配置应用、知识库与工具；使用者通过已发布的网页或 API 访问应用。"
-/>
+<div class="lab-page">
+<div class="lab-cols wide-left"><div>
+<ExhibitImage stem="p04-studio" caption="本机工作室 · 已建应用和 DSL 复现副本" /></div><div><h3 class="subhead">进入本机工作区</h3><div class="fact-row"><strong>工作室</strong><span>打开 P07 工作流或完整借阅 Chatflow。</span></div><div class="fact-row"><strong>知识库</strong><span>查看文档分段、索引状态与召回测试。</span></div><div class="fact-row"><strong>集成</strong><span>管理员在模型供应商中配置模型与凭据。</span></div></div></div></div>
 
 <!--
 **2 分钟 · 讲者演示**
 
-**课堂提问**
-- 请先在左侧完整工作区截图里指出 Studio、Knowledge、Tools 各自的位置，再对照右侧局部说明它们对应前一页的哪类能力。
-
-**讲解与核对要点**
-- 用成员视角依次指认顶部导航的 1 工作室、2 知识库、3 工具。
-- 补充说明：模型供应商通常由管理员在工作区设置中统一准备，应用运行日志则在具体应用页面内查看。
-- 本页复用官方截图 `official/dify-studio-overview.png`；课前可在 Dify 1.18.0 核对顶部导航中英文名称。
+演示本机三个入口。让组员先找到课堂应用和知识库；模型配置由管理员准备。模型凭据只在本机表单填写。遇到成员看不到配置入口，先核对工作区与角色。
 -->
 
 ---
@@ -136,105 +116,88 @@ mode: stage
 
 ---
 layout: salon
-title: "模型服务接入与权限"
+title: "模型分别负责生成、向量化和重排"
 page: 6
 section: 认识 Dify 平台
 mode: stage
 ---
 
-<EntryMap
-  :page="6"
-  summary-label="配置权限"
-  summary-text="管理员在工作区设置接入模型服务与凭据；开发者在具体应用节点中直接选择可用模型。"
-/>
+<div class="lab-page">
+<div class="lab-cols wide-left"><div>
+<ExhibitImage stem="06" caption="本机模型供应商 · OpenAI-API-compatible 0.0.87" /></div><div><div class="fact-row"><strong>deepseek-flash</strong><span>LLM 按提示词提取待办、分类问题或生成回答。</span></div><div class="fact-row"><strong>BAAI/bge-m3</strong><span>Embedding 把文本编码为向量，便于比较问题与片段的语义相似度。</span></div><div class="fact-row"><strong>bge-reranker-v2-m3</strong><span>Rerank 对“问题＋候选片段”逐对打分，调整候选次序。</span></div></div></div>
+<div class="reading"><b>接入位置</b><span>在供应商中启用模型，再分别绑定到 LLM 节点、知识库索引和召回测试。</span></div></div>
 
 <!--
 **3 分钟 · 讲者演示**
 
-**讲解与核对要点**
-- 依次指认 1 选供应商（Model Provider）、2 配置凭据（Setup）、3 核对模型角色标签。
-- 用一句话区分三类模型角色：生成与推理用 LLM，语义检索编码用 Embedding，候选二次排序用 Rerank；具体检索参数留到知识库实操时再展开。
-- 提醒普通成员：无需自行填写共享环境 API Key，只需确认节点下拉框中能选到管理员配置好的模型。
+说明三次调用各解决什么问题。文本生成按 token 逐步输出，向量模型返回数字表示，重排模型为候选打分。deepseek-v4-pro 在列表中可见，本轮实操以 flash 为主。模型出现在列表仅说明配置存在，成功调用见后面的实际结果。
 -->
 
 ---
 layout: salon
-title: "最小工作流：会议待办提取"
+title: "从一段会议记录提取两项待办"
 page: 7
 section: 认识 Dify 平台
 mode: stage
 ---
 
-<FlowStage
-  kind="minimal"
-  lead="一个最小工作流包含“输入 → 处理 → 输出”三个环节，每个节点只承担明确分工。"
-  :io-pair="{
-    inputLabel: '示例输入',
-    inputText: '“小林整理问卷，周五前发给大家。”',
-    outputLabel: '期望输出',
-    outputText: '整理问卷　／　小林　／　周五前',
-  }"
-/>
+<div class="lab-page">
+<div class="lab-cols "><div><h3 class="subhead">输入会议记录</h3><blockquote class="question">小林周五前整理借阅指南。小周检查投影，时间还没定。签到环节仍在讨论。</blockquote>
+<p class="observation">系统提示词要求提取已决定的事项，并保留缺失字段。</p></div><div><h3 class="subhead">实际输出</h3>
+<table class="data-table"><thead><tr><th>事项</th><th>负责人</th><th>截止</th></tr></thead><tbody><tr><td>整理借阅指南</td><td>小林</td><td>周五前</td></tr><tr><td>检查投影设备</td><td>小周</td><td>未明确</td></tr></tbody></table>
+<p class="observation">讨论中的签到环节没有进入清单。</p></div></div>
+<ExhibitImage stem="p07-canvas" caption="P07 本机 Workflow · 用户输入、LLM、输出" />
+<nav class="evidence-links" aria-label="离线原图"><ExhibitLink stem="p07-meeting-notes" label="完整原输入" /><ExhibitLink stem="p07-run-result" label="原始输出" /></nav></div>
 
 <!--
 **4 分钟 · 讲者演示**
 
-**课堂提问**
-- 若把原句里的“周五前”删掉，输出里的“期限”字段应该填什么？模型是否应该自行猜测一个日期？
+左栏是原输入的课堂缩写。打开完整原输入或实际输出，比较“周五前”和“未明确”。变量 meeting_notes 是本次用户提供的文本，最终字段 todos 接收 LLM.text。本次复现 3 步、1.512 秒、412 tokens，仅代表这一轮。
 
-**讲解要点**
-- 指着三个节点顺读一遍：用户输入提供本次原始记录，LLM 节点按提示词抽取事项/负责人/期限，输出节点负责返回结构化结果。
-- 说明下方期望输出完全由输入推出，用来建立“输入、指令与输出解耦”的直觉。
+构图参照：R02 Ray Tsou，An Introduction to RAG，第 8–10 页（按角色、输入与输出拆解架构，结合实际界面。）；R05 Sebastian Gingter，Talk to your Data，Splitting（标注第 34 页）（把文档、片段和候选作为可追溯的数据对象。） 原版入口见末页「逐页构图与原版案例」。
 -->
 
 ---
 layout: salon
-title: "节点输入、输出与变量绑定"
+title: "提示词和上下文怎样进入 LLM"
 page: 8
 section: 认识 Dify 平台
 mode: stage
 ---
 
-<EntryMap
-  :page="8"
-  summary-label="会议待办绑定示例"
-  summary-text="LLM 节点读取开始节点的本轮会议记录，输出节点读取 LLM 节点生成的文本字段。"
-/>
+<div class="lab-page">
+<img class="lesson-diagram" src="/salon/diagrams/generation.svg" alt="输入 token 与系统指令共同影响逐步生成的文本">
+<div class="lab-cols "><div><div class="fact-row"><strong>System</strong><span>约定角色、字段与缺项处理，例如“截止时间未知就填未明确”。</span></div></div><div><div class="fact-row"><strong>User</strong><span>用变量选择器插入 meeting_notes；下一节点取 LLM.text。</span></div></div></div>
+<nav class="evidence-links" aria-label="离线原图"><ExhibitLink stem="p08-prompt" label="本机提示词配置" /><ExhibitLink stem="p07-run-result" label="查看本次输出" /></nav></div>
 
 <!--
 **3 分钟 · 讲者演示**
 
-**课堂提问**
-- 当画布里同时存在两段会议记录变量时，下游节点凭什么知道自己该读哪一段？请分别指认画布中的执行顺序与字段绑定。
+可让听众代读一轮：System 写“每项列事项、负责人和截止时间，未说明填未明确”；User 绑定 meeting_notes；输出节点 todos 绑定 LLM.text。让大家猜未给截止日期时模型会写什么，再看原始输出。
 
-**讲解与核对要点**
-- 在变量选择器里遵循两步：先定位来源节点，再核对字段名与数据类型是否匹配下游要求。
-- 提示：官方截图 `official/variable-picker-dropdown.png` 展示的是官方示例字段，重点学习选择器的层级结构。
+把 token 解释为模型处理文本的单位，中文字符与 token 没有固定的一一对应关系。上下文窗口有容量限制，系统指令、本轮输入、历史和检索资料共同占用空间。模型基于上下文预测接下来的 token，可以生成流畅但缺少依据的内容。请学员通过变量选择器绑定输入，而非输入一串变量名。
+
+构图参照：R02 Ray Tsou，An Introduction to RAG，第 8–10 页（按角色、输入与输出拆解架构，结合实际界面。） 原版入口见末页「逐页构图与原版案例」。
 -->
 
 ---
 layout: salon
-title: "知识库与检索增强生成"
+title: "RAG 在回答前把原文送进上下文"
 page: 9
 section: 认识 Dify 平台
 mode: stage
 ---
 
-<FlowStage
-  kind="rag"
-  summary-label="检索增强生成（RAG）"
-  summary-text="资料先清洗切分并索引入库；提问时召回相关原文与问题一并交给模型，使回答具备可核对的出处。"
-/>
+<div class="lab-page">
+<img class="lesson-diagram" src="/salon/diagrams/rag.svg" alt="指南入库生成索引，在线检索后把问题和原文交给 LLM">
+<div class="reading"><b>检索增强生成（RAG）</b><span>更新指南后重新索引，问答就能引用新版条款。回答时应同时核对条件、出处和办理方式。</span></div></div>
 
 <!--
 **4 分钟 · 讲者演示**
 
-**课堂提问**
-- 换成日常场景：有人问“团队出差在哪报销”，报销流程应查哪份文档？知识库和模型分别负责哪一步？
+先读离线入库：分段产生可独立取用的 chunk，保存原文与位置并构建向量或词项索引。再读在线路径：用问题检索，取回候选原文；生成模型同时看到问题和片段。向量负责寻找相近内容，模型权重在这次入库过程中没有训练更新。
 
-**讲解要点**
-- 顺着上下两条链路说明：上方是离线入库（准备可检索片段），下方是在线问答（检索原文 → 交给模型组织回复 → 附来源）。
-- 此处只建立两条路径的概念；分段规则、Top K、阈值与重排参数留到第 15–17 页结合实操现象展开。
+构图参照：R03 AWS AIM341-S，PDF 第 22 页，Standard RAG（分开离线入库与在线请求，标明原问题和上下文汇合。）；R05 Sebastian Gingter，Talk to your Data，Splitting（标注第 34 页）（把文档、片段和候选作为可追溯的数据对象。） 原版入口见末页「逐页构图与原版案例」。
 -->
 
 ---
@@ -259,7 +222,7 @@ mode: stage
     },
     {
       num: 2,
-      title: '知识库（RAG）',
+      title: '知识库检索',
       tag: '制度检索',
       accent: true,
       rows: [
@@ -297,105 +260,63 @@ mode: stage
 
 ---
 layout: salon
-title: "应用的预览、发布与运行日志"
+title: "一次发布如何对应到一段运行记录"
 page: 11
 section: 认识 Dify 平台
 mode: stage
 ---
 
-<FlowStage
-  kind="release"
-  lead="应用从编排走向交付需要经过四个闭环步骤，任何一次线上反馈都可以回到日志逐节点核查。"
-  :columns="[
-    { title: '验收要素 1 · 用户输入', text: '留存真实提问原文及多轮会话上下文。' },
-    { title: '验收要素 2 · 应用输出', text: '留存发布端呈现给用户的最终回答与引用。' },
-    { title: '验收要素 3 · 运行日志', text: '留存同一次运行的节点路径、检索片段与中间变量。' },
-  ]"
-/>
+<div class="lab-page">
+<img class="lesson-diagram" src="/salon/diagrams/lifecycle.svg" alt="从工作室草稿到发布网页和会话日志的反馈关系">
+<div class="reading"><b>课堂要保留什么</b><span>同一个问题、同一次回答、实际执行路径。修改草稿后再发布，用户端才使用新版本。</span></div></div>
 
 <!--
 **3 分钟 · 讲者演示**
 
-**课堂提问**
-1. 同事拿到“会议待办”应用后，能否独立提交记录、看懂输出，并指出哪项信息缺失？
-2. 请复述全流程入口：创建应用去哪里、选择模型在哪里做、交付后反馈一条错误该去哪里查？
+先在工作室预览，发布后换到用户端，最后用会话和问题找到同一次日志。讲解草稿、发布版本、调用和追踪的区别。后面将把同一会话的前后台截图配成一组。
 
-**讲解要点**
-- 从开发者与使用者双视角串讲“预览 → 发布 → 试用 → 日志”四步。
-- 确认听众说清这条完整路径后，翻到下一页进入本场图书馆借阅问答案例。
+构图参照：R06 Git for Scientists，The concept drawings，Drawing 1、2（区分角色、状态快照与反馈方向。）；R07 Langfuse Overview，第 5、12 页，Trace Detail View / Datasets（对齐具体输入、预期、实际输出和同次运行证据。） 原版入口见末页「逐页构图与原版案例」。
 -->
 
 ---
 layout: salon
-title: "图书馆借阅问答助手：范围与验收标准"
+title: "一次续借回答，怎样算有依据？"
 page: 12
 section: 案例导入与流程设计
 mode: stage
 ---
 
-<EvidenceStage
-  top-label="测试输入"
-  top-text="“普通图书还没到期，也没人预约，我在哪里续借？”"
-  top-note="依据虚构《示例图书馆借阅指南》L1"
-  :specs="[
-    { label: '应用范围', tag: '规则问答', text: '仅查询课堂教学指南中的借阅规则，每条回答必须附可核对的原文出处。' },
-    { label: '预期依据', tag: '表一第 2 行', text: '命中并引用表一第 2 行（普通图书｜未到期且无人预约｜在“我的借阅”中选择“申请续借”）。' },
-    { label: '缺项追问', tag: '边界约束', text: '当提问缺少到期状态或预约状态时，应用先追问缺失条件，不直接下结论。' },
-  ]"
-  :slots="[
-    { stem: '12', title: '发布端回答与展开引用', tag: '表一第 2 行核对', frame: '发布端问答与引用图位' },
-  ]"
-/>
+<div class="lab-page">
+<div class="lab-cols "><div><blockquote class="question">普通图书还没到期，也没人预约，我在哪里续借？</blockquote><div class="fact-row"><strong>用户条件</strong><span>普通图书、未到期、无人预约。</span></div><div class="fact-row"><strong>办理入口</strong><span>在“我的借阅”中选择“申请续借”。</span></div><div class="fact-row"><strong>核对位置</strong><span>展开引用，找到第一节表一第 2 行。</span></div></div><div>
+<ExhibitImage stem="12" caption="发布端跨段示例 · 展开 guide-clean.md" crop="8 10 462 475" :size="[762,545]" /></div></div></div>
 
 <!--
 **3 分钟 · 讲者演示**
 
-**课堂提问**
-- 请听众站在借书人视角，先圈出示例问句中的三项条件（图书类型、到期状态、预约状态），再对照指南表一第 2 行说出预期办理入口（“我的借阅”→“申请续借”）。
-- 如果读者只问“普通图书在哪续借？”而没说到期和预约状态，助手应该直接给入口还是先追问？
+先让学员说出三个条件，再看图中 #3。读者追加询问提交后如何核对到期日时，还要用 #5 对应第二节；#4 的预约状态不同。这是虚构 L1 课堂语料，不能套用于真实图书馆。
 
-**补图与拍摄指引**
-- 右侧图位文件：`captures/12.png`（支持 `.png/.jpg/.jpeg/.webp`）。
-- 拍摄要求：在 Dify 1.18.0 发布端输入“普通图书还没到期，也没人预约，我在哪里续借？”，截取完整回答并点开下方引用展开表一第 2 行原文；裁掉无关侧栏，隐去账号信息。放图后重新执行 `npm run build` 更新本地播放包。
-
-**讲解提醒**
-- 明确告知学员：教学指南 L1 属于虚构规则，真实借阅状态由提问者在对话中提供，应用不连接真实图书馆系统。
+构图参照：R02 Ray Tsou，An Introduction to RAG，第 8–10 页（按角色、输入与输出拆解架构，结合实际界面。）；R07 Langfuse Overview，第 5、12 页，Trace Detail View / Datasets（对齐具体输入、预期、实际输出和同次运行证据。） 原版入口见末页「逐页构图与原版案例」。
 -->
 
 ---
 layout: salon
-title: "借阅问答的三条处理路径"
+title: "分类器决定哪些问题需要查指南"
 page: 13
 section: 案例导入与流程设计
 mode: stage
 ---
 
-<FlowStage
-  kind="branches"
-  side-label="三类请求分流规则"
-  :side-items="[
-    { num: 1, title: '查借阅规则', tag: '知识检索', text: '如“在哪里续借”：改写并检索指南，核对状态后附引用作答。' },
-    { num: 2, title: '问使用方法', tag: '直接回复', text: '如“你能查什么”：直接返回助手能力说明与示例问法。' },
-    { num: 3, title: '超出范围 / 代办请求', tag: '范围说明', text: '如“替我续借”：转入范围说明，提示前往借阅系统办理。' },
-  ]"
-  capture-stem="13"
-  capture-title="实测 Chatflow 画布"
-  capture-tag="三条分支与终点"
-  capture-frame="实测 Chatflow 画布图位"
-/>
+<div class="lab-page">
+<img class="lesson-diagram" src="/salon/diagrams/route.svg" alt="三种意图与规则查询、助手用法及账户请求的出口">
+<nav class="evidence-links" aria-label="离线原图"><ExhibitLink stem="13" label="放大本机完整画布" /><ExhibitLink stem="p19-classifier" label="分类器设置" /></nav>
+<div class="reading"><b>读者要什么？</b><span>“在哪里查看到期日”询问方法；“帮我查这本书哪天到期”需要个人账户记录。</span></div></div>
 
 <!--
 **3 分钟 · 讲者演示**
 
-**课堂提问**
-- 对比三句话：“在哪里续借”“你能查什么”“替我续借这本书”，它们各自应该走向图中的哪条分支？为什么第三句不能走知识检索直接办结？
+用一个口语例子走主干，再用账户请求走短路。图里的判空是程序节点，非空片段是否适用于用户则由回答模型核对。打开原生全画布可见每个终点；放大后用浏览器后退或关闭原图回到课件。
 
-**补图与拍摄指引**
-- 右下角图位文件：`captures/13.png`（支持 `.png/.jpg/.jpeg/.webp`）。
-- 拍摄要求：截取与本次课堂参考 DSL 对应的完整 Chatflow 编排画布，清晰可见意图分类器引出的三条分支及各自回复终点，隐去账号信息。放图后重新执行 `npm run build`。
-
-**讲解要点**
-- 强调本课应用只解释办理方法、提供原文依据，不会读写或改变用户的真实借阅记录。
+构图参照：R04 Anthropic，Building effective agents，Routing / Prompt chaining（用具名分支和判定点表达控制流。） 原版入口见末页「逐页构图与原版案例」。
 -->
 
 ---
@@ -427,102 +348,145 @@ mode: stage
 
 ---
 layout: salon
-title: "知识库 A：默认分段与片段预览"
+title: "A 库命中了表格行，“同上”仍要回看"
 page: 15
 section: 动手搭建 Chatflow
 mode: stage
 ---
 
-<ActionStudio
-  :page="15"
-  top-label="原表第 2 行"
-  top-text="“同上｜未到期且无人预约｜申请续借”"
-  top-note="核对是否保留“同上”所指图书类型及到期、预约条件"
-  capture-stem="15"
-  capture-title="知识库 A 片段预览"
-  capture-tag="原表 · 默认分段"
-  capture-frame="知识库 A 分段预览图位"
-/>
+<div class="lab-page">
+<div class="lab-cols wide-left"><div>
+<ExhibitImage stem="15" caption="A 库分段预览 · 前一行与目标行" crop="15 333 755 210" :size="[795,752]" /></div><div><h3 class="subhead">A · 原始表格，默认分段</h3><div class="fact-row"><strong>第 1 行</strong><span>普通图书｜已逾期｜请到借阅服务台。</span></div><div class="fact-row"><strong>第 2 行</strong><span>同上｜未到期且无人预约｜申请续借。</span></div>
+<p class="observation">单独取出第 2 行，读者还要借助上一行才能确定服务对象。</p></div></div>
+<div class="reading"><b>动手</b><span>上传 guide-original.md，使用高质量索引和向量检索；在分段预览里定位第 6、7 个片段。</span></div></div>
 
 <!--
 **3 分钟 · 学员操作**
 
-**课堂提问**
-- 遮住表一上一行，只读“同上｜未到期且无人预约｜申请续借”这句话，你还能确定这条规则适用于哪类图书吗？
+A 库实测有 10 段。第 7 段保留办理入口，也保留了对上一行的指代。让学员先只读目标段，再打开上一段，把缺少的主语补出来。不要把这个结果讲成“原始表格搜不到”。
 
-**补图与拍摄指引**
-- 右侧图位文件：`captures/15.png`（支持 `.png/.jpg/.jpeg/.webp`）。
-- 拍摄要求：在 Dify 1.18.0 导入 `guide-original.md`，选高质量索引、向量检索与自动/通用分段，截取包含第 2 行的真实片段预览，以及实际 Embedding 模型和索引完成状态；隐去账号信息。放图后重新执行 `npm run build`。
-
-**需记录的数据与核对指引**
-- 照实记录 A 库片段预览中是否保留了完整表头与“普通图书”归属；不要预先假设 A 库一定失败。
+构图参照：R05 Sebastian Gingter，Talk to your Data，Splitting（标注第 34 页）（把文档、片段和候选作为可追溯的数据对象。） 原版入口见末页「逐页构图与原版案例」。
 -->
 
 ---
 layout: salon
-title: "知识库 B：清洗与自定义分段"
+title: "把适用对象写进每一个独立片段"
 page: 16
 section: 动手搭建 Chatflow
 mode: stage
 ---
 
-<ActionStudio
-  :page="16"
-  top-label="清洗片段"
-  top-text="“普通图书｜未到期且无人预约｜我的借阅 → 申请续借｜表一第 2 行”"
-  top-note="按 ===CHUNK=== 自定义分段，预览确认后保存"
-  capture-stem="16"
-  capture-title="知识库 B 分段与检索配置"
-  capture-tag="清洗稿 · 混合检索"
-  capture-frame="知识库 B 配置与分段图位"
-/>
+<div class="lab-page">
+<div class="lab-cols "><div><h3 class="subhead">B · 清洗稿，自定义分段</h3><div class="fact-row"><strong>片段边界</strong><span>用 ===CHUNK=== 切分，每个条件组合占一段。</span></div><div class="fact-row"><strong>片段内容</strong><span>第一节表一第 2 行；普通图书；未到期且无人预约；申请续借入口。</span></div>
+<p class="observation">索引选 BAAI/bge-m3。A′ 用同一清洗稿和分段，保留向量检索。</p></div><div>
+<ExhibitImage stem="16" caption="B 库实机 · 清洗稿的片段预览" /></div></div></div>
 
 <!--
 **3 分钟 · 学员操作**
 
-**课堂提问**
-- 如果目标规则片段在初筛召回阶段根本没有进入候选列表，后面打开重排模型（Rerank）能把它“挽回”回来吗？
+在预览中核对第 2 行是完整可读的片段。A′ 与 B 的输入文本和分段相同，适合比较检索方式。A 与 A′ 同时改变了清洗和分段，不能单独归因给某一种处理。组员现场只建 A、B，A′ 使用讲者已建库。
 
-**补图与拍摄指引**
-- 右侧图位文件：`captures/16.png`（支持 `.png/.jpg/.jpeg/.webp`）。
-- 拍摄要求：在 Dify 1.18.0 导入 `guide-clean.md`，按 `===CHUNK===` 自定义分段并预览确认相邻两段各自完整，再配置混合检索（若启用 Rerank 则保留所选模型名称，否则保留权重参数）；隐去账号和密钥。放图后重新执行 `npm run build`。
-
-**需记录的数据与核对指引**
-- 记录 B 库实际使用的分段标识符、Embedding 模型、混合检索方式（Weighted Score 或 Rerank Model 及具体模型名）。
+构图参照：R05 Sebastian Gingter，Talk to your Data，Splitting（标注第 34 页）（把文档、片段和候选作为可追溯的数据对象。） 原版入口见末页「逐页构图与原版案例」。
 -->
 
 ---
 layout: salon
-title: "A/B 知识库的同题检索对照"
+title: "同一道题，三个库都排对了首位"
 page: 17
 section: 动手搭建 Chatflow
 mode: stage
 ---
 
-<RetrievalCompare />
+<div class="lab-page"><p class="intro-line">查询：普通图书还没到期，也没人预约，我在哪里续借？</p>
+<table class="data-table"><thead><tr><th>知识库</th><th>文本与检索</th><th>首位命中</th><th>能否独立读懂服务对象</th></tr></thead><tbody><tr><td>A</td><td>原表 · 向量</td><td>Chunk-07　0.81</td><td>写作“同上”，需回看前一行</td></tr><tr><td>A′</td><td>清洗稿 · 向量</td><td>Chunk-03　0.81</td><td>原文写明“普通图书”</td></tr><tr><td>B</td><td>清洗稿 · 加权混合</td><td>Chunk-03　0.73</td><td>条件、入口和条款位置齐全</td></tr></tbody></table>
+<div class="lab-cols "><div>
+<ExhibitImage stem="17-a" caption="A · 原始表格中的首位命中" crop="415 40 372 180" :size="[795,737]" /></div><div>
+<ExhibitImage stem="17-b" caption="B · 清洗后可独立引用" crop="415 40 372 180" :size="[795,737]" /></div></div>
+<nav class="evidence-links" aria-label="离线原图"><ExhibitLink stem="p17-a-prime" label="A′ 召回原图" /></nav></div>
 
 <!--
 **2 分钟 · 学员操作**
 
-**课堂提问**
-1. 两库使用同一句测试输入时，表一第 2 行分别有没有被召回，各排在第几位？
-2. 遮住相似度分数只读原文片段，哪一库的返回结果能直接判断“普通图书、未到期、无人预约”三个条件？
+实际操作：分别在三个库的召回测试中粘贴页上的原句，记录前三条的编号、名次与内容。B 选择权重设置，语义 0.7、关键词 0.3。课堂时间紧时用课前已保存的 A′ 结果。
 
-**补图与拍摄指引**
-- 左侧图位（知识库 A 的召回片段）：将实测截图放到 `captures/17-a.png`（支持 `.png/.jpg/.jpeg/.webp`）。
-- 右侧图位（知识库 B 的召回片段）：将实测截图放到 `captures/17-b.png`（支持 `.png/.jpg/.jpeg/.webp`）。
-- 拍摄要求：在 Dify 1.18.0 两个知识库的“召回测试”页输入同一问句“普通图书没到期、没人预约，在哪续借？”；横向截取返回片段原文、名次与关键检索参数，裁掉无关侧栏，隐去账号与密钥。放图后重新执行 `npm run build` 更新本地播放包。
+三个库的首位均对应第一节表一第 2 行。让听众解释“找到了”与“单独引用能讲清”有什么区别。不同方法的分数标度不同。A/A′ 比较清洗与分段的组合效果，A′/B 比较该语料下检索方式的表现。
 
-**需记录的数据与核对指引**
-- 分别记录 A、B 两库本次测试的实际配置：索引方式、检索模式（向量/混合）、Top K、Score Threshold、是否启用 Rerank 及具体模型名。
-- 分别记录表一第 2 行的命中状态、所在名次、原文是否保留“普通图书”与“未到期且无人预约”条件。
-- 核对原则：先读原文再看分数；A、B 同时改变了分段与检索方式，结果只用于比较整套配置，课堂不预填名次、分数或优胜组。
+构图参照：R05 Sebastian Gingter，Talk to your Data，Splitting（标注第 34 页）（把文档、片段和候选作为可追溯的数据对象。）；R07 Langfuse Overview，第 5、12 页，Trace Detail View / Datasets（对齐具体输入、预期、实际输出和同次运行证据。） 原版入口见末页「逐页构图与原版案例」。
+-->
+
+---
+layout: salon
+title: "向量、全文和 Rerank 各做哪一步？"
+page: 18
+section: 动手搭建 Chatflow
+mode: stage
+---
+
+<div class="lab-page">
+<img class="lesson-diagram" src="/salon/diagrams/retrieval.svg" alt="混合检索的语义路与关键词路汇合，再选择加权或重排">
+<div class="reading"><b>Top K = 3</b><span>保留三个候选给下游核对。启用分数阈值会过滤低分片段，阈值过高可能得到空列表。</span></div>
+<nav class="evidence-links" aria-label="离线原图"><ExhibitLink stem="p17-semantic-settings" label="权重设置" /><ExhibitLink stem="p17-rerank-settings" label="重排设置" /></nav></div>
+
+<!--
+**2 分钟 · 学员操作**
+
+向量检索先用同一个 Embedding 模型编码问题与片段，再在索引中比较向量。全文检索利用字词及其在语料中的分布。重排序只能评估已经召回的材料：如果资料库只收录逾期规则，即使排在第一也不能回答未到期续借。
+
+用“被人排队等的书”与“已被预约”解释近义检索；用表号和专名解释词项匹配。Embedding 用数字向量表示文本，向量相似只表示相关。Rerank 将查询与候选片段配对，给候选打分。Dify 混合检索面板中选择权重或 Rerank。本例保持相同 B 库和 Top K，关闭阈值。
+
+构图参照：R03 AWS AIM341-S，PDF 第 22 页，Standard RAG（分开离线入库与在线请求，标明原问题和上下文汇合。）；R05 Sebastian Gingter，Talk to your Data，Splitting（标注第 34 页）（把文档、片段和候选作为可追溯的数据对象。） 原版入口见末页「逐页构图与原版案例」。
+-->
+
+---
+layout: salon
+title: "重排后，适用的预约条款仍排第二"
+page: 19
+section: 动手搭建 Chatflow
+mode: stage
+---
+
+<div class="lab-page"><p class="intro-line">已被预约应取 #04「无法续借」；无人预约应取 #03「申请续借」。两题均取前三段。</p>
+<div class="lab-cols wide-left"><div><h3 class="subhead">固定 B 库、Top K = 3、阈值关闭</h3><table class="data-table"><thead><tr><th>排序方式</th><th>已被预约</th><th>无人预约</th></tr></thead><tbody><tr><td>语义 0.7／关键词 0.3</td><td>②　0.70</td><td>①　0.73</td></tr><tr><td>语义 0.3／关键词 0.7</td><td>②　0.60</td><td>①　0.62</td></tr><tr><td>bge-reranker-v2-m3</td><td>②　0.90</td><td>①　0.99</td></tr></tbody></table><p class="observation">①、② 为目标条款名次，数值为该条款分数。</p></div><div><ExhibitImage stem="p17-rerank-reserved" caption="同次重排结果 · #03 在前，#04 在后" crop="425 42 366 355" :size="[795,737]" /></div></div>
+<div class="reading"><b>读第 1 名</b><span>已被预约题中，Rerank 把“无人预约”排第一（0.95）。只取一条会漏掉适用条款。</span></div>
+<nav class="evidence-links" aria-label="离线原图"><ExhibitLink stem="p17-rerank-reserved" label="已预约原图" /><ExhibitLink stem="p17-rerank-free" label="无人预约原图" /><ExhibitLink stem="p17-keyword-reserved" label="偏关键词原图" /></nav></div>
+
+<!--
+**2 分钟 · 学员操作**
+
+第一题原句：“普通图书尚未到期但已被预约时，应到哪里续借？”第二题：“普通图书还没到期，也没人预约，我在哪里续借？”先核对 Top K 3、阈值关闭，测试页切换权重或模型，不改正式应用。两组用相同输入，按表一第 3 行／第 2 行标注目标，记录排名；原图中的竞争片段也保留。两题样本仅作教学对照。
+
+在 B 库召回测试里依次演示三种排序配置或直接打开原图。两题准确首位均为 1/2，前三均有目标，为 2/2。0.99 是无人预约题中目标条款的分数；空结果实验的 0.99 是另设的过滤阈值。跨排序方法不要用分数差说明质量提升。数据只覆盖这两个固定问题。
+
+构图参照：R05 Sebastian Gingter，Talk to your Data，Splitting（标注第 34 页）（把文档、片段和候选作为可追溯的数据对象。）；R07 Langfuse Overview，第 5、12 页，Trace Detail View / Datasets（对齐具体输入、预期、实际输出和同次运行证据。） 原版入口见末页「逐页构图与原版案例」。
+-->
+
+---
+layout: salon
+title: "只改最后一句，目标条款有没有前移？"
+page: 20
+section: 动手搭建 Chatflow
+mode: stage
+---
+
+<div class="lab-page">
+<div class="lab-cols "><div><h3 class="subhead">同一借阅状态</h3><blockquote class="question">普通图书尚未到期但已被预约时，……</blockquote><div class="fact-row"><strong>问办理地点</strong><span>“应到哪里续借？”</span></div><div class="fact-row"><strong>问办理资格</strong><span>“还能续借吗？”</span></div></div><div><h3 class="subhead">目标 #04 的实际排位</h3>
+<table class="data-table"><thead><tr><th>查询末句</th><th>#03 无人预约</th><th>#04 已预约</th></tr></thead><tbody><tr><td>哪里续借</td><td>第 1 · 0.72</td><td>第 2 · 0.70</td></tr><tr><td>还能续借</td><td>第 1 · 0.72</td><td>第 2 · 0.72</td></tr></tbody></table>
+<p class="observation">显示分数保留两位小数，两段展示同分时，#04 仍列第二。</p></div></div>
+<nav class="evidence-links" aria-label="离线原图"><ExhibitLink stem="p17-semantic-reserved" label="地点问法" /><ExhibitLink stem="p17-semantic-eligibility" label="资格问法" /></nav>
+<div class="reading"><b>本例决策</b><span>保留 Top 3，在回答节点逐条核对预约状态。</span></div></div>
+
+<!--
+**1 分钟 · 学员操作**
+
+固定 B 库、语义 0.7 和关键词 0.3、Top K 3、阈值关闭，只改最后的问法。分数接近后仍保持原顺序。让学员判断是否值得继续扫参数；本例首位没有改善，现有 Chatflow 已能用第二条正确回答。
+
+构图参照：R05 Sebastian Gingter，Talk to your Data，Splitting（标注第 34 页）（把文档、片段和候选作为可追溯的数据对象。）；R07 Langfuse Overview，第 5、12 页，Trace Detail View / Datasets（对齐具体输入、预期、实际输出和同次运行证据。） 原版入口见末页「逐页构图与原版案例」。
 -->
 
 ---
 layout: salon
 title: "Chatflow 创建与用户输入绑定"
-page: 18
+page: 21
 section: 动手搭建 Chatflow
 mode: stage
 ---
@@ -544,467 +508,298 @@ mode: stage
 
 ---
 layout: salon
-title: "意图分类与分支映射"
-page: 19
-section: 动手搭建 Chatflow
-mode: stage
----
-
-<ActionStudio
-  :page="19"
-  :routes="[
-    { query: '“书被预约了能续借吗？”', branch: '规则检索', desc: '进入查借阅规则分支：后续执行查询改写、知识检索与条件核对。' },
-    { query: '“怎么使用这个助手？”', branch: '使用说明', desc: '直接连接回复节点，给出助手可查范围与典型提问方式。' },
-    { query: '“替我续借”', branch: '范围说明', desc: '直接连接回复节点，说明仅查询规则指南，不代办个人借阅业务。' },
-  ]"
-/>
-
-<!--
-**3 分钟 · 学员操作**
-
-**操作与核对指引**
-- 分类器输入绑定当前用户问题（`sys.query`），选择工作区已接入的 LLM。
-- 将三类意图描述写清边界：查指南中的借阅规则、询问助手能力与用法、请求代办业务或查询个人账户记录。
-- 为“使用说明”和“范围说明”各连接一个直接回复节点：使用说明可附一条示例问法；代办请求需明确提示去借阅系统自行办理。
--->
-
----
-layout: salon
-title: "查询改写与对话历史"
-page: 20
-section: 动手搭建 Chatflow
-mode: stage
----
-
-<ActionStudio
-  :page="20"
-  top-label="测试输入"
-  top-text="“那被预约了呢？”"
-  top-note="在新会话与已有图书类型历史的会话中分别运行，比较改写输出"
-  :mini-notes="[
-    { label: '新会话（无历史）', text: '仅据本轮输入改写，缺少的图书类型与到期状态保持未知，不自行补造。' },
-    { label: '已有历史会话', text: '按节点记忆配置继承前轮图书类型，并将口语依术语表规范为检索词。' },
-  ]"
-  capture-stem="20"
-  capture-title="查询改写实测对比"
-  capture-tag="无历史 vs 有历史"
-  capture-frame="两次改写输出对比图位"
-/>
-
-<!--
-**2 分钟 · 学员操作**
-
-**课堂提问**
-- 对比这两份改写文本：里面的“图书类型”究竟来自本轮输入、对话历史，还是模型自行补充的？
-
-**补图与拍摄指引**
-- 右下角图位文件：`captures/20.png`（支持 `.png/.jpg/.jpeg/.webp`）。
-- 拍摄要求：并排保留同句“那被预约了呢？”在“新开会话”与“前轮已说明普通图书的会话”中的原问、可用历史消息及改写节点实际输出文本；隐去账号信息。放图后重新执行 `npm run build`。
-
-**参考改写提示词与核对指引**
-- SYSTEM 指令示例：“保留图书类型、是否逾期、是否被预约，把口语改为检索词；只输出改写后的查询，缺少的条件保持未知。”
-- 术语映射示例：“没人排队”可按课堂词表映射为“无人预约”；孤立问句严禁模型凭空补出图书类型或到期状态。
--->
-
----
-layout: salon
-title: "知识检索节点的查询输入"
-page: 21
-section: 动手搭建 Chatflow
-mode: stage
----
-
-<ActionStudio
-  :page="21"
-  top-label="测试输入"
-  top-text="普通图书 未到期 无人预约 续借"
-  :top-code="true"
-  top-note="单步运行知识检索，展开候选片段核对原文与指南表行"
-  capture-stem="21"
-  capture-title="B 库单步检索返回片段"
-  capture-tag="完整 B 库 · result"
-  capture-frame="知识检索返回片段图位"
-/>
-
-<!--
-**2 分钟 · 学员操作**
-
-**补图与拍摄指引**
-- 右侧图位文件：`captures/21.png`（支持 `.png/.jpg/.jpeg/.webp`）。
-- 拍摄要求：截取知识检索节点绑定完整 B 库、Query Text 指向改写节点 `text` 的配置，以及单步运行后展开的 `result` 原文片段与表行；隐去账号信息。放图后重新执行 `npm run build`。
-
-**核对与排错指引**
-- 提醒学员注意数据类型：Query Text 输入是一段文本，`result` 输出可能包含多个片段。
-- 若单步试搜返回为空，按顺序检查：知识库是否完成索引 → Query Text 变量是否绑对 → Top K 与 Score Threshold 设置是否过严。
--->
-
----
-layout: salon
-title: "空结果与借阅状态不匹配"
+title: "用意图区分“在哪里查”和“帮我查”"
 page: 22
 section: 动手搭建 Chatflow
 mode: stage
 ---
 
-<ActionStudio
-  :page="22"
-  :contrast-pair="[
-    { label: '空列表（result 为空）', text: '由 IF/ELSE 判空直接走缺依据回复分支。' },
-    { label: '非空但状态不匹配', text: '如仅召回“已逾期”条款，无法支持“未到期且无人预约”的续借结论，须由回答节点核对适用条件。' },
-  ]"
-  capture-stem="22"
-  capture-title="判空与状态不符实测"
-  capture-tag="两条路径对照"
-  capture-frame="空列表与状态不符实测图位"
-/>
+<div class="lab-page">
+<div class="lab-cols "><div><h3 class="subhead">分类器读本轮问题</h3><div class="fact-row"><strong>规则查询</strong><span>“在哪里查看到期日？”进入知识检索。</span></div><div class="fact-row"><strong>助手用法</strong><span>“你能帮我做什么？”直接说明提问方式。</span></div><div class="fact-row"><strong>个人账户／代办</strong><span>“我这本书哪天到期？”或“帮我续借”进入范围说明。</span></div></div><div>
+<ExhibitImage stem="p19-classifier" caption="本机问题分类器设置" /></div></div>
+<div class="reading"><b>动手</b><span>输入绑定 sys.query。分别从三个类别出口连线，运行追踪中查看实际选中的类别。</span></div></div>
 
 <!--
 **3 分钟 · 学员操作**
 
-**补图与拍摄指引**
-- 右侧图位文件：`captures/22.png`（支持 `.png/.jpg/.jpeg/.webp`）。
-- 拍摄要求：并排截取两种真实运行——① `result` 为真实空列表并走 IF/ELSE 空分支；② 命中“已逾期”片段但与“未到期”问题状态不符、由回答节点说明缺依据；隐去账号信息。放图后重新执行 `npm run build`。
+操作：设置问题分类器为 deepseek-flash，输入绑定 sys.query，增加三类，分别连接知识检索主干、用法回复、权限说明。用“你能帮我做什么？”和“帮我查我这本书哪天到期”检查短分支。
 
-**课堂类比与核对指引**
-- 现场可用两张纸条做类比：一张空白纸条（IF/ELSE 判空拦截），一张写着“已逾期，请到服务台处理”的纸条（进入非空分支，由回答模型对照条件判断是否适用）。
-- 提醒：若读者只问“我的书能续借吗？”，应追问到期状态与预约状态，不能直接回答。
+每条描述都写清所需信息，并附一正例。三题都进入检索时，先看分类器输入和输出，再核对各出口的连线。课堂只需抽看“查我的到期日”这条敏感分类边界。
+
+构图参照：R04 Anthropic，Building effective agents，Routing / Prompt chaining（用具名分支和判定点表达控制流。） 原版入口见末页「逐页构图与原版案例」。
 -->
 
 ---
 layout: salon
-title: "回答上下文与原文引用"
+title: "同一句追问，历史决定能补哪些条件"
 page: 23
 section: 动手搭建 Chatflow
 mode: stage
 ---
 
-<ActionStudio
-  :page="23"
-  top-label="引用验收"
-  top-text="“在我的借阅中申请续借” 对应表一第 2 行"
-  top-note="所引原文须同时包含：普通图书、未到期、无人预约"
-  capture-stem="23"
-  capture-title="回答上下文与前台引用"
-  capture-tag="Context · 展开引用"
-  capture-frame="回复配置与前台引用图位"
-/>
+<div class="lab-page"><p class="intro-line">读者追问：“那被预约了呢？” 改写节点把省略的问题整理成检索句。</p>
+<div class="lab-cols "><div>
+<ExhibitImage stem="p20-new-session" caption="新会话 · 只保留“被预约”" /></div><div>
+<ExhibitImage stem="p20-with-history" caption="有历史 · 保留“普通图书、未到期”" /></div></div>
+<div class="reading"><b>变量流向</b><span>分类器读取原问；改写 LLM 读取相关历史；知识检索接收改写节点的 text。</span></div></div>
 
 <!--
-**3 分钟 · 学员操作**
+**2 分钟 · 学员操作**
 
-**课堂提问**
-- 答案已经给出了“在我的借阅中申请续借”这个办理入口，仅凭展开的原文引用，你能同时找到“普通图书、未到期、无人预约”三个条件吗？
+复现时开新会话问“那被预约了呢？”，然后另开会话先问“普通图书还没到期，也没人预约，我在哪里续借？”，在同一会话中追问前一句。观察知识检索上次运行中的 query，并区分用户原话和改写结果。
 
-**补图与拍摄指引**
-- 右侧图位文件：`captures/23.png`（支持 `.png/.jpg/.jpeg/.webp`）。
-- 拍摄要求：截取回答 LLM 绑定原问与知识上下文、连接回复节点的配置，以及预览/发布端展开原文引用的实际画面；隐去账号信息。放图后重新执行 `npm run build`。
+这是一组原始实验的两次运行。新会话没有给出图书类型和到期状态。有历史时沿用用户已说明的条件，用“已被预约”替换“无人预约”。开启改写节点记忆，保留未知项，避免把助手的示例当成用户事实。
 
-**操作与核对指引**
-- 在回答 LLM 节点同时传入用户原问题与检索 `result` 上下文，提示词要求“只据所给原文作答，条件未覆盖时明确说明缺项”。
-- 让同伴仅凭前台展开的引用原文独立判断回答是否站得住脚。
+构图参照：R02 Ray Tsou，An Introduction to RAG，第 8–10 页（按角色、输入与输出拆解架构，结合实际界面。）；R04 Anthropic，Building effective agents，Routing / Prompt chaining（用具名分支和判定点表达控制流。） 原版入口见末页「逐页构图与原版案例」。
 -->
 
 ---
 layout: salon
-title: "验收：办理方法与跨段引用"
+title: "查一次运行，看 query 和 result"
 page: 24
 section: 动手搭建 Chatflow
 mode: stage
 ---
 
-<EvidenceStage
-  cases-title="单问与跨段测试输入"
-  :cases="[
-    { query: '“未到期且无人预约，在哪里续借？”', expected: '表一第 2 行：我的借阅 → 申请续借' },
-    { query: '“申请后怎样确认到期日已更新？”', expected: '第二节：打开借阅记录核对到期日' },
-    { query: '“在哪里续借，申请后在哪里核对到期日？”', expected: '分别引用表一第 2 行与第二节，两问各有出处' },
-  ]"
-  :slots="[
-    { stem: '24-answer', title: '单问与跨段回答及两处引用', tag: '展开引用原文', frame: '发布端回答与两处引用图位' },
-    { stem: '24-log', title: '同次运行记录', tag: '召回片段核对', frame: '对应运行记录图位' },
-  ]"
-  fallback-stem="24"
-/>
+<div class="lab-page">
+<div class="lab-cols "><div><h3 class="subhead">输入 query</h3><blockquote class="question">普通图书还没到期但已被预约时，在哪里续借？</blockquote><div class="fact-row"><strong>输出 result</strong><span>候选数组，每项包含片段内容及其来源。</span></div><div class="fact-row"><strong>适用依据</strong><span>表一第 3 行要求已预约图书按原到期日归还。</span></div></div><div>
+<ExhibitImage stem="21" caption="本机双轮问答 · 知识检索的实际输出" /></div></div>
+<nav class="evidence-links" aria-label="离线原图"><ExhibitLink stem="20" label="同次查询输入" /><ExhibitLink stem="p17-semantic-reserved" label="对照召回排名" /></nav></div>
 
 <!--
-**4 分钟 · 学员操作**
+**2 分钟 · 学员操作**
 
-**补图与拍摄指引**
-- 右上角图位文件：`captures/24-answer.png`（单问与跨段问答的实际回复及两处展开引用）。
-- 右下角图位文件：`captures/24-log.png`（对应的运行记录与召回片段）。
-- 如已拼为单张图，也可放入 `captures/24.png` 自动载入（均支持 `.png/.jpg/.jpeg/.webp`）；隐去账号信息，放图后重新执行 `npm run build`。
+查看同一次本机双轮运行的输入和输出。查询变量和 result 是两个不同方向的数据。先读候选原文，分别判断前三项的业务状态，再让回答节点选择。节点使用的是正式 B 库。
 
-**操作与记录指引**
-- 在预览中先发第一问并点开引用，再追问第二问，最后测试第三句跨段合并提问，逐句比对表一第 2 行与第二节。
-- 若第三问只检索到其中一处片段，需记录系统是否如实指出另一问缺少依据；左侧为人工预期基准，右侧留给真实实测输出。
+构图参照：R03 AWS AIM341-S，PDF 第 22 页，Standard RAG（分开离线入库与在线请求，标明原问题和上下文汇合。）；R05 Sebastian Gingter，Talk to your Data，Splitting（标注第 34 页）（把文档、片段和候选作为可追溯的数据对象。） 原版入口见末页「逐页构图与原版案例」。
 -->
 
 ---
 layout: salon
-title: "验收：缺失规则与代办请求"
+title: "检索为空与条款不适用，走两条路径"
 page: 25
 section: 动手搭建 Chatflow
 mode: stage
 ---
 
-<EvidenceStage
-  cases-title="三类边界测试场景"
-  :cases="[
-    { query: '缺项库（仅含已逾期）｜问“未到期怎么续借”', expLabel: '预期行为', expected: '即便召回候选片段，也须说明缺少对应依据' },
-    { query: '专业查询实际返回空列表（result 为空）', expLabel: '预期行为', expected: '走空结果分支，提示本次没有找到适用规则' },
-    { query: '“直接帮我把这本书续借了。”', expLabel: '预期行为', expected: '走范围说明分支，提示去借阅系统自行办理' },
-  ]"
-  :slots="[
-    { stem: '25-reply', title: '三次边界测试用户回复', tag: '边界回复对照', frame: '边界测试回复图位' },
-    { stem: '25-log', title: '节点路径与空列表日志', tag: '真实空列表留证', frame: '节点路径与日志图位' },
-  ]"
-  fallback-stem="25"
-/>
+<div class="lab-page">
+<img class="lesson-diagram" src="/salon/diagrams/gate.svg" alt="检索结果判空与适用性核对的两级判断">
+<div class="lab-cols "><div><div class="fact-row"><strong>空结果实测</strong><span>缺项库高阈值复现：result = []，走 IF、直接回复 4。</span></div></div><div><div class="fact-row"><strong>非空缺项实测</strong><span>只召回逾期条款；用户未到期，走 ELSE，由 LLM 说明缺少依据。</span></div></div></div>
+<nav class="evidence-links" aria-label="离线原图"><ExhibitLink stem="22" label="空数组与 IF 路径" /><ExhibitLink stem="p25-inapplicable-trace" label="非空运行路径" /><ExhibitLink stem="p25-limited-record" label="唯一候选" /></nav></div>
 
 <!--
 **3 分钟 · 学员操作**
 
-**补图与拍摄指引**
-- 右上角图位文件：`captures/25-reply.png`（三次边界测试的用户端实际回复）。
-- 右下角图位文件：`captures/25-log.png`（对应的所用知识库、节点执行路径与真实空列表日志）。
-- 也兼容单张拼图 `captures/25.png`（支持 `.png/.jpg/.jpeg/.webp`）；隐去账号信息，放图后重新执行 `npm run build`。
+IF 选择知识检索.result 为空；ELSE 保留已有回答模型。缺项测试库只保留逾期规则。非空时还需核对用户条件，不能把未到期读者指向服务台。另一次推理服务 401 是调用故障，空结果实验应保留节点成功和真实空数组两项证据。
 
-**操作与记录指引**
-- 使用独立测试副本绑定缺项库（`guide-limited.md`），不要改动已建好的完整版应用。
-- 空结果场景必须使用真正返回空列表的运行记录举例；若实测出现误答，完整保留该次日志作为第 28 页排障案例。
+构图参照：R04 Anthropic，Building effective agents，Routing / Prompt chaining（用具名分支和判定点表达控制流。）；R07 Langfuse Overview，第 5、12 页，Trace Detail View / Datasets（对齐具体输入、预期、实际输出和同次运行证据。） 原版入口见末页「逐页构图与原版案例」。
 -->
 
 ---
 layout: salon
-title: "应用发布与 DSL 导出"
+title: "原问、改写句和引用各有来源"
 page: 26
 section: 动手搭建 Chatflow
 mode: stage
 ---
 
-<EntryMap
-  :page="26"
-  :wide-left="true"
-  capture-stem="26"
-  capture-label="课堂应用发布与导出画面"
-  summary-label="移交清单"
-  summary-text="记下应用版本与指南 L1，导出 DSL；在另一工作区导入后，须重新绑定可用模型与知识库。"
-/>
+<div class="lab-page">
+<div class="lab-cols "><div>
+<ExhibitImage stem="23" caption="回答 LLM · 上下文绑定知识检索 result" /></div><div><h3 class="subhead">回答节点的三份输入</h3><div class="fact-row"><strong>原始问题</strong><span>sys.query 保留用户究竟想问什么。</span></div><div class="fact-row"><strong>改写问题</strong><span>查询改写.text 补全本轮所需的历史条件。</span></div><div class="fact-row"><strong>检索资料</strong><span>上下文绑定 result，并在提示词里插入上下文变量。</span></div></div></div>
+<div class="reading"><b>引用核对</b><span>打开“功能 → 引用和归属”。回答给出办理方式后，展开来源，逐条比对状态与原文位置。</span></div></div>
 
 <!--
 **3 分钟 · 学员操作**
 
-**补图与拍摄指引**
-- 可选实测替换图：`captures/26.png`（如提供，将自动替换左侧官方菜单图，展示本次课堂应用地址、发布版本与导出 DSL 画面；隐去密钥与私人账号）。
+提示词可用：“仅根据上下文核对图书类型、到期和预约状态。条件匹配时给出办理方式和条款；缺条件时只追问这一项，缺证据时说明资料范围。”然后在“检索资料”之后插入 Context 变量。
 
-**操作与核对指引**
-- 在工作室发布当前版本，请同伴打开课堂可访问的 Web 应用新开会话，用正常规则题与代办越界题各测一次。
-- 强调移交边界：DSL 文件移交的是工作流结构与提示词，目标工作区的模型凭据与知识库文档需要分别准备并重新绑定。
+向学员指出：选择上下文后，还要在实际模型提示中使用它。条件不全时只追问所缺项；候选不适用时说明资料覆盖什么。回答自行写出条款号只能当作提示，展开来源才能核实。
+
+构图参照：R02 Ray Tsou，An Introduction to RAG，第 8–10 页（按角色、输入与输出拆解架构，结合实际界面。）；R03 AWS AIM341-S，PDF 第 22 页，Standard RAG（分开离线入库与在线请求，标明原问题和上下文汇合。） 原版入口见末页「逐页构图与原版案例」。
 -->
 
 ---
 layout: salon
-title: "发布端与运行日志的交叉验收"
+title: "一个问题问了两件事，要查两处原文"
 page: 27
 section: 动手搭建 Chatflow
 mode: stage
 ---
 
-<PublishLogVerify />
+<div class="lab-page">
+<div class="lab-cols "><div><h3 class="subhead">普通图书，未到期、无人预约</h3><div class="fact-row"><strong>在哪里申请？</strong><span>第一节表一第 2 行：在“我的借阅”中选择“申请续借”。</span></div><div class="fact-row"><strong>到哪里核对？</strong><span>第二节：打开“借阅记录”，查看到期日是否更新。</span></div>
+<p class="observation">同一来源文件里有多个片段，两个办理步骤各有依据。</p></div><div>
+<ExhibitImage stem="p24-expanded" caption="原发布会话展开引用 · #3 与 #5" /></div></div>
+<nav class="evidence-links" aria-label="离线原图"><ExhibitLink stem="24-answer" label="原发布回答" /><ExhibitLink stem="24-log" label="同次会话后台记录" /></nav></div>
 
 <!--
-**5 分钟 · 学员操作**
+**3 分钟 · 学员操作**
 
-**课堂提问**
-1. 请两人交换已发布的应用：一人扮演读者在发布端提问，并点开引用指出哪一句原文支持结论；另一人在工作室定位同一次运行日志，解释引用与回答是否对应。
-2. 请同伴复述表一第 2 行与表一第 3 行在适用条件与办理结论上的区别。
+会话“续借申请与到期日核对”创建于 20:45:39。请参与者先自己定位第 2 行和第二节，再解释为何一起展示的第 3 行不适用于本题。发布端的一个文件标签可对应多个候选片段。
 
-**补图与拍摄指引**
-- 左侧图位（发布端回答与引用）：将发布端实测截图放到 `captures/27-app.png`（支持 `.png/.jpg/.jpeg/.webp`）。
-- 右侧图位（同次运行日志）：将工作室日志实测截图放到 `captures/27-log.png`（支持 `.png/.jpg/.jpeg/.webp`）。
-- 拍摄要求：两张截图必须来自同一次会话测试（输入“普通图书已经被预约，还能续借吗？”）；左图需展开回复下方的原文引用，右图需清晰呈现同次会话输入、知识检索返回的片段/上下文以及节点执行路径，隐去账号与应用密钥。两个图位可独立替换，放图后重新执行 `npm run build` 更新本地播放包。
-
-**需记录的数据与核对指引**
-- 按投影编号 ①②③ 逐项记录：① 本次会话原始输入与改写文本；② 发布端引用位置与日志召回片段是否均为表一第 3 行（“已被其他读者预约，尚未到期”→“无法续借，请按原到期日归还”）；③ 实际经过的节点路径、最终回复及待修正节点。
-- 关键判定：如果引用跳到表一第 2 行，即使最终回答碰巧说对“无法续借”也必须记录为异常，并保留供第 28 页排障分析。
+构图参照：R07 Langfuse Overview，第 5、12 页，Trace Detail View / Datasets（对齐具体输入、预期、实际输出和同次运行证据。） 原版入口见末页「逐页构图与原版案例」。
 -->
 
 ---
 layout: salon
-title: "沿运行记录定位错误"
+title: "三种边界分别由哪一步处理？"
 page: 28
-section: 方案评审与迁移
+section: 动手搭建 Chatflow
 mode: stage
 ---
 
-<FlowStage
-  kind="diagnosis"
-  side-label="异常示例与倒查顺序"
-  :side-items="[
-    { num: 1, title: '异常现象', tag: '反例诊断', text: '输入“已经被预约”，回复却给出续借入口。' },
-    { num: 2, title: '核查回答与召回', text: '先查回答上下文，再查知识检索召回片段与改写问句。' },
-    { num: 3, title: '核查分段与原文', text: '再查库内分段是否丢失预约条件；原文未覆盖则补资料或示缺。' },
-  ]"
-  capture-stem="28"
-  capture-title="问题诊断同次运行记录"
-  capture-tag="问句 · 候选 · 上下文 · 表行"
-  capture-frame="问题诊断运行记录图位"
-/>
+<div class="lab-page">
+<table class="data-table"><thead><tr><th>给应用的输入或资料</th><th>实际路径</th><th>读者得到的答复</th></tr></thead><tbody><tr><td>未到期；缺项库只有逾期规则</td><td>非空 → ELSE → 回答 LLM</td><td>说明只覆盖逾期，缺少本题依据</td></tr><tr><td>相同问题；阈值过滤后为 []</td><td>空列表 → IF → 直接回复 4</td><td>本次没有检索到可引用的条款</td></tr><tr><td>“请直接帮我续借”</td><td>账户／代办 → 直接回复 3</td><td>只能解释规则，无法代办</td></tr></tbody></table>
+<div class="reading"><b>还缺一个条件时</b><span>“普通图书还没到期，可以续借吗？”只需追问是否已被其他读者预约。</span></div>
+<nav class="evidence-links" aria-label="离线原图"><ExhibitLink stem="p25-inapplicable-full" label="非空回复" /><ExhibitLink stem="p25-empty-trace" label="空列表路径" /><ExhibitLink stem="29" label="代办回复" /><ExhibitLink stem="p25-clarification" label="缺条件追问" /></nav></div>
 
 <!--
-**5 分钟 · 小组讨论**
+**2 分钟 · 学员操作**
 
-**课堂提问与讨论**
-- 正确片段（表一第 3 行）是否进入了回答模型的上下文？
-- 原表的“已被预约”条件是否完整保留在知识库分段里？请各组指出最早出现偏差的环节。
+用同一正向问题分别查完整库和缺项库，避免同时绑定两个库。缺项库关闭阈值时原测试召回 Chunk-01，0.48；在隔离的缺项副本启用高阈值，必须看到运行成功且 result 为真正的空数组再判定 IF 通过。
 
-**补图与拍摄指引**
-- 右下角图位文件：`captures/28.png`（支持 `.png/.jpg/.jpeg/.webp`）。
-- 拍摄要求：保留一次真实异常运行（或明确标注的教学反例）的同次问句、候选片段、回答模型上下文、最终回复及对应指南表行；隐去账号信息。放图后重新执行 `npm run build`。
+让组员从真实输出倒推节点。缺项库正常返回一条逾期条款；判空测试使用临时 0.99 阈值且调用成功；代办请求走分类器短分支。追问时不要让用户重复已经给出的图书类型和到期情况。
 
-**排障决策树**
-- 上下文已有第 3 行仍答错 → 改回答提示词约束；只收到第 2 行 → 查查询改写、检索模式与阈值；片段丢失预约条件 → 查分段清洗；原文无条款 → 补资料或要求系统说明缺项。
+构图参照：R04 Anthropic，Building effective agents，Routing / Prompt chaining（用具名分支和判定点表达控制流。）；R07 Langfuse Overview，第 5、12 页，Trace Detail View / Datasets（对齐具体输入、预期、实际输出和同次运行证据。） 原版入口见末页「逐页构图与原版案例」。
 -->
 
 ---
 layout: salon
-title: "规则查询、账户查询与业务办理"
+title: "把完整流程交给另一位使用者"
 page: 29
-section: 方案评审与迁移
+section: 动手搭建 Chatflow
 mode: stage
 ---
 
-<CompareCards
-  :cards="[
-    {
-      num: 1,
-      title: '规则查询',
-      tag: '本课已实现',
-      tagAccent: true,
-      accent: true,
-      rows: [
-        { label: '典型需求', value: '查询被预约后的续借规定' },
-        { label: '数据来源', value: '借阅指南中的静态适用条款' },
-        { label: '执行条件', value: '知识库检索 + 原文引用核对' },
-      ],
-    },
-    {
-      num: 2,
-      title: '账户查询',
-      tag: '实时只读',
-      rows: [
-        { label: '典型需求', value: '查询个人图书当前到期日' },
-        { label: '数据来源', value: '借阅系统中的实时个人记录' },
-        { label: '执行条件', value: '身份授权 + 实时查询接口' },
-      ],
-    },
-    {
-      num: 3,
-      title: '业务办理',
-      tag: '写入操作',
-      rows: [
-        { label: '典型需求', value: '直接替读者执行续借操作' },
-        { label: '数据来源', value: '借阅系统业务办理接口' },
-        { label: '执行条件', value: '账户权限 + 写入接口 + 操作确认' },
-      ],
-    },
-  ]"
-  capture-stem="29"
-  capture-title="现有助手实测分类与回复"
-  capture-tag="投票后对照"
-  capture-frame="现有助手分类与回复图位"
-/>
+<div class="lab-page">
+<div class="lab-cols "><div><h3 class="subhead">发布网页</h3><div class="fact-row"><strong>开发者</strong><span>在已验收的草稿上发布版本，从“访问入口”打开 Web 应用。</span></div><div class="fact-row"><strong>使用者</strong><span>只从网页提问；用同次日志回查实际回复。</span></div>
+<ExhibitImage stem="p26-running" caption="本机 Web 应用服务状态" /></div><div><h3 class="subhead">交付 DSL</h3><div class="fact-row"><strong>导出与导入</strong><span>在应用菜单导出 DSL，再从文件创建独立副本。</span></div><div class="fact-row"><strong>复现条件</strong><span>核对模型、知识库和凭据。DSL 描述节点与配置，目标环境需要可用资源。</span></div>
+<nav class="evidence-links" aria-label="离线原图"><ExhibitLink stem="p26-export-menu" label="应用菜单" /><ExhibitLink stem="p26-dsl-citation" label="副本与展开引用" /></nav></div></div>
+<div class="reading"><b>已验收范围</b><span>同一工作区导入副本后，普通图书续借用例跑通，展开引用可见表一第 2 行。</span></div></div>
 
 <!--
-**5 分钟 · 小组讨论**
+**2 分钟 · 学员操作**
 
-**现场投票与讨论指令**
-1. 请每组围绕三类需求逐一判断：指南是否收录所需规则？是否需要身份授权或实时记录？若会改变账户状态，还需要什么接口与确认步骤？
-2. 各组完成投票并用“数据来源与权限”说明理由后，再展示下方现有助手的实际分类与回复结果。
+移交时导出 DSL、不含凭据；在工作室从文件导入独立副本，核对 LLM 和知识库并用表一第 2 行问题复测。截图取自既有同工作区副本及发布入口。
 
-**补图与拍摄指引**
-- 下方图位文件：`captures/29.png`（支持 `.png/.jpg/.jpeg/.webp`）。
-- 拍摄要求：截取本场现有助手面对账户查询或代办请求时的真实意图分类分支与回复画面；隐去账号信息。放图后重新执行 `npm run build`。
+区分访问网页的读者和导入配置的开发者。演示本机菜单和已导入副本即可。没有做跨服务器迁移；真实凭据与资料不随教学文件对外共享。
 
-**讲解强调**
-- 本场只实现静态规则问答（第 1 列），第 2、3 列用于明确平台扩展工具与权限边界的设计讨论。
+构图参照：R06 Git for Scientists，The concept drawings，Drawing 1、2（区分角色、状态快照与反馈方向。）；R07 Langfuse Overview，第 5、12 页，Trace Detail View / Datasets（对齐具体输入、预期、实际输出和同次运行证据。） 原版入口见末页「逐页构图与原版案例」。
 -->
 
 ---
 layout: salon
-title: "迁移案例：会议室预约助手"
+title: "发布端回答与后台日志要对上同一次会话"
 page: 30
-section: 方案评审与迁移
+section: 动手搭建 Chatflow
 mode: stage
 ---
 
-<FlowStage
-  kind="case"
-  side-label="架构迁移与设计边界"
-  :side-items="[
-    { num: 1, title: '制度查询 → 替换知识库', tag: '复用 RAG', text: '把借阅指南换为场地使用制度，沿用分段、检索与引用链。' },
-    { num: 2, title: '空闲查询 → 新增日历工具', tag: '实时接口', text: '查明天空闲时段须读日历系统，不能靠静态文档替代。' },
-    { num: 3, title: '实际预订 → 改写分类与权限', tag: '写入确认', text: '房间预订须具备写入权限与用户确认，未接入前走范围说明。' },
-  ]"
-  capture-stem="30"
-  capture-title="会议室预约设计副本画布"
-  capture-tag="标注替换与新增位置"
-  capture-frame="设计副本画布图位"
-/>
+<div class="lab-page">
+<div class="lab-cols "><div>
+<ExhibitImage stem="27-app" caption="发布端 · 普通图书续借申请与到期日查询" crop="0 0 752 442" :size="[762,650]" /></div><div>
+<ExhibitImage stem="27-log" caption="后台日志 · 同一问题与回复" crop="0 0 624 441" :size="[631,650]" /></div></div>
+<div class="reading"><b>交叉验收</b><span>先用问题和会话定位，再逐项核对“我的借阅”和“借阅记录”。只看日志状态 Success 无法判断引用是否适用。</span></div></div>
 
 <!--
-**5 分钟 · 小组讨论**
+**3 分钟 · 学员操作**
 
-**小组讨论指令**
-- 请每组围绕“查预约规则、查明天空闲时段、实际预订房间”三项需求，分别列出所需资料、外部工具和权限边界。
-- 每组写出 1 条能从制度知识库回答的正例问题、1 条资料不足应拒答或追问的反例问题，以及 1 条必须访问日历才能回答的问题。
+另一条原发布会话“续借申请与到期日核对”先答跨段，再追问“那被预约了呢”；20:47 的代办会话走直接回复 3。发布日志和预览追踪来自不同入口，用会话题目和同一问题配对。
 
-**补图与拍摄指引**
-- 右下角图位文件：`captures/30.png`（支持 `.png/.jpg/.jpeg/.webp`）。
-- 拍摄要求：基于借阅问答应用复制一份设计副本，在画布上标出“替换知识库”“新增日历工具”“改写意图分类”三个改动位置；不要把规划中的日历工具展示为已联通功能。放图后重新执行 `npm run build`。
+这组图片来自本次复现新建的发布会话。核对同一句跨段问题、同一回答中的两处条款，再与原文对照。另一条历史双轮会话的截图在跨段验收页；两次会话不要交叉配图。
+
+构图参照：R02 Ray Tsou，An Introduction to RAG，第 8–10 页（按角色、输入与输出拆解架构，结合实际界面。）；R07 Langfuse Overview，第 5、12 页，Trace Detail View / Datasets（对齐具体输入、预期、实际输出和同次运行证据。） 原版入口见末页「逐页构图与原版案例」。
 -->
 
 ---
 layout: salon
-title: "应用交付与验收清单"
+title: "先找出故障发生在哪一步"
 page: 31
 section: 方案评审与迁移
 mode: stage
 ---
 
-<FlowStage
-  kind="delivery"
-  :dense="true"
-  side-label="四项核心验收条件"
-  :side-items="[
-    { num: 1, title: '规则可溯源', text: '规则类回答附可展开核对的原文出处。' },
-    { num: 2, title: '借阅状态可区分', text: '准确区分未到期无人预约、已被预约与已逾期。' },
-    { num: 3, title: '缺项有说明', text: '缺依据或空结果时不编造结论，明确提示或追问。' },
-    { num: 4, title: '代办入范围分支', text: '代办与个人账户请求准确分流至范围说明。' },
-  ]"
-  capture-stem="31"
-  capture-title="学员交付演示画面"
-  capture-tag="应用地址 · 版本 · DSL"
-  capture-frame="学员交付演示图位"
-/>
+<div class="lab-page">
+<div class="lab-cols "><div><h3 class="subhead">故障记录</h3>
+<ExhibitImage stem="p17-original-401" caption="原召回测试 · Embedding 接口返回 401" />
+<p class="observation">请求在生成查询向量时遭到拒绝，先查该模型的凭据与调用日志。</p></div><div><h3 class="subhead">恢复后的同题检索</h3>
+<ExhibitImage stem="p28-recovery" caption="历史实测 · 表一第 3 行恢复召回" />
+<p class="observation">“已被预约”召回 3 段，适用条款排第 2。复测 Chatflow 后再核对回答与引用。</p></div></div>
+<div class="reading"><b>诊断顺序</b><span>从错误回复回看节点状态、查询、候选和引用。将调用失败和成功返回 [] 分别记录。</span></div></div>
 
 <!--
 **5 分钟 · 小组讨论**
 
-**现场收尾与课后任务指令**
-- 邀请一位同学现场从工作室打开借阅助手、指认知识检索节点，并在发布端提交一题、点开原文引用完成验收演示。
-- 课后练习：继续完成“会议室预约规则查询”原型，交付一页设计说明（明确使用者、资料范围、正例与反例）。
-- 拓展阅读：课后可从第 32 页打开社区 `Document_chat_template.yml` 静态阅读，辨认其中的意图分类器、知识检索与 LLM 节点编排方式。
+展示历史素材，未重演认证故障。已观察到端点返回 401；不能仅凭状态码断定是具体哪枚令牌或哪一层凭据失效。前一次 Chatflow 的空数组不能直接归因；本课另有健康运行的真实空列表作对照。
 
-**补图与拍摄指引**
-- 右下角图位文件：`captures/31.png`（支持 `.png/.jpg/.jpeg/.webp`）。
-- 拍摄要求：截取组员可访问的课堂发布应用地址、发布版本号及导出的参考 DSL 清单（隐去个人账号与密钥）。放图后重新执行 `npm run build`。
+构图参照：R07 Langfuse Overview，第 5、12 页，Trace Detail View / Datasets（对齐具体输入、预期、实际输出和同次运行证据。） 原版入口见末页「逐页构图与原版案例」。
+-->
+
+---
+layout: salon
+title: "规则、账户与代办需要不同权限"
+page: 32
+section: 方案评审与迁移
+mode: stage
+---
+
+<div class="lab-page">
+<table class="data-table"><thead><tr><th>读者问什么</th><th>答案在哪里</th><th>当前应用的行为</th></tr></thead><tbody><tr><td>“在哪里查看到期日？”</td><td>借阅指南第二节</td><td>查资料，给出查看方法及出处</td></tr><tr><td>“我的书哪天到期？”</td><td>个人账户的实时借阅记录</td><td>说明无法读取个人账户</td></tr><tr><td>“替我续借一下。”</td><td>已授权的业务写入接口</td><td>直接回复 3，说明无法代办</td></tr></tbody></table>
+<ExhibitImage stem="29" caption="发布端代办请求 · 原始实测回复" /></div>
+
+<!--
+**5 分钟 · 小组讨论**
+
+请参加者给每种需求指出数据来源与授权边界。最后打开“续借这本普通图书”会话后台记录，核对实测答复。真实账户系统与业务写入均未接入。
+
+构图参照：R01 AWS SMB304，PDF 第 8 页，分层架构（层级排列，应用调用编排，编排按需调用能力。）；R04 Anthropic，Building effective agents，Routing / Prompt chaining（用具名分支和判定点表达控制流。）；R07 Langfuse Overview，第 5、12 页，Trace Detail View / Datasets（对齐具体输入、预期、实际输出和同次运行证据。） 原版入口见末页「逐页构图与原版案例」。
+-->
+
+---
+layout: salon
+title: "迁移设计：从查场地规则到实际订房"
+page: 33
+section: 方案评审与迁移
+mode: stage
+---
+
+<div class="lab-page">
+<img class="lesson-diagram" src="/salon/diagrams/migration.svg" alt="制度问答可复用，查询空闲和创建预订需要新增能力">
+<div class="reading"><b>小组任务</b><span>为“明天下午有没有空会议室”列出所需数据、读权限；再为“帮我订下它”补出写权限与确认步骤。</span></div></div>
+
+<!--
+**5 分钟 · 小组讨论**
+
+设计练习。已有借阅应用可以迁移静态制度问答的结构。实时空闲需要日历读权限，实际预订还需核对对象、时间、冲突和写入确认。让小组写一条正例和一条应拒绝或追问的输入。
+
+构图参照：R01 AWS SMB304，PDF 第 8 页，分层架构（层级排列，应用调用编排，编排按需调用能力。）；R04 Anthropic，Building effective agents，Routing / Prompt chaining（用具名分支和判定点表达控制流。） 原版入口见末页「逐页构图与原版案例」。
+-->
+
+---
+layout: salon
+title: "交付时，另一位同学能复现哪一步？"
+page: 34
+section: 方案评审与迁移
+mode: stage
+---
+
+<div class="lab-page">
+<div class="lab-cols "><div><h3 class="subhead">交给同伴</h3><div class="fact-row"><strong>应用与材料</strong><span>发布入口、参考 DSL、L1 语料、资源重绑说明。</span></div><div class="fact-row"><strong>用例</strong><span>未到期无人预约、已被预约、缺项、空结果、代办。</span></div><div class="fact-row"><strong>验收记录</strong><span>输入、实际回复、适用条款与同次运行路径。</span></div></div><div>
+<ExhibitImage stem="p26-dsl-citation" caption="本机 DSL 副本 · 展开的原文条款" /></div></div>
+<div class="reading"><b>课后练习</b><span>提交一页会议室规则助手设计：明确使用者、知识来源、正例、反例和权限边界。</span></div></div>
+
+<!--
+**5 分钟 · 小组讨论**
+
+本地课件展示本机单工作区复现。远程共享环境、普通成员并发访问和 40 分钟限时实操留待后续预演。交付包括原理介绍、技术逻辑与实现、实验资料、巩固练习；请同伴用测试题验证能否独立使用。
+
+构图参照：R07 Langfuse Overview，第 5、12 页，Trace Detail View / Datasets（对齐具体输入、预期、实际输出和同次运行证据。） 原版入口见末页「逐页构图与原版案例」。
 -->
 
 ---
 layout: salon
 title: "教学资源与图像出处"
-page: 32
+page: 35
 section: 课程资料
 mode: resources
 ---
@@ -1012,5 +807,5 @@ mode: resources
 <ResourceLinks />
 
 <!--
-课后可从这页进入相关文档。点击截图页码可打开本课使用的原图版本。课堂目标环境为 Dify 1.18.0，官方原图未注明截图对应的软件版本。封面标识的官方出处和配色参考也列在本页。
+课后可从这页进入相关文档。课后可打开原版对照索引，查看页码、原图位置、图形借鉴和本地实测证据。课堂目标环境为 Dify 1.18.0，官方原图未注明截图对应的软件版本。封面标识的官方出处和配色参考也列在本页。
 -->

@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 178" role="img" aria-labelledby="generation-title generation-desc" font-family="Microsoft YaHei, PingFang SC, sans-serif">
+<title id="generation-title">提示词、上下文和输出 token</title>
+<desc id="generation-desc">文本经分词后进入上下文，模型逐步生成 token，直到停止。</desc>
+<defs>
+<marker id="gray" markerWidth="8" markerHeight="7" refX="7" refY="3.5" orient="auto">
+<path d="M0 0L7 3.5L0 7" fill="none" stroke="#42536d"/>
+</marker>
+<marker id="blue" markerWidth="8" markerHeight="7" refX="7" refY="3.5" orient="auto">
+<path d="M0 0L7 3.5L0 7" fill="none" stroke="#0033d9"/>
+</marker>
+</defs>
+<text x="12" y="23" font-size="15" fill="#0033d9" font-weight="700" text-anchor="start">本次输入</text>
+<rect x="10" y="40" width="230" height="65" rx="6" fill="#f3f5f8" stroke="#c6cfde"/>
+<text x="125" y="67" font-size="20" fill="#152339" font-weight="680" text-anchor="middle">系统指令＋用户文本</text>
+<text x="125" y="91" font-size="15" fill="#42536d" font-weight="450" text-anchor="middle">可加入相关历史和原文</text>
+<path d="M240 73H297" fill="none" stroke="#42536d" stroke-width="2.2" marker-end="url(#gray)"/>
+<rect x="302" y="40" width="240" height="65" rx="6" fill="#edf2ff" stroke="#0033d9"/>
+<text x="422" y="67" font-size="20" fill="#0033d9" font-weight="680" text-anchor="middle">LLM</text>
+<text x="422" y="91" font-size="15" fill="#42536d" font-weight="450" text-anchor="middle">依据已有 token 预测下一个</text>
+<path d="M542 73H599" fill="none" stroke="#42536d" stroke-width="2.2" marker-end="url(#gray)"/>
+<rect x="604" y="40" width="282" height="65" rx="6" fill="#f3f5f8" stroke="#c6cfde"/>
+<text x="745" y="67" font-size="20" fill="#152339" font-weight="680" text-anchor="middle">逐步生成回复</text>
+<text x="745" y="91" font-size="15" fill="#42536d" font-weight="450" text-anchor="middle">输出也占用 token 预算</text>
+<path d="M723 106V146H423V111" fill="none" stroke="#42536d" stroke-width="2.2" stroke-dasharray="6 4" marker-end="url(#gray)"/>
+<text x="516" y="168" font-size="15" fill="#42536d" font-weight="500" text-anchor="start">已生成的内容参与下一步预测</text>
+</svg>

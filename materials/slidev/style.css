@@ -1,3 +1,4 @@
+@import './lesson.css';
 :root { color-scheme: light; }
 .salon { --ink:#17181c; --accent:#0033ff; --emblem:#0033ff; --rule:#d9dce4; background:#ffffff; color:var(--ink); font-family:"Microsoft YaHei","PingFang SC","Noto Sans CJK SC",sans-serif; height:100%; width:100%; padding:27px 46px 18px; box-sizing:border-box; display:flex; flex-direction:column; }
 .salon header,.salon footer { display:flex; justify-content:space-between; align-items:center; flex:none; }

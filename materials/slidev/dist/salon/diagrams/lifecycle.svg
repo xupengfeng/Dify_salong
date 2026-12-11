@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 190" role="img" aria-labelledby="lifecycle-title lifecycle-desc" font-family="Microsoft YaHei, PingFang SC, sans-serif">
+<title id="lifecycle-title">版本发布与日志反馈</title>
+<desc id="lifecycle-desc">从草稿发布版本，经用户运行产生会话，日志反馈给下一轮修订。</desc>
+<defs>
+<marker id="gray" markerWidth="8" markerHeight="7" refX="7" refY="3.5" orient="auto">
+<path d="M0 0L7 3.5L0 7" fill="none" stroke="#42536d"/>
+</marker>
+<marker id="blue" markerWidth="8" markerHeight="7" refX="7" refY="3.5" orient="auto">
+<path d="M0 0L7 3.5L0 7" fill="none" stroke="#0033d9"/>
+</marker>
+</defs>
+<text x="14" y="22" font-size="15" fill="#0033d9" font-weight="700" text-anchor="start">工作室</text>
+<rect x="10" y="39" width="176" height="65" rx="6" fill="#f3f5f8" stroke="#c6cfde"/>
+<text x="98" y="66" font-size="20" fill="#152339" font-weight="680" text-anchor="middle">草稿</text>
+<text x="98" y="90" font-size="15" fill="#42536d" font-weight="450" text-anchor="middle">编辑、预览</text>
+<path d="M186 71H232" fill="none" stroke="#42536d" stroke-width="2.2" marker-end="url(#gray)"/>
+<rect x="237" y="39" width="173" height="65" rx="6" fill="#edf2ff" stroke="#0033d9"/>
+<text x="323.5" y="66" font-size="20" fill="#0033d9" font-weight="680" text-anchor="middle">已发布版本</text>
+<text x="323.5" y="90" font-size="15" fill="#42536d" font-weight="450" text-anchor="middle">固定可运行配置</text>
+<path d="M410 71H456" fill="none" stroke="#42536d" stroke-width="2.2" marker-end="url(#gray)"/>
+<rect x="461" y="39" width="185" height="65" rx="6" fill="#f3f5f8" stroke="#c6cfde"/>
+<text x="553.5" y="66" font-size="20" fill="#152339" font-weight="680" text-anchor="middle">Web 会话</text>
+<text x="553.5" y="90" font-size="15" fill="#42536d" font-weight="450" text-anchor="middle">用户发起问答</text>
+<path d="M646 71H693" fill="none" stroke="#42536d" stroke-width="2.2" marker-end="url(#gray)"/>
+<rect x="698" y="39" width="190" height="65" rx="6" fill="#f3f5f8" stroke="#c6cfde"/>
+<text x="793" y="66" font-size="20" fill="#152339" font-weight="680" text-anchor="middle">运行日志</text>
+<text x="793" y="90" font-size="15" fill="#42536d" font-weight="450" text-anchor="middle">输入、输出和路径</text>
+<path d="M791 106V152H103V109" fill="none" stroke="#42536d" stroke-width="2.2" stroke-dasharray="6 4" marker-end="url(#gray)"/>
+<text x="332" y="181" font-size="17" fill="#42536d" font-weight="500" text-anchor="start">用同一次会话定位问题，再修订草稿</text>
+</svg>

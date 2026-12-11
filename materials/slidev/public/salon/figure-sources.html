@@ -1,0 +1,41 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>逐页构图与原版案例</title><style>body{font:17px/1.6 system-ui,"Microsoft YaHei",sans-serif;max-width:960px;margin:40px auto;padding:0 24px;color:#17243a}h1,h2{line-height:1.3}h1{border-top:5px solid #03f;padding-top:16px}a{color:#153cbb}table{border-collapse:collapse;width:100%}td,th{padding:8px;text-align:left;border-bottom:1px solid #d9dfeb}th{color:#203e99}li{margin:9px 0}</style><h1>逐页构图与原版案例</h1><p>原理图按本课的真实节点、输入和输出重绘。外部案例提供构图参考。本机截图记录 Dify 1.18.0 的独立实验，排名和分数均取自对应运行。</p><ol><li id="R01"><b>R01</b>　<a href="https://d1.awsstatic.com/onedam/marketing-channels/website/aws/en_US/events/approved/reinvent-2025/reinvent/2024/slides/smb/SMB304_Generative-AI-architecture-patterns-in-production-for-SMBs.pdf#page=8" target="_blank" rel="noopener">AWS SMB304，PDF 第 8 页，分层架构</a>。层级排列，应用调用编排，编排按需调用能力。</li>
+<li id="R02"><b>R02</b>　<a href="https://speakerdeck.com/raytsou/an-introduction-to-rag-retrieval-augmented-generation" target="_blank" rel="noopener">Ray Tsou，An Introduction to RAG，第 8–10 页</a>。按角色、输入与输出拆解架构，结合实际界面。</li>
+<li id="R03"><b>R03</b>　<a href="https://d1.awsstatic.com/onedam/marketing-channels/website/aws/en_US/events/approved/reinvent-2025/reinvent/2024/slides/aim/AIM341-S_How-to-build-a-real-time-gen-AI-app-with-AWS-Confluent-and-Anthropic-sponsored-by-Confluent.pdf#page=22" target="_blank" rel="noopener">AWS AIM341-S，PDF 第 22 页，Standard RAG</a>。分开离线入库与在线请求，标明原问题和上下文汇合。</li>
+<li id="R04"><b>R04</b>　<a href="https://www.anthropic.com/research/building-effective-agents" target="_blank" rel="noopener">Anthropic，Building effective agents，Routing / Prompt chaining</a>。用具名分支和判定点表达控制流。</li>
+<li id="R05"><b>R05</b>　<a href="https://speakerdeck.com/phoenixhawk/seacon-2024-talk-to-your-data" target="_blank" rel="noopener">Sebastian Gingter，Talk to your Data，Splitting（标注第 34 页）</a>。把文档、片段和候选作为可追溯的数据对象。</li>
+<li id="R06"><b>R06</b>　<a href="https://gitforsci.github.io/website/ch-live-drawings.html" target="_blank" rel="noopener">Git for Scientists，The concept drawings，Drawing 1、2</a>。区分角色、状态快照与反馈方向。</li>
+<li id="R07"><b>R07</b>　<a href="https://static.langfuse.com/langfuse_overview_oct_25_24.pdf#page=5" target="_blank" rel="noopener">Langfuse Overview，第 5、12 页，Trace Detail View / Datasets</a>。对齐具体输入、预期、实际输出和同次运行证据。</li></ol><h2>教学页与证据</h2><table><thead><tr><th>页</th><th>内容</th><th>构图参考</th></tr></thead><tbody><tr><td>1</td><td>认识 Dify</td><td>课堂界面／操作指引</td></tr>
+<tr><td>2</td><td>谁设计应用，谁使用它？</td><td><a href="#R02">R02</a>、<a href="#R06">R06</a></td></tr>
+<tr><td>3</td><td>Dify 把模型调用编排成可运行的应用</td><td><a href="#R01">R01</a>、<a href="#R02">R02</a></td></tr>
+<tr><td>4</td><td>在工作区分别找到应用、资料和模型</td><td>课堂界面／操作指引</td></tr>
+<tr><td>5</td><td>Workflow 与 Chatflow 的适用场景</td><td>课堂界面／操作指引</td></tr>
+<tr><td>6</td><td>模型分别负责生成、向量化和重排</td><td>课堂界面／操作指引</td></tr>
+<tr><td>7</td><td>从一段会议记录提取两项待办</td><td><a href="#R02">R02</a>、<a href="#R05">R05</a></td></tr>
+<tr><td>8</td><td>提示词和上下文怎样进入 LLM</td><td><a href="#R02">R02</a></td></tr>
+<tr><td>9</td><td>RAG 在回答前把原文送进上下文</td><td><a href="#R03">R03</a>、<a href="#R05">R05</a></td></tr>
+<tr><td>10</td><td>模型、知识库与工具的分工</td><td>课堂界面／操作指引</td></tr>
+<tr><td>11</td><td>一次发布如何对应到一段运行记录</td><td><a href="#R06">R06</a>、<a href="#R07">R07</a></td></tr>
+<tr><td>12</td><td>一次续借回答，怎样算有依据？</td><td><a href="#R02">R02</a>、<a href="#R07">R07</a></td></tr>
+<tr><td>13</td><td>分类器决定哪些问题需要查指南</td><td><a href="#R04">R04</a></td></tr>
+<tr><td>14</td><td>知识库导入文件</td><td>课堂界面／操作指引</td></tr>
+<tr><td>15</td><td>A 库命中了表格行，“同上”仍要回看</td><td><a href="#R05">R05</a></td></tr>
+<tr><td>16</td><td>把适用对象写进每一个独立片段</td><td><a href="#R05">R05</a></td></tr>
+<tr><td>17</td><td>同一道题，三个库都排对了首位</td><td><a href="#R05">R05</a>、<a href="#R07">R07</a></td></tr>
+<tr><td>18</td><td>向量、全文和 Rerank 各做哪一步？</td><td><a href="#R03">R03</a>、<a href="#R05">R05</a></td></tr>
+<tr><td>19</td><td>重排后，适用的预约条款仍排第二</td><td><a href="#R05">R05</a>、<a href="#R07">R07</a></td></tr>
+<tr><td>20</td><td>只改最后一句，目标条款有没有前移？</td><td><a href="#R05">R05</a>、<a href="#R07">R07</a></td></tr>
+<tr><td>21</td><td>Chatflow 创建与用户输入绑定</td><td>课堂界面／操作指引</td></tr>
+<tr><td>22</td><td>用意图区分“在哪里查”和“帮我查”</td><td><a href="#R04">R04</a></td></tr>
+<tr><td>23</td><td>同一句追问，历史决定能补哪些条件</td><td><a href="#R02">R02</a>、<a href="#R04">R04</a></td></tr>
+<tr><td>24</td><td>查一次运行，看 query 和 result</td><td><a href="#R03">R03</a>、<a href="#R05">R05</a></td></tr>
+<tr><td>25</td><td>检索为空与条款不适用，走两条路径</td><td><a href="#R04">R04</a>、<a href="#R07">R07</a></td></tr>
+<tr><td>26</td><td>原问、改写句和引用各有来源</td><td><a href="#R02">R02</a>、<a href="#R03">R03</a></td></tr>
+<tr><td>27</td><td>一个问题问了两件事，要查两处原文</td><td><a href="#R07">R07</a></td></tr>
+<tr><td>28</td><td>三种边界分别由哪一步处理？</td><td><a href="#R04">R04</a>、<a href="#R07">R07</a></td></tr>
+<tr><td>29</td><td>把完整流程交给另一位使用者</td><td><a href="#R06">R06</a>、<a href="#R07">R07</a></td></tr>
+<tr><td>30</td><td>发布端回答与后台日志要对上同一次会话</td><td><a href="#R02">R02</a>、<a href="#R07">R07</a></td></tr>
+<tr><td>31</td><td>先找出故障发生在哪一步</td><td><a href="#R07">R07</a></td></tr>
+<tr><td>32</td><td>规则、账户与代办需要不同权限</td><td><a href="#R01">R01</a>、<a href="#R04">R04</a>、<a href="#R07">R07</a></td></tr>
+<tr><td>33</td><td>迁移设计：从查场地规则到实际订房</td><td><a href="#R01">R01</a>、<a href="#R04">R04</a></td></tr>
+<tr><td>34</td><td>交付时，另一位同学能复现哪一步？</td><td><a href="#R07">R07</a></td></tr>
+<tr><td>35</td><td>教学资源与图像出处</td><td>课堂界面／操作指引</td></tr></tbody></table></html>

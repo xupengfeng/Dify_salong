@@ -22,6 +22,9 @@ const guides = [
   ]],
 ]
 const tutorials = [...new Map(Object.values(docs.figures).map(f => [f.page, f])).values()]
+const officialSlides = [[5, 5], [14, 14], [21, 18]].map(([page, original]) => ({
+  ...docs.figures[original], slide: page,
+}))
 </script>
 <template>
   <div class="resources">
@@ -32,9 +35,9 @@ const tutorials = [...new Map(Object.values(docs.figures).map(f => [f.page, f]))
       </section>
     </div>
     <section class="resource-row"><b>界面教程</b><div><a v-for="item in tutorials" :key="item.page" :href="'https://docs.dify.ai/' + item.page" target="_blank" rel="noopener">{{ item.doc }}</a></div></section>
-    <section class="resource-row"><b>逐页原图</b><div><a v-for="(f, n) in docs.figures" :key="n" :title="f.label" :aria-label="'第 ' + n + ' 页：' + f.label" :href="'https://github.com/langgenius/dify-docs/blob/' + docs.revision + '/' + f.asset" target="_blank" rel="noopener">{{ String(n).padStart(2, '0') }}</a></div></section>
+    <section class="resource-row"><b>官方原图</b><div><a v-for="f in officialSlides" :key="f.slide" :title="f.label" :href="'https://github.com/langgenius/dify-docs/blob/' + docs.revision + '/' + f.asset" target="_blank" rel="noopener">第 {{ f.slide }} 页 · {{ f.label }}</a></div></section>
     <section class="resource-row"><b>制图与演讲</b><div><a href="https://gitforsci.github.io/website/ch-live-drawings.html" target="_blank" rel="noopener">Git for Scientists 手绘概念图</a><a href="https://speakerdeck.com/kkoisland/slides-slidev" target="_blank" rel="noopener">Slidev 手绘演讲示例</a><a href="https://github.com/LittleSound/talks-template" target="_blank" rel="noopener">Slidev 演讲模板</a></div></section>
-    <p class="source-note">课堂环境 Dify 1.18.0。官方截图取自文档修订 {{ docs.revision.slice(0,7) }}，原图未注明软件版本。</p>
+    <p class="source-note"><a class="reference-link" href="/salon/figure-sources.html" target="_blank" rel="noopener">逐页构图与原版案例（R01–R07）</a>　课堂环境 Dify 1.18.0，实机图来自本地工作区。官方界面图取自文档修订 {{ docs.revision.slice(0,7) }}。</p>
     <p class="source-note">封面采用<a href="https://github.com/langgenius/dify/blob/a281f3aef71b5b93e048b142183a73f128054d63/web/public/logo/logo.svg" target="_blank" rel="noopener">Dify 官方标识</a>，配色参考<a href="https://www.dify.ai/brand-guidelines" target="_blank" rel="noopener">Dify 品牌指南</a>。</p>
   </div>
 </template>

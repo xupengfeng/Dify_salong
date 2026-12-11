@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 228" role="img" aria-labelledby="route-title route-desc" font-family="Microsoft YaHei, PingFang SC, sans-serif">
+<title id="route-title">借阅问答三类意图和回复出口</title>
+<desc id="route-desc">规则分支接入知识库，其余两类进入各自固定回复。</desc>
+<defs>
+<marker id="gray" markerWidth="8" markerHeight="7" refX="7" refY="3.5" orient="auto">
+<path d="M0 0L7 3.5L0 7" fill="none" stroke="#42536d"/>
+</marker>
+<marker id="blue" markerWidth="8" markerHeight="7" refX="7" refY="3.5" orient="auto">
+<path d="M0 0L7 3.5L0 7" fill="none" stroke="#0033d9"/>
+</marker>
+</defs>
+<rect x="8" y="76" width="130" height="65" rx="6" fill="#f3f5f8" stroke="#c6cfde"/>
+<text x="73" y="115.5" font-size="20" fill="#152339" font-weight="680" text-anchor="middle">用户问题</text>
+<path d="M138 110H172" fill="none" stroke="#42536d" stroke-width="2.2" marker-end="url(#gray)"/>
+<rect x="177" y="76" width="130" height="65" rx="6" fill="#edf2ff" stroke="#0033d9"/>
+<text x="242" y="103" font-size="20" fill="#0033d9" font-weight="680" text-anchor="middle">意图分类</text>
+<text x="242" y="127" font-size="15" fill="#42536d" font-weight="450" text-anchor="middle">三类出口</text>
+<path d="M307 107H335V35H361" fill="none" stroke="#0033d9" stroke-width="2.2" marker-end="url(#blue)"/>
+<path d="M335 109H361" fill="none" stroke="#42536d" stroke-width="2.2" marker-end="url(#gray)"/>
+<path d="M335 109V187H361" fill="none" stroke="#42536d" stroke-width="2.2" marker-end="url(#gray)"/>
+<rect x="365" y="2" width="146" height="65" rx="6" fill="#edf2ff" stroke="#0033d9"/>
+<text x="438" y="29" font-size="20" fill="#0033d9" font-weight="680" text-anchor="middle">规则查询</text>
+<text x="438" y="53" font-size="15" fill="#42536d" font-weight="450" text-anchor="middle">按指南作答</text>
+<rect x="365" y="77" width="146" height="65" rx="6" fill="#f3f5f8" stroke="#c6cfde"/>
+<text x="438" y="104" font-size="20" fill="#152339" font-weight="680" text-anchor="middle">助手用法</text>
+<text x="438" y="128" font-size="15" fill="#42536d" font-weight="450" text-anchor="middle">如何提问</text>
+<rect x="365" y="154" width="146" height="65" rx="6" fill="#f3f5f8" stroke="#c6cfde"/>
+<text x="438" y="181" font-size="20" fill="#152339" font-weight="680" text-anchor="middle">账户／代办</text>
+<text x="438" y="205" font-size="15" fill="#42536d" font-weight="450" text-anchor="middle">读写边界</text>
+<path d="M511 34H551" fill="none" stroke="#0033d9" stroke-width="2.2" marker-end="url(#blue)"/>
+<rect x="556" y="2" width="328" height="65" rx="6" fill="#edf2ff" stroke="#0033d9"/>
+<text x="720" y="29" font-size="20" fill="#0033d9" font-weight="680" text-anchor="middle">改写 → 检索 → 判空</text>
+<text x="720" y="53" font-size="15" fill="#42536d" font-weight="450" text-anchor="middle">核对条款或说明缺少依据</text>
+<path d="M511 110H551" fill="none" stroke="#42536d" stroke-width="2.2" marker-end="url(#gray)"/>
+<rect x="556" y="77" width="328" height="65" rx="6" fill="#f3f5f8" stroke="#c6cfde"/>
+<text x="720" y="116.5" font-size="20" fill="#152339" font-weight="680" text-anchor="middle">直接说明使用方法</text>
+<path d="M511 187H551" fill="none" stroke="#42536d" stroke-width="2.2" marker-end="url(#gray)"/>
+<rect x="556" y="154" width="328" height="65" rx="6" fill="#f3f5f8" stroke="#c6cfde"/>
+<text x="720" y="193.5" font-size="20" fill="#152339" font-weight="680" text-anchor="middle">直接说明服务范围</text>
+</svg>

@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 240" role="img" aria-labelledby="rag-title rag-desc" font-family="Microsoft YaHei, PingFang SC, sans-serif">
+<title id="rag-title">RAG 的入库与在线问答</title>
+<desc id="rag-desc">入库时保存片段和索引；在线时根据查询找回候选，把原问题与候选共同送给回答模型。</desc>
+<defs>
+<marker id="gray" markerWidth="8" markerHeight="7" refX="7" refY="3.5" orient="auto">
+<path d="M0 0L7 3.5L0 7" fill="none" stroke="#42536d"/>
+</marker>
+<marker id="blue" markerWidth="8" markerHeight="7" refX="7" refY="3.5" orient="auto">
+<path d="M0 0L7 3.5L0 7" fill="none" stroke="#0033d9"/>
+</marker>
+</defs>
+<text x="8" y="24" font-size="15" fill="#0033d9" font-weight="700" text-anchor="start">离线入库</text>
+<rect x="108" y="3" width="190" height="65" rx="6" fill="#f3f5f8" stroke="#c6cfde"/>
+<text x="203" y="30" font-size="20" fill="#152339" font-weight="680" text-anchor="middle">指南文档</text>
+<text x="203" y="54" font-size="15" fill="#42536d" font-weight="450" text-anchor="middle">原表或清洗稿</text>
+<path d="M298 35H346" fill="none" stroke="#42536d" stroke-width="2.2" marker-end="url(#gray)"/>
+<rect x="351" y="3" width="207" height="65" rx="6" fill="#f3f5f8" stroke="#c6cfde"/>
+<text x="454.5" y="30" font-size="20" fill="#152339" font-weight="680" text-anchor="middle">Chunk</text>
+<text x="454.5" y="54" font-size="15" fill="#42536d" font-weight="450" text-anchor="middle">保留原文位置</text>
+<path d="M558 35H612" fill="none" stroke="#42536d" stroke-width="2.2" marker-end="url(#gray)"/>
+<rect x="617" y="3" width="263" height="65" rx="6" fill="#edf2ff" stroke="#0033d9"/>
+<text x="748.5" y="30" font-size="20" fill="#0033d9" font-weight="680" text-anchor="middle">原文与索引</text>
+<text x="748.5" y="54" font-size="15" fill="#42536d" font-weight="450" text-anchor="middle">Embedding 向量／词项</text>
+<path d="M745 69V82H457V104" fill="none" stroke="#0033d9" stroke-width="2.2" marker-end="url(#blue)"/>
+<text x="8" y="132" font-size="15" fill="#0033d9" font-weight="700" text-anchor="start">在线问答</text>
+<rect x="108" y="106" width="190" height="65" rx="6" fill="#f3f5f8" stroke="#c6cfde"/>
+<text x="203" y="133" font-size="20" fill="#152339" font-weight="680" text-anchor="middle">用户问题</text>
+<text x="203" y="157" font-size="15" fill="#42536d" font-weight="450" text-anchor="middle">必要时结合历史改写</text>
+<path d="M298 139H347" fill="none" stroke="#42536d" stroke-width="2.2" marker-end="url(#gray)"/>
+<rect x="351" y="106" width="208" height="65" rx="6" fill="#f3f5f8" stroke="#c6cfde"/>
+<text x="455" y="133" font-size="20" fill="#152339" font-weight="680" text-anchor="middle">知识检索</text>
+<text x="455" y="157" font-size="15" fill="#42536d" font-weight="450" text-anchor="middle">按查询寻找候选原文</text>
+<text x="525" y="78" font-size="15" fill="#0033d9" font-weight="500" text-anchor="start">读取索引</text>
+<path d="M558 141H611" fill="none" stroke="#42536d" stroke-width="2.2" marker-end="url(#gray)"/>
+<rect x="617" y="106" width="263" height="65" rx="6" fill="#f3f5f8" stroke="#c6cfde"/>
+<text x="748.5" y="133" font-size="20" fill="#152339" font-weight="680" text-anchor="middle">候选片段</text>
+<text x="748.5" y="157" font-size="15" fill="#42536d" font-weight="450" text-anchor="middle">Top K 与出处</text>
+<path d="M749 171V198H544" fill="none" stroke="#0033d9" stroke-width="2.2" marker-end="url(#blue)"/>
+<rect x="307" y="176" width="232" height="60" rx="6" fill="#edf2ff" stroke="#0033d9"/>
+<text x="423" y="203" font-size="20" fill="#0033d9" font-weight="680" text-anchor="middle">回答模型</text>
+<text x="423" y="227" font-size="15" fill="#42536d" font-weight="450" text-anchor="middle">核对条件并引用</text>
+<path d="M204 172V207H301" fill="none" stroke="#42536d" stroke-width="2.2" marker-end="url(#gray)"/>
+<text x="110" y="230" font-size="15" fill="#42536d" font-weight="500" text-anchor="start">原问题</text>
+</svg>
