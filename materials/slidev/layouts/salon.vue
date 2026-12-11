@@ -15,10 +15,11 @@ const originals = import.meta.glob('../official/*.png', { eager: true, query: '?
 const reference = computed(() => !localCapture.value && docs.figures[props.page])
 const original = computed(() => reference.value && originals['../official/' + reference.value.asset.split('/').pop()])
 const figure = computed(() => localCapture.value || original.value)
+const isStage = computed(() => props.mode === 'stage')
 </script>
 
 <template>
-  <article class="salon" :class="['mode-' + mode, { populated: figure, documented: reference }]">
+  <article class="salon" :class="['mode-' + mode, { populated: !isStage && figure, documented: !isStage && reference }]">
     <header><span>{{ section }}</span><span>AI 共性技术微沙龙</span></header>
     <div v-if="mode === 'cover'" class="cover-product"><img src="/salon/dify.svg" alt="Dify"></div>
     <h1 v-if="frontmatter.coverLines"><span v-for="line in frontmatter.coverLines" :key="line">{{ line }}</span></h1>
