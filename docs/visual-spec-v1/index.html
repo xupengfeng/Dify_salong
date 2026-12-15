@@ -1,0 +1,439 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dify 沙龙 · 4.2 版式测试</title>
+<style>
+/* 4.2 版式实验。所有教学对象使用 1280 × 720 坐标，切换控件在画布外。 */
+:root {
+  --paper:#fff; --ink:#141923; --muted:#485568; --note:#586578;
+  --blue:#0033ff; --tint:#edf2ff; --line:#66758a; --rule:#cfd7e2;
+  --pass:#11673e; --fail:#b42318;
+  --sans:"Microsoft YaHei","PingFang SC","Noto Sans CJK SC","Noto Sans SC",sans-serif;
+  --digits:"Segoe UI","Helvetica Neue",Arial,var(--sans);
+  --math:"Cambria Math","STIX Two Math","Times New Roman",serif;
+}
+* { box-sizing:border-box }
+html { color:var(--ink); background:#edf0f5; font:16px/1.5 var(--sans) }
+body,h1,fieldset { margin:0 }
+body { padding:0 20px 14px }
+body,main { display:grid; justify-items:center }
+main,header { width:min(100%,calc((100svh - 134px) * 16 / 9),1600px); min-width:0 }
+body { grid-template-columns:minmax(0,1fr) }
+header,fieldset { display:flex; align-items:center; flex-wrap:wrap }
+header { min-height:68px; justify-content:space-between; gap:8px; padding:10px 0 }
+h1 { font-size:17px; font-weight:650 }
+h1 small { font-size:14px; color:var(--muted); font-weight:400; margin-left:13px }
+fieldset { border:0; padding:0; gap:4px; min-width:0 }
+fieldset label { position:relative; cursor:pointer; line-height:36px; padding:0 13px; color:var(--muted); font-size:14px; border:1px solid transparent; border-radius:5px }
+fieldset label:hover { color:var(--ink); background:#dfe5ee }
+fieldset label:has(:checked) { background:var(--ink); color:#fff }
+main fieldset label:has(:checked) { background:var(--paper); color:var(--blue); border-color:var(--blue) }
+fieldset label:has(:focus-visible) { outline:3px solid var(--blue); outline-offset:2px }
+input,legend { position:absolute; width:1px; height:1px; clip-path:inset(50%); overflow:hidden }
+label b { font-family:var(--digits); margin-right:6px; font-variant-numeric:tabular-nums }
+section { width:100%; display:flex; flex-direction:column; align-items:center; gap:13px; min-width:0 }
+section fieldset { justify-content:center }
+section svg { width:100%; height:auto; display:block; background:var(--paper) }
+body:has(#tab02:checked) section:not(#p02),
+body:has(#tab04:checked) section:not(#p04),
+body:has(#tab16:checked) section:not(#p16),
+body:has(#tab37:checked) section:not(#p37) { display:none }
+@media(max-width:1000px),(max-height:600px) {
+  main,header {width:100%} header {justify-content:center}
+  body {padding:0 8px 14px} fieldset label {font-size:13px; padding:0 8px}
+}
+@media(max-width:600px) {
+  header {flex-direction:column; gap:6px} header fieldset {display:grid;grid-template-columns:repeat(2,1fr)}
+  main fieldset {gap:1px} section {gap:7px}
+}
+/* 共用识别、字体与图形语义 */
+svg text { font-family:var(--sans); fill:var(--ink) }
+svg .heading { font-weight:700; font-size:46px; letter-spacing:-.7px }
+svg .ch { fill:var(--muted); font-size:19px; font-weight:500 }
+svg .folio { font-family:var(--digits); font-variant-numeric:tabular-nums; font-weight:650; font-size:20px; fill:var(--blue) }
+svg .label { font-size:21px; fill:var(--muted) }
+svg .note { font-size:19px; fill:var(--note) }
+svg .number { font-family:var(--digits); font-variant-numeric:tabular-nums }
+svg .strong {font-weight:700}
+svg .blue {fill:var(--blue)}
+svg .muted {fill:var(--muted)}
+svg .rule {stroke:var(--rule);stroke-width:1.5;fill:none}
+svg .guide {fill:none;stroke:var(--line);stroke-width:2.5}
+svg .selected {fill:none;stroke:var(--blue);stroke-width:3.5}
+svg .tint {fill:var(--tint)}
+.alt {display:none}
+
+#p37 .row0 text {font-weight:700;font-size:22px;fill:var(--muted)}
+#p37 .col0 {font-weight:700}
+#p16 .math16 text{font-family:var(--math);font-size:34px}
+@media screen {
+#p02 .word02 { fill:var(--blue) }
+#p02:has(#s02-1:checked) :is(.known02,.explain02,.end02),
+#p02:has(#s02-2:checked) :is(.explain02,.end02),
+#p02:has(#s02-3:checked) .underline02 {display:none}
+#p02:has(#s02-1:checked) .template02, #p02:has(#s02-2:checked) .date02 {display:block}
+#p02:has(#s02-1:checked) .word02 {font-weight:400;fill:var(--ink)}
+#p02:has(#s02-1:checked) .decision02, #p02:has(#s02-2:checked) .decision02 {font-weight:400}
+#p02:has(#s02-3:checked) .word02 {fill:var(--ink);font-weight:400}
+#p02:has(#s02-3:checked) .decision02 {fill:var(--blue);font-weight:700}
+#p04:has(input[name="view04"]:checked:not(#s04-0)) .base04 {display:none}
+#p04:has(#s04-1:checked) .voice04, #p04:has(#s04-2:checked) .evidence04, #p04:has(#s04-3:checked) .ops04 {display:block}
+#p04:has(#s04-1:checked) .request04 text, #p04:has(#s04-2:checked) .kb04 text,
+#p04:has(#s04-3:checked) .manage04 text {fill:var(--blue)}
+#p04:has(#s04-1:checked) .request04 path, #p04:has(#s04-2:checked) .retrieval04 {stroke:var(--blue);stroke-width:4;marker-end:url(#p04-focus)}
+#p04:has(#s04-2:checked) .kb04 .guide,#p04:has(#s04-3:checked) .manage04 path {stroke:var(--blue);stroke-width:4}
+#p04:has(#s04-3:checked) .orchestration04 rect {fill:var(--muted)}
+#p16:has(#s16-1:checked) :is(.calc16,.condition16),
+#p16:has(#s16-2:checked) .condition16 {display:none}
+#p16:has(#s16-1:checked) .ask16, #p16:has(#s16-2:checked) .question16 {display:block}
+#p16:has(#s16-3:checked) .condition16 text:last-child {fill:var(--blue)}
+#p37:has(#s37-0:checked) :is(.row5,.row6) :is(.col3,.col4),
+#p37:has(#s37-1:checked) .row1 text,
+#p37:has(#s37-2:checked) :is(.row0,.row5,.row6) .col3,
+#p37:has(#s37-3:checked) :is(.row0,.row5,.row6) .col4,
+#p37:has(#s37-4:checked) .row1 .col0 {fill:var(--blue);font-weight:700}
+#p37:has(input[name=view37]:checked:not(#s37-0)) .decision37,
+#p37:has(:is(#s37-1,#s37-4):checked) .area37,
+#p37:has(:is(#s37-2,#s37-3):checked) .segment37 {display:none}
+#p37:has(#s37-1:checked) :is(.first37,.a37),#p37:has(#s37-2:checked) :is(.tools37,.b37),
+#p37:has(#s37-3:checked) :is(.proof37,.c37),#p37:has(#s37-4:checked) :is(.first37,.d37) {display:block}
+#p37:has(#s37-1:checked) :is(.row2,.row3,.row4,.row5,.row6) text,
+#p37:has(:is(#s37-2,#s37-3):checked) :is(.row1,.row2,.row3,.row4) text {fill:var(--note)}
+#p37:has(:is(#s37-1,#s37-4):checked) .focus37 {display:none}
+#p37:has(#s37-1:checked) .lead37a, #p37:has(#s37-4:checked) .lead37d {display:block}
+}
+@media print {
+  @page { size: 1280px 720px; margin:0 }
+  body,main {display:block;width:100%;margin:0;padding:0;background:#fff;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+  header,fieldset {display:none}
+  body main section {display:block!important; break-after:page; width:100%}
+  section:last-child {break-after:auto}
+  #p37 :is(.row5,.row6) :is(.col3,.col4),#p02 .word02 {fill:var(--blue);font-weight:700}
+}
+</style>
+</head>
+<body>
+  <header>
+    <h1>4.2 版式测试<small>V1.0　评审用</small></h1>
+    <fieldset>
+      <legend>选择样张</legend>
+      <label><input name="page" type="radio" id="tab02" value="02" checked><b>P02</b>文本与结果</label>
+      <label><input name="page" type="radio" id="tab04" value="04"><b>P04</b>平台架构</label>
+      <label><input name="page" type="radio" id="tab16" value="16"><b>P16</b>向量夹角</label>
+      <label><input name="page" type="radio" id="tab37" value="37"><b>P37</b>选型矩阵</label>
+    </fieldset>
+  </header>
+  <main>
+    <section id="p02" aria-label="P02　从一次模型调用到可复用的 AI 应用">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" role="img" aria-labelledby="p02-title p02-desc" lang="zh-CN">
+  <title id="p02-title">从一次模型调用到可复用的 AI 应用</title>
+  <desc id="p02-desc">小林和小周的事项都已确定，小周的截止时间未明确，尚在讨论的签到环节不进入待办。</desc>
+  <rect width="1280" height="720" fill="#fff"/>
+  <text x="64" y="58" class="ch">第一章　Dify 平台认知</text>
+  <text x="1216" y="58" class="folio" text-anchor="end">P02</text>
+  <text x="64" y="124" class="heading">从一次模型调用到可复用的 AI 应用</text>
+  <defs>
+    <marker id="p02-tip" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="16" refX="12" refY="8" orient="auto"><path d="M1 2L11 8L1 14" fill="none" stroke="#66758a" stroke-width="2.5"/></marker>
+  </defs>
+  <text x="64" y="183" font-size="28">事项已经定了，期限还没定。这条待办怎么写？</text>
+  <g class="source02">
+    <text x="64" y="263" class="label strong">会议记录节选</text>
+    <path d="M64 282H505" class="rule"/>
+    <g font-size="28">
+      <text x="64" y="340">小林负责在<tspan class="word02 strong">周五前</tspan>整理借阅指南，</text>
+      <text x="64" y="412">小周负责检查投影设备，</text>
+      <text x="64" y="453" class="word02 strong">时间还没定。</text>
+      <text x="64" y="526">大家还讨论了是否增加签到环节，</text>
+      <text x="64" y="567" class="decision02 strong">暂时没有决定。</text>
+    </g>
+  </g>
+  <g class="label strong"><text x="646" y="263">待办事项</text><text x="918" y="263">负责人</text><text x="1096" y="263">期限</text></g>
+  <path d="M646 282H1216" class="rule"/>
+  <g class="alt template02">
+    <text x="646" y="350" font-size="26" class="muted">哪些事项可以写进清单？</text>
+    <text x="646" y="399" font-size="26" class="muted">哪些期限能在原文里找到？</text>
+  </g>
+  <g class="known02">
+    <g class="guide" marker-end="url(#p02-tip)"><path d="M531 330H604"/><path d="M531 429H604"/></g>
+    <path d="M204 350 H288 M64 463 H204" class="selected underline02"/>
+    <path d="M646 381 H1216 M646 480 H1216" class="rule"/>
+    <g font-size="28">
+      <text x="646" y="340">整理借阅指南</text><text x="918" y="340">小林</text><text x="1096" y="340" class="strong word02">周五前</text>
+      <text x="646" y="439">检查投影设备</text><text x="918" y="439">小周</text><text x="1096" y="439" class="strong word02">未明确</text>
+    </g>
+  </g>
+  <g class="explain02">
+    <path d="M531 536H559 M559 526V546" class="guide"/>
+    <text x="646" y="547" font-size="25" class="decision02">签到环节还在讨论，不列入待办。</text>
+  </g>
+  <text x="64" y="661" font-size="26" class="end02 strong">换一份记录，仍按相同字段提取已定事项，缺失的期限写“未明确”。</text>
+  <text x="64" y="661" font-size="26" class="alt date02 strong">小林的期限是周五前。能把这个期限也写给小周吗？</text>
+</svg>
+      <fieldset>
+        <legend>P02 阅读步骤</legend>
+        <label><input type="radio" name="view02" id="s02-0" value="0" checked>完整页</label>
+        <label><input type="radio" name="view02" id="s02-1" value="1">原始记录</label>
+        <label><input type="radio" name="view02" id="s02-2" value="2">期限对照</label>
+        <label><input type="radio" name="view02" id="s02-3" value="3">未决事项</label>
+      </fieldset>
+    </section>
+    <section id="p04" aria-label="P04　Dify 平台总体能力架构">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" role="img" aria-labelledby="p04-title p04-desc" lang="zh-CN">
+  <title id="p04-title">Dify 平台总体能力架构</title>
+  <desc id="p04-desc">应用从网页或 API 接收请求，流程按任务选用模型、知识库和工具，工作区管理与运行记录贯穿多个环节。</desc>
+  <rect width="1280" height="720" fill="#fff"/>
+  <text x="64" y="58" class="ch">第一章　Dify 平台认知</text>
+  <text x="1216" y="58" class="folio" text-anchor="end">P04</text>
+  <text x="64" y="124" class="heading">Dify 平台总体能力架构</text>
+  <defs>
+    <marker id="p04-tip" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" refX="11" refY="6.5" orient="auto"><path d="M0 0L12 6.5L0 13Z" fill="#66758a"/></marker>
+    <marker id="p04-focus" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" refX="11" refY="6.5" orient="auto"><path d="M0 0L12 6.5L0 13Z" fill="#0033ff"/></marker>
+  </defs>
+  <g class="areas04">
+    <path d="M64 222H1216V565H64Z" fill="#fff" stroke="#66758a" stroke-width="2"/>
+    <text x="64" y="203" class="label strong">Dify 平台</text>
+    <text x="91" y="274" class="label">应用入口</text>
+    <text x="91" y="372" class="label">编排执行</text>
+    <text x="91" y="515" class="label">按需调用</text>
+    <text x="64" y="630" class="label">外部服务</text>
+  </g>
+  <g class="request04">
+    <g font-size="23" text-anchor="middle" class="people04">
+      <text x="386" y="180">网页用户</text><text x="745" y="180">调用方系统</text>
+    </g>
+    <g class="guide" marker-end="url(#p04-tip)">
+      <path d="M386 192V241"/><path d="M745 192V241"/>
+      <path d="M386 287V318"/><path d="M745 287V318"/>
+    </g>
+    <g text-anchor="middle" font-size="27" font-weight="700">
+      <text x="386" y="274">Web App</text><text x="745" y="274">应用 API</text>
+    </g>
+  </g>
+  <g class="lower04 guide" marker-end="url(#p04-tip)">
+    <path d="M344 411V448"/><path d="M786 411V448"/>
+    <path d="M344 548V600"/><path d="M786 548V600"/>
+  </g>
+  <path d="M565 411V448" class="guide retrieval04" marker-end="url(#p04-tip)"/>
+  <g class="orchestration04">
+    <rect x="234" y="320" width="662" height="90" fill="#0033ff"/>
+    <text x="565" y="356" font-size="28" class="strong" text-anchor="middle" style="fill:#fff">Workflow / Chatflow</text>
+    <text x="565" y="391" font-size="22" text-anchor="middle" style="fill:#fff">组织节点、变量与分支，可按需使用 Agent</text>
+  </g>
+  <g text-anchor="middle">
+    <g class="lower04">
+      <g class="guide" stroke-linejoin="round">
+        <path d="M331 461L357 476M331 476L357 461M331 461H357M331 476H357"/>
+        <g fill="#fff"><circle cx="331" cy="461" r="5"/><circle cx="357" cy="461" r="5"/><circle cx="331" cy="476" r="5"/><circle cx="357" cy="476" r="5"/></g>
+        <path d="M778 458L767 469L778 480M794 458L805 469L794 480M790 455L782 483"/>
+      </g>
+      <text x="344" y="512" font-size="25" class="strong">模型接入</text>
+      <text x="344" y="541" class="label">选择可用模型</text>
+      <text x="786" y="512" font-size="25" class="strong">工具与插件</text>
+      <text x="786" y="541" class="label">经授权访问接口</text>
+      <text x="344" y="630" font-size="24">模型服务</text>
+      <text x="786" y="630" font-size="24">业务系统</text>
+    </g>
+    <g class="kb04">
+      <g class="guide"><ellipse cx="565" cy="460" rx="16" ry="5"/>
+        <path d="M549 460V478C549 485 581 485 581 478V460M549 469C549 476 581 476 581 469"/></g>
+      <text x="565" y="512" font-size="25" class="strong">知识库</text>
+      <text x="565" y="541" class="label">检索条款与出处</text>
+    </g>
+  </g>
+  <g class="manage04">
+    <path d="M974 247H958V540H974" class="guide"/>
+    <text x="999" y="266" class="strong" font-size="27">管理与运行</text>
+    <g font-size="23">
+      <text x="999" y="317">工作区与权限</text><text x="999" y="365">模型配置</text>
+      <text x="999" y="419">预览与调试</text><text x="999" y="473">发布与版本</text>
+      <text x="999" y="527">运行日志</text>
+    </g>
+  </g>
+  <text x="64" y="681" class="note base04">以 Workflow / Chatflow 为例。箭头表示调用方向，省略返回路径，管理能力贯穿各层。</text>
+  <text x="64" y="681" class="strong alt voice04" font-size="24">同一应用从网页或 API 收到请求，执行时由编排决定调用哪些资源。</text>
+  <text x="64" y="681" class="strong alt evidence04" font-size="24">问借阅规则时，知识库返回条款和出处，供回答模型使用。</text>
+  <text x="64" y="681" class="strong alt ops04" font-size="24">权限、调试和日志服务于多个环节，无需在请求末尾再经过一个“管理节点”。</text>
+</svg>
+      <fieldset>
+        <legend>P04 阅读步骤</legend>
+        <label><input type="radio" name="view04" id="s04-0" value="0" checked>完整页</label>
+        <label><input type="radio" name="view04" id="s04-1" value="1">看入口</label>
+        <label><input type="radio" name="view04" id="s04-2" value="2">追踪检索</label>
+        <label><input type="radio" name="view04" id="s04-3" value="3">管理范围</label>
+      </fieldset>
+    </section>
+    <section id="p16" aria-label="P16　Embedding 与向量相似度">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" role="img" aria-labelledby="p16-title p16-desc" lang="zh-CN">
+  <title id="p16-title">Embedding 与向量相似度</title>
+  <desc id="p16-desc">二维教学算例中查询和甲、乙的余弦分别是 0.8 和 0.6，向量甲的方向更近，只有条款乙符合已预约条件。</desc>
+  <rect width="1280" height="720" fill="#fff"/>
+  <text x="64" y="58" class="ch">第二章　AI 应用核心技术原理</text>
+  <text x="1216" y="58" class="folio" text-anchor="end">P16</text>
+  <text x="64" y="124" class="heading">Embedding 与向量相似度</text>
+  <text x="64" y="172" font-size="26">读者的书已被预约。方向更近的条款一定适用吗？</text>
+  <!-- 绘图坐标 (x, y) → (134+84x, 582−84y)。尖端取实际坐标。 -->
+  <g transform="translate(0 24)">
+    <path d="M218 190V558 M134 474H519 M302 190V558 M134 390H519 M386 190V558 M134 306H519 M470 190V558 M134 222H519" class="rule"/>
+    <path d="M134 195V558H549" fill="none" stroke="#66758a" stroke-width="2.5"/>
+    <path d="M128 199L134 186L140 199ZM547 552L560 558L547 564Z" fill="#66758a"/>
+    <g class="label number"><text x="105" y="590">0</text>
+      <text x="218" y="592" text-anchor="middle">1</text><text x="109" y="481" text-anchor="end">1</text>
+      <text x="302" y="592" text-anchor="middle">2</text><text x="109" y="397" text-anchor="end">2</text>
+      <text x="386" y="592" text-anchor="middle">3</text><text x="109" y="313" text-anchor="end">3</text>
+      <text x="470" y="592" text-anchor="middle">4</text><text x="109" y="229" text-anchor="end">4</text>
+    </g>
+    <text x="96" y="198" class="label">y</text><text x="572" y="566" class="label">x</text>
+    <path d="M134 306H470 V558 M134 222H386V558" fill="none" stroke="#66758a" stroke-width="2.3" stroke-dasharray="6 7"/>
+    <g class="angles16">
+      <path d="M250 558A116 116 0 0 0 226.8 488.4" class="selected"/>
+      <path d="M318 558A184 184 0 0 0 244.4 410.8" fill="none" stroke="#485568" stroke-width="2.8"/>
+    </g>
+    <g style="color:var(--ink)"><path d="M134 558 L202.7,558" fill="none" stroke="currentColor" stroke-width="5"/><path d="M218 558 L200,550.44 L200,565.56Z" fill="currentColor"/></g>
+    <g style="color:var(--blue)"><path d="M134 558 L455.72,316.71" fill="none" stroke="currentColor" stroke-width="5"/><path d="M470 306 L447.908,311.544 L458.492,325.656Z" fill="currentColor"/></g>
+    <g style="color:var(--ink)"><path d="M134 558 L375.29,236.28" fill="none" stroke="currentColor" stroke-width="5"/><path d="M386 222 L366.344,233.508 L380.456,244.092Z" fill="currentColor"/></g>
+    <circle cx="134" cy="558" r="5" fill="#141923"/>
+    <text x="485" y="298" font-size="25" class="strong blue">甲 (4, 3)</text>
+    <text x="386" y="210" font-size="25" class="strong">乙 (3, 4)</text>
+    <text x="201" y="537" text-anchor="middle" font-size="24" class="strong">q</text>
+    <text x="134" y="623" font-size="23" class="muted">查询 q = (1, 0)</text>
+  </g>
+  <g class="calc16">
+    <text x="681" y="244" class="label strong">比较方向</text>
+    <g font-size="34" class="math16">
+      <text x="680" y="320">cos θ =</text>
+      <text x="921" y="295" text-anchor="middle">q · v</text>
+      <path d="M822 307H1020" stroke="#141923" stroke-width="2.5"/>
+      <text x="921" y="344" text-anchor="middle">‖q‖ ‖v‖</text>
+    </g>
+    <text x="681" y="389" font-size="23" class="muted">甲、乙的长度都是 5，横坐标分别为 4 和 3。</text>
+    <g class="strong" font-size="31">
+      <text x="681" y="457" class="blue">甲</text><text x="747" y="457" class="blue number">4 / 5 = 0.8</text>
+      <text x="681" y="526">乙</text><text x="747" y="526" class="number">3 / 5 = 0.6</text>
+    </g>
+  </g>
+  <g class="condition16">
+    <text x="1027" y="455" font-size="25" class="muted">无人预约</text>
+    <text x="1027" y="524" font-size="25" class="strong">已被预约</text>
+    <path d="M1027 536H1127" class="selected"/>
+    <text x="681" y="618" font-size="32" class="strong">甲更近，乙才符合条件。</text>
+  </g>
+  <g class="alt ask16">
+    <text x="681" y="317" font-size="31" class="strong">先看 q 的方向。</text>
+    <text x="681" y="385" font-size="27">甲和乙，谁与 q 的夹角更小？</text>
+  </g>
+  <text x="681" y="618" class="alt question16 strong" font-size="28">还缺哪条信息才能选出适用条款？</text>
+  <text x="64" y="681" class="note">二维教学算例。坐标与余弦值均为示意，未使用 B 库实测向量。</text>
+</svg>
+      <fieldset>
+        <legend>P16 阅读步骤</legend>
+        <label><input type="radio" name="view16" id="s16-0" value="0" checked>完整页</label>
+        <label><input type="radio" name="view16" id="s16-1" value="1">先比方向</label>
+        <label><input type="radio" name="view16" id="s16-2" value="2">核对余弦</label>
+        <label><input type="radio" name="view16" id="s16-3" value="3">判断适用</label>
+      </fieldset>
+    </section>
+    <section id="p37" aria-label="P37　从业务需求选择 AI 应用方案">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" role="img" aria-labelledby="p37-title p37-desc" lang="zh-CN">
+  <title id="p37-title">从业务需求选择 AI 应用方案</title>
+  <desc id="p37-desc">六种用户任务按五列比较。先读提取待办，再对比查空闲和提交预订所需的权限、流程及可验证结果。</desc>
+  <rect width="1280" height="720" fill="#fff"/>
+  <text x="64" y="58" class="ch">第五章　技术总结与场景迁移</text>
+  <text x="1216" y="58" class="folio" text-anchor="end">P37</text>
+  <text x="64" y="124" class="heading">从业务需求选择 AI 应用方案</text>
+  <text x="64" y="172" font-size="26" class="focus37">从“查一下”到“订下来”，权限和验收证据会怎样改变？</text>
+  <text x="64" y="172" font-size="26" class="alt lead37a">提取会议待办时，事实从哪里来？验收看什么？</text>
+  <text x="64" y="172" font-size="26" class="alt lead37d">把第一行的任务改成“写入项目系统”。</text>
+  <g class="group37">
+    <path d="M64 237H1216 M64 296H1216 M64 355H1216 M64 414H1216 M64 473H1216 M64 532H1216 M64 591H1216" class="rule"/>
+    <path d="M64 237H1216 M64 591H1216" stroke="#66758a" stroke-width="2"/>
+    <g class="area37">
+      <path d="M64 475H71V589H64Z" class="blue"/>
+      <path d="M670 475H1216V589H670Z" class="tint segment37"/>
+      <path d="M670 532H1216" class="rule"/>
+    </g>
+    <g class="alt first37">
+      <path d="M64 239H1216V295H64Z" class="tint"/>
+      <path d="M64 239H71V295H64Z" class="blue"/>
+    </g>
+    <g class="alt tools37">
+      <path d="M670 475H891V589H670Z" class="tint"/>
+      <path d="M670 532H891" class="rule"/>
+      <path d="M684 235H846" class="selected"/>
+    </g>
+    <g class="alt proof37">
+      <path d="M896 475H1216V589H896Z" class="tint"/>
+      <path d="M896 532H1216" class="rule"/>
+      <path d="M910 235H1002" class="selected"/>
+    </g>
+  </g>
+  <g class="cells37" font-size="24">
+    <g class="row0">
+      <text x="76" y="220" class="col0">用户要的结果</text>
+      <text x="277" y="220" class="col1">模型与资料</text>
+      <text x="487" y="220" class="col2">编排与决策</text>
+      <text x="684" y="220" class="col3">Tools 与权限</text>
+      <text x="910" y="220" class="col4">验收证据</text>
+    </g>
+    <g class="row1">
+      <text x="76" y="278" class="col0">从纪要提取待办</text>
+      <text x="277" y="278" class="col1">LLM 读原文</text>
+      <text x="487" y="278" class="col2">Workflow</text>
+      <text x="684" y="278" class="col3">无需业务接口</text>
+      <text x="910" y="278" class="col4">字段能回指原句</text>
+    </g>
+    <g class="row2">
+      <text x="76" y="337" class="col0">跨论文查出处</text>
+      <text x="277" y="337" class="col1">RAG ＋ LLM</text>
+      <text x="487" y="337" class="col2">固定检索流程</text>
+      <text x="684" y="337" class="col3">限授权文献</text>
+      <text x="910" y="337" class="col4">结论对应原段</text>
+    </g>
+    <g class="row3">
+      <text x="76" y="396" class="col0">多轮制度问答</text>
+      <text x="277" y="396" class="col1">RAG ＋ LLM</text>
+      <text x="487" y="396" class="col2">Chatflow</text>
+      <text x="684" y="396" class="col3">限可用规则</text>
+      <text x="910" y="396" class="col4">条件与条款相符</text>
+    </g>
+    <g class="row4">
+      <text x="76" y="455" class="col0">按反馈另找房间</text>
+      <text x="277" y="455" class="col1">LLM 解析约束</text>
+      <text x="487" y="455" class="col2">Agent 可选</text>
+      <text x="684" y="455" class="col3">只读日历与目录</text>
+      <text x="910" y="455" class="col4">候选符合条件或按约停止</text>
+    </g>
+    <g class="row5">
+      <text x="76" y="514" class="col0">查会议室空闲</text>
+      <text x="277" y="514" class="col1">结构化查询即可</text>
+      <text x="487" y="514" class="col2">预设查询</text>
+      <text x="684" y="514" class="col3">日历只读</text>
+      <text x="910" y="514" class="col4">指定时段的返回值</text>
+    </g>
+    <g class="row6">
+      <text x="76" y="573" class="col0">提交会议室预订</text>
+      <text x="277" y="573" class="col1">先核准参数</text>
+      <text x="487" y="573" class="col2">固定确认流程</text>
+      <text x="684" y="573" class="col3">授权写入</text>
+      <text x="910" y="573" class="col4">有效预订回执</text>
+    </g>
+  </g>
+  <text x="64" y="660" class="decision37" font-size="25">下一步需要根据反馈动态选择时，再评估是否引入 <tspan font-weight="700">Agent</tspan>。</text>
+  <text x="64" y="660" class="alt a37 strong" font-size="26">横读第一行。提取待办只用会议原文，验收时逐项找回原句。</text>
+  <text x="64" y="660" class="alt b37 strong" font-size="26">谁可以读取日历？谁可以在确认后写入预订？</text>
+  <text x="64" y="660" class="alt c37 strong" font-size="26">查到空闲只能证明当时的状态。预订成功还需要有效回执。</text>
+  <text x="64" y="660" class="alt d37 strong blue" font-size="27">需要增加哪些权限、确认和验收证据？</text>
+</svg>
+      <fieldset>
+        <legend>P37 阅读步骤</legend>
+        <label><input type="radio" name="view37" id="s37-0" value="0" checked>完整页</label>
+        <label><input type="radio" name="view37" id="s37-1" value="1">横读待办</label>
+        <label><input type="radio" name="view37" id="s37-2" value="2">比较权限</label>
+        <label><input type="radio" name="view37" id="s37-3" value="3">核对回执</label>
+        <label><input type="radio" name="view37" id="s37-4" value="4">迁移提问</label>
+      </fieldset>
+    </section>
+  </main>
+</body>
+</html>
