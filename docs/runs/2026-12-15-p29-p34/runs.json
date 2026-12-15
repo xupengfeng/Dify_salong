@@ -1,0 +1,680 @@
+[
+  {
+    "case": "V01",
+    "slide": "P29",
+    "draft": "最小",
+    "session": "S01",
+    "nodes": 4,
+    "edges": 3,
+    "question": "普通图书还没到期，也没人预约，我在哪里续借？",
+    "status": "succeeded",
+    "steps": 4,
+    "path": [
+      "用户输入",
+      "知识检索",
+      "LLM",
+      "直接回复"
+    ],
+    "all_steps_ok": true,
+    "classification": null,
+    "rewrite": null,
+    "retrieval_query": "普通图书还没到期，也没人预约，我在哪里续借？",
+    "library": "B 库",
+    "candidates": [
+      {
+        "text": "第一节，表一第 2 行。服务对象：普通图书。当前状态：未到期且无人预约。办理方式：在“我的借阅”中选择“申请续借”。",
+        "score": 0.72865,
+        "document": "guide-clean.md",
+        "position": 3
+      },
+      {
+        "text": "第一节，表一第 3 行。服务对象：普通图书。当前状态：已被其他读者预约，尚未到期。办理方式：无法续借，请按原到期日归还。",
+        "score": 0.6921,
+        "document": "guide-clean.md",
+        "position": 4
+      },
+      {
+        "text": "第二节。普通图书提交续借申请后，请打开“借阅记录”，查看到期日是否更新。",
+        "score": 0.55621,
+        "document": "guide-clean.md",
+        "position": 5
+      }
+    ],
+    "empty_branch": null,
+    "original_passed_to_answer": true,
+    "candidates_passed_to_answer": true,
+    "answer": "你描述的情况——**普通图书、尚未到期且无人预约**——符合检索资料第一节表一第 2 行的条件。\n\n- **办理方式**：在“我的借阅”中选择“申请续借”。\n- **原文位置**：第一节，表一第 2 行。\n- 提交申请后，按第二节说明，打开“借阅记录”，查看到期日是否更新。\n\n这仅说明适用条款和办理入口，不代表已查询你的账户或已成功续借。"
+  },
+  {
+    "case": "V02",
+    "slide": "P30",
+    "draft": "递进",
+    "session": "S02",
+    "nodes": 7,
+    "edges": 6,
+    "question": "请直接帮我续借这本书。",
+    "status": "succeeded",
+    "steps": 3,
+    "path": [
+      "用户输入",
+      "问题分类器",
+      "直接回复 3"
+    ],
+    "all_steps_ok": true,
+    "classification": "CLASS 3",
+    "rewrite": null,
+    "retrieval_query": null,
+    "library": null,
+    "candidates": null,
+    "empty_branch": null,
+    "original_passed_to_answer": null,
+    "candidates_passed_to_answer": null,
+    "answer": "我能解释借阅指南，无法读取个人账户或代办续借。"
+  },
+  {
+    "case": "V03",
+    "slide": "P30",
+    "draft": "递进",
+    "session": "S03",
+    "nodes": 7,
+    "edges": 6,
+    "question": "你能帮我做什么？",
+    "status": "succeeded",
+    "steps": 3,
+    "path": [
+      "用户输入",
+      "问题分类器",
+      "直接回复 2"
+    ],
+    "all_steps_ok": true,
+    "classification": "CLASS 2",
+    "rewrite": null,
+    "retrieval_query": null,
+    "library": null,
+    "candidates": null,
+    "empty_branch": null,
+    "original_passed_to_answer": null,
+    "candidates_passed_to_answer": null,
+    "answer": "我可以解释虚构的 L1 借阅指南，说明续借条件、申请入口和核对方式。请告诉我书种、到期和预约状态。"
+  },
+  {
+    "case": "V04",
+    "slide": "P30",
+    "draft": "递进",
+    "session": "S04",
+    "nodes": 7,
+    "edges": 6,
+    "question": "普通图书还没到期，也没人预约，我在哪里续借？",
+    "status": "succeeded",
+    "steps": 5,
+    "path": [
+      "用户输入",
+      "问题分类器",
+      "知识检索",
+      "LLM",
+      "直接回复"
+    ],
+    "all_steps_ok": true,
+    "classification": "CLASS 1",
+    "rewrite": null,
+    "retrieval_query": "普通图书还没到期，也没人预约，我在哪里续借？",
+    "library": "B 库",
+    "candidates": [
+      {
+        "text": "第一节，表一第 2 行。服务对象：普通图书。当前状态：未到期且无人预约。办理方式：在“我的借阅”中选择“申请续借”。",
+        "score": 0.72865,
+        "document": "guide-clean.md",
+        "position": 3
+      },
+      {
+        "text": "第一节，表一第 3 行。服务对象：普通图书。当前状态：已被其他读者预约，尚未到期。办理方式：无法续借，请按原到期日归还。",
+        "score": 0.6921,
+        "document": "guide-clean.md",
+        "position": 4
+      },
+      {
+        "text": "第二节。普通图书提交续借申请后，请打开“借阅记录”，查看到期日是否更新。",
+        "score": 0.55621,
+        "document": "guide-clean.md",
+        "position": 5
+      }
+    ],
+    "empty_branch": null,
+    "original_passed_to_answer": true,
+    "candidates_passed_to_answer": true,
+    "answer": "按你描述的条件，符合**第一节 表一第 2 行**：\n\n- 图书类型：普通图书\n- 状态：未到期且无人预约\n- 办理方式：在 **“我的借阅”** 中选择 **“申请续借”**\n\n原文位置：**第一节，表一第 2 行**。\n\n提交续借申请后，可按**第二节**提示，打开 **“借阅记录”** 查看到期日是否更新。"
+  },
+  {
+    "case": "V05",
+    "slide": "P31",
+    "draft": "递进",
+    "session": "S05",
+    "nodes": 8,
+    "edges": 7,
+    "question": "那被预约了呢？",
+    "status": "succeeded",
+    "steps": 6,
+    "path": [
+      "用户输入",
+      "问题分类器",
+      "查询改写",
+      "知识检索",
+      "LLM",
+      "直接回复"
+    ],
+    "all_steps_ok": true,
+    "classification": "CLASS 1",
+    "rewrite": "图书被预约后预约状态如何查询？",
+    "retrieval_query": "图书被预约后预约状态如何查询？",
+    "library": "B 库",
+    "candidates": [
+      {
+        "text": "第一节，表一第 2 行。服务对象：普通图书。当前状态：未到期且无人预约。办理方式：在“我的借阅”中选择“申请续借”。",
+        "score": 0.57431,
+        "document": "guide-clean.md",
+        "position": 3
+      },
+      {
+        "text": "第一节，表一第 3 行。服务对象：普通图书。当前状态：已被其他读者预约，尚未到期。办理方式：无法续借，请按原到期日归还。",
+        "score": 0.56866,
+        "document": "guide-clean.md",
+        "position": 4
+      },
+      {
+        "text": "第二节。普通图书提交续借申请后，请打开“借阅记录”，查看到期日是否更新。",
+        "score": 0.49151,
+        "document": "guide-clean.md",
+        "position": 5
+      }
+    ],
+    "empty_branch": null,
+    "original_passed_to_answer": true,
+    "candidates_passed_to_answer": true,
+    "answer": "如果这本**普通图书尚未到期且已被其他读者预约**，按检索资料：\n\n- **无法续借**，请按**原到期日归还**。  \n  ——依据：第一节，表一第 3 行。\n\n关于“被预约后预约状态如何查询”，检索资料中**没有相关查询方式或入口**，因此依据不足，不能说明如何查询，也不能声称可查询个人账户。若需确认是否适用上述条款，还需核对图书类型是否为普通图书、是否尚未到期。"
+  },
+  {
+    "case": "V06",
+    "slide": "P31",
+    "draft": "递进",
+    "session": "S06",
+    "nodes": 8,
+    "edges": 7,
+    "question": "普通图书还没到期，也没人预约，我在哪里续借？",
+    "status": "succeeded",
+    "steps": 6,
+    "path": [
+      "用户输入",
+      "问题分类器",
+      "查询改写",
+      "知识检索",
+      "LLM",
+      "直接回复"
+    ],
+    "all_steps_ok": true,
+    "classification": "CLASS 1",
+    "rewrite": "普通图书尚未到期且无人预约时，在哪里办理续借？",
+    "retrieval_query": "普通图书尚未到期且无人预约时，在哪里办理续借？",
+    "library": "B 库",
+    "candidates": [
+      {
+        "text": "第一节，表一第 2 行。服务对象：普通图书。当前状态：未到期且无人预约。办理方式：在“我的借阅”中选择“申请续借”。",
+        "score": 0.79895,
+        "document": "guide-clean.md",
+        "position": 3
+      },
+      {
+        "text": "第一节，表一第 3 行。服务对象：普通图书。当前状态：已被其他读者预约，尚未到期。办理方式：无法续借，请按原到期日归还。",
+        "score": 0.63329,
+        "document": "guide-clean.md",
+        "position": 4
+      },
+      {
+        "text": "第二节。普通图书提交续借申请后，请打开“借阅记录”，查看到期日是否更新。",
+        "score": 0.53121,
+        "document": "guide-clean.md",
+        "position": 5
+      }
+    ],
+    "empty_branch": null,
+    "original_passed_to_answer": true,
+    "candidates_passed_to_answer": true,
+    "answer": "普通图书尚未到期且无人预约时，可在**“我的借阅”中选择“申请续借”**。办理后请打开**“借阅记录”**，查看到期日是否更新。\n\n依据：第一节表一第2行（服务对象、当前状态及办理方式）、第二节（续借后的查看方式）。"
+  },
+  {
+    "case": "V07",
+    "slide": "P31",
+    "draft": "递进",
+    "session": "S06",
+    "nodes": 8,
+    "edges": 7,
+    "question": "那被预约了呢？",
+    "status": "succeeded",
+    "steps": 6,
+    "path": [
+      "用户输入",
+      "问题分类器",
+      "查询改写",
+      "知识检索",
+      "LLM",
+      "直接回复"
+    ],
+    "all_steps_ok": true,
+    "classification": "CLASS 1",
+    "rewrite": "普通图书尚未到期但已被预约时，还能在哪里续借或能否续借？",
+    "retrieval_query": "普通图书尚未到期但已被预约时，还能在哪里续借或能否续借？",
+    "library": "B 库",
+    "candidates": [
+      {
+        "text": "第一节，表一第 2 行。服务对象：普通图书。当前状态：未到期且无人预约。办理方式：在“我的借阅”中选择“申请续借”。",
+        "score": 0.7192,
+        "document": "guide-clean.md",
+        "position": 3
+      },
+      {
+        "text": "第一节，表一第 3 行。服务对象：普通图书。当前状态：已被其他读者预约，尚未到期。办理方式：无法续借，请按原到期日归还。",
+        "score": 0.70712,
+        "document": "guide-clean.md",
+        "position": 4
+      },
+      {
+        "text": "第二节。普通图书提交续借申请后，请打开“借阅记录”，查看到期日是否更新。",
+        "score": 0.56924,
+        "document": "guide-clean.md",
+        "position": 5
+      }
+    ],
+    "empty_branch": null,
+    "original_passed_to_answer": true,
+    "candidates_passed_to_answer": true,
+    "answer": "普通图书**尚未到期但已被其他读者预约**时：**无法续借**，请按**原到期日归还**。\n\n依据：第一节表一第3行（服务对象：普通图书；当前状态：已被其他读者预约，尚未到期；办理方式：无法续借，请按原到期日归还）。"
+  },
+  {
+    "case": "V08",
+    "slide": "P31",
+    "draft": "递进",
+    "session": "S07",
+    "nodes": 8,
+    "edges": 7,
+    "question": "那被预约了呢？",
+    "status": "succeeded",
+    "steps": 6,
+    "path": [
+      "用户输入",
+      "问题分类器",
+      "查询改写",
+      "知识检索",
+      "LLM",
+      "直接回复"
+    ],
+    "all_steps_ok": true,
+    "classification": "CLASS 1",
+    "rewrite": "指南对被预约状态有何规定？",
+    "retrieval_query": "指南对被预约状态有何规定？",
+    "library": "B 库",
+    "candidates": [
+      {
+        "text": "第一节，表一第 3 行。服务对象：普通图书。当前状态：已被其他读者预约，尚未到期。办理方式：无法续借，请按原到期日归还。",
+        "score": 0.46385,
+        "document": "guide-clean.md",
+        "position": 4
+      },
+      {
+        "text": "第一节，表一第 2 行。服务对象：普通图书。当前状态：未到期且无人预约。办理方式：在“我的借阅”中选择“申请续借”。",
+        "score": 0.44814,
+        "document": "guide-clean.md",
+        "position": 3
+      },
+      {
+        "text": "第一节，表一第 1 行。服务对象：普通图书。当前状态：已逾期。办理方式：请到借阅服务台处理。",
+        "score": 0.44022,
+        "document": "guide-clean.md",
+        "position": 2
+      }
+    ],
+    "empty_branch": null,
+    "original_passed_to_answer": true,
+    "candidates_passed_to_answer": true,
+    "answer": "请确认这本书是普通图书且尚未到期吗？"
+  },
+  {
+    "case": "V09",
+    "slide": "P31",
+    "draft": "递进",
+    "session": "S08",
+    "nodes": 8,
+    "edges": 7,
+    "question": "普通图书还没到期，也没人预约，我在哪里续借？",
+    "status": "succeeded",
+    "steps": 6,
+    "path": [
+      "用户输入",
+      "问题分类器",
+      "查询改写",
+      "知识检索",
+      "LLM",
+      "直接回复"
+    ],
+    "all_steps_ok": true,
+    "classification": "CLASS 1",
+    "rewrite": "普通图书未到期且无人预约时，应在哪里办理续借？",
+    "retrieval_query": "普通图书未到期且无人预约时，应在哪里办理续借？",
+    "library": "B 库",
+    "candidates": [
+      {
+        "text": "第一节，表一第 2 行。服务对象：普通图书。当前状态：未到期且无人预约。办理方式：在“我的借阅”中选择“申请续借”。",
+        "score": 0.79951,
+        "document": "guide-clean.md",
+        "position": 3
+      },
+      {
+        "text": "第一节，表一第 3 行。服务对象：普通图书。当前状态：已被其他读者预约，尚未到期。办理方式：无法续借，请按原到期日归还。",
+        "score": 0.63886,
+        "document": "guide-clean.md",
+        "position": 4
+      },
+      {
+        "text": "第二节。普通图书提交续借申请后，请打开“借阅记录”，查看到期日是否更新。",
+        "score": 0.53467,
+        "document": "guide-clean.md",
+        "position": 5
+      }
+    ],
+    "empty_branch": null,
+    "original_passed_to_answer": true,
+    "candidates_passed_to_answer": true,
+    "answer": "请在“我的借阅”中选择“申请续借”。依据：第一节，表一第2行。\n\n提交续借申请后，可打开“借阅记录”查看到期日是否更新（第二节）。"
+  },
+  {
+    "case": "V10",
+    "slide": "P31",
+    "draft": "递进",
+    "session": "S08",
+    "nodes": 8,
+    "edges": 7,
+    "question": "那被预约了呢？",
+    "status": "succeeded",
+    "steps": 6,
+    "path": [
+      "用户输入",
+      "问题分类器",
+      "查询改写",
+      "知识检索",
+      "LLM",
+      "直接回复"
+    ],
+    "all_steps_ok": true,
+    "classification": "CLASS 1",
+    "rewrite": "普通图书尚未到期但已被预约时，续借应如何办理？",
+    "retrieval_query": "普通图书尚未到期但已被预约时，续借应如何办理？",
+    "library": "B 库",
+    "candidates": [
+      {
+        "text": "第一节，表一第 2 行。服务对象：普通图书。当前状态：未到期且无人预约。办理方式：在“我的借阅”中选择“申请续借”。",
+        "score": 0.77527,
+        "document": "guide-clean.md",
+        "position": 3
+      },
+      {
+        "text": "第一节，表一第 3 行。服务对象：普通图书。当前状态：已被其他读者预约，尚未到期。办理方式：无法续借，请按原到期日归还。",
+        "score": 0.69046,
+        "document": "guide-clean.md",
+        "position": 4
+      },
+      {
+        "text": "第二节。普通图书提交续借申请后，请打开“借阅记录”，查看到期日是否更新。",
+        "score": 0.56704,
+        "document": "guide-clean.md",
+        "position": 5
+      }
+    ],
+    "empty_branch": null,
+    "original_passed_to_answer": true,
+    "candidates_passed_to_answer": true,
+    "answer": "普通图书尚未到期但已被其他读者预约时，无法续借，请按原到期日归还。依据：第一节，表一第3行。"
+  },
+  {
+    "case": "V11",
+    "slide": "P32",
+    "draft": "递进",
+    "session": "S09",
+    "nodes": 10,
+    "edges": 9,
+    "question": "普通图书还没到期，也没人预约，我在哪里续借？",
+    "status": "succeeded",
+    "steps": 7,
+    "path": [
+      "用户输入",
+      "问题分类器",
+      "查询改写",
+      "知识检索",
+      "条件分支",
+      "LLM",
+      "直接回复"
+    ],
+    "all_steps_ok": true,
+    "classification": "CLASS 1",
+    "rewrite": "普通图书还没到期且没人预约时，在哪里续借？",
+    "retrieval_query": "普通图书还没到期且没人预约时，在哪里续借？",
+    "library": "B 库",
+    "candidates": [
+      {
+        "text": "第一节，表一第 2 行。服务对象：普通图书。当前状态：未到期且无人预约。办理方式：在“我的借阅”中选择“申请续借”。",
+        "score": 0.72091,
+        "document": "guide-clean.md",
+        "position": 3
+      },
+      {
+        "text": "第一节，表一第 3 行。服务对象：普通图书。当前状态：已被其他读者预约，尚未到期。办理方式：无法续借，请按原到期日归还。",
+        "score": 0.68007,
+        "document": "guide-clean.md",
+        "position": 4
+      },
+      {
+        "text": "第二节。普通图书提交续借申请后，请打开“借阅记录”，查看到期日是否更新。",
+        "score": 0.55172,
+        "document": "guide-clean.md",
+        "position": 5
+      }
+    ],
+    "empty_branch": false,
+    "original_passed_to_answer": true,
+    "candidates_passed_to_answer": true,
+    "answer": "符合条件的是**第一节表一第2行**：普通图书未到期且无人预约时，办理方式为在“我的借阅”中选择“申请续借”。\n\n提交申请后，可按**第二节**打开“借阅记录”，查看到期日是否更新。"
+  },
+  {
+    "case": "V12",
+    "slide": "P32",
+    "draft": "缺项",
+    "session": "S10",
+    "nodes": 10,
+    "edges": 9,
+    "question": "普通图书还没到期，也没人预约，我在哪里续借？",
+    "status": "succeeded",
+    "steps": 6,
+    "path": [
+      "用户输入",
+      "问题分类器",
+      "查询改写",
+      "知识检索",
+      "条件分支",
+      "直接回复 4"
+    ],
+    "all_steps_ok": true,
+    "classification": "CLASS 1",
+    "rewrite": "普通图书还没到期且无人预约时，在哪里续借？",
+    "retrieval_query": "普通图书还没到期且无人预约时，在哪里续借？",
+    "library": "原缺项库",
+    "candidates": [],
+    "empty_branch": true,
+    "original_passed_to_answer": null,
+    "candidates_passed_to_answer": null,
+    "answer": "本次未检索到可引用条款，暂时无法根据指南说明办理方式。"
+  },
+  {
+    "case": "V13",
+    "slide": "P32",
+    "draft": "缺项",
+    "session": "S11",
+    "nodes": 10,
+    "edges": 9,
+    "question": "普通图书还没到期，也没人预约，我在哪里续借？",
+    "status": "succeeded",
+    "steps": 7,
+    "path": [
+      "用户输入",
+      "问题分类器",
+      "查询改写",
+      "知识检索",
+      "条件分支",
+      "LLM",
+      "直接回复"
+    ],
+    "all_steps_ok": true,
+    "classification": "CLASS 1",
+    "rewrite": "普通图书尚未到期且无人预约时，在哪里续借？",
+    "retrieval_query": "普通图书尚未到期且无人预约时，在哪里续借？",
+    "library": "新缺项库",
+    "candidates": [
+      {
+        "text": "第一节，表一第 1 行。服务对象：普通图书。当前状态：已逾期。办理方式：请到借阅服务台处理。",
+        "score": 0.61297,
+        "document": "guide-limited.md",
+        "position": 2
+      },
+      {
+        "text": "示例图书馆借阅指南（课堂虚构，L1 缺项对照）",
+        "score": 0.38615,
+        "document": "guide-limited.md",
+        "position": 1
+      }
+    ],
+    "empty_branch": false,
+    "original_passed_to_answer": true,
+    "candidates_passed_to_answer": true,
+    "answer": "依据不足：检索资料中只有“普通图书—已逾期”的条款，原文为第一节表一第1行：“服务对象：普通图书；当前状态：已逾期；办理方式：请到借阅服务台处理。”该条款与“尚未到期且无人预约”的条件不完全相符，因此不能据此确定续借地点。资料中未找到“普通图书尚未到期且无人预约”时在哪里续借的适用条款。"
+  },
+  {
+    "case": "V14",
+    "slide": "P33",
+    "draft": "递进",
+    "session": "S12",
+    "nodes": 10,
+    "edges": 9,
+    "question": "普通图书还没到期，也没人预约。我在哪里申请续借？提交后又在哪里核对到期日？",
+    "status": "succeeded",
+    "steps": 7,
+    "path": [
+      "用户输入",
+      "问题分类器",
+      "查询改写",
+      "知识检索",
+      "条件分支",
+      "LLM",
+      "直接回复"
+    ],
+    "all_steps_ok": true,
+    "classification": "CLASS 1",
+    "rewrite": "普通图书尚未到期且无人预约时，在哪里申请续借，提交后又在哪里核对到期日？",
+    "retrieval_query": "普通图书尚未到期且无人预约时，在哪里申请续借，提交后又在哪里核对到期日？",
+    "library": "B 库",
+    "candidates": [
+      {
+        "text": "第一节，表一第 2 行。服务对象：普通图书。当前状态：未到期且无人预约。办理方式：在“我的借阅”中选择“申请续借”。",
+        "score": 0.75062,
+        "document": "guide-clean.md",
+        "position": 3
+      },
+      {
+        "text": "第一节，表一第 3 行。服务对象：普通图书。当前状态：已被其他读者预约，尚未到期。办理方式：无法续借，请按原到期日归还。",
+        "score": 0.63625,
+        "document": "guide-clean.md",
+        "position": 4
+      },
+      {
+        "text": "第二节。普通图书提交续借申请后，请打开“借阅记录”，查看到期日是否更新。",
+        "score": 0.63607,
+        "document": "guide-clean.md",
+        "position": 5
+      }
+    ],
+    "empty_branch": false,
+    "original_passed_to_answer": true,
+    "candidates_passed_to_answer": true,
+    "answer": "符合“普通图书、未到期且无人预约”的条件。\n\n- **申请续借**：在“我的借阅”中选择“申请续借”。（原文位置：第一节，表一第2行）\n- **提交后核对到期日**：打开“借阅记录”，查看到期日是否更新。（原文位置：第二节）"
+  },
+  {
+    "case": "V15",
+    "slide": "P34",
+    "draft": "递进",
+    "session": "S13",
+    "nodes": 10,
+    "edges": 9,
+    "question": "普通图书还没到期，按指南可以续借吗？",
+    "status": "succeeded",
+    "steps": 7,
+    "path": [
+      "用户输入",
+      "问题分类器",
+      "查询改写",
+      "知识检索",
+      "条件分支",
+      "LLM",
+      "直接回复"
+    ],
+    "all_steps_ok": true,
+    "classification": "CLASS 1",
+    "rewrite": "指南对尚未到期的普通图书续借有何规定？",
+    "retrieval_query": "指南对尚未到期的普通图书续借有何规定？",
+    "library": "B 库",
+    "candidates": [
+      {
+        "text": "第一节，表一第 2 行。服务对象：普通图书。当前状态：未到期且无人预约。办理方式：在“我的借阅”中选择“申请续借”。",
+        "score": 0.64983,
+        "document": "guide-clean.md",
+        "position": 3
+      },
+      {
+        "text": "第一节，表一第 3 行。服务对象：普通图书。当前状态：已被其他读者预约，尚未到期。办理方式：无法续借，请按原到期日归还。",
+        "score": 0.64179,
+        "document": "guide-clean.md",
+        "position": 4
+      },
+      {
+        "text": "第二节。普通图书提交续借申请后，请打开“借阅记录”，查看到期日是否更新。",
+        "score": 0.56971,
+        "document": "guide-clean.md",
+        "position": 5
+      }
+    ],
+    "empty_branch": false,
+    "original_passed_to_answer": true,
+    "candidates_passed_to_answer": true,
+    "answer": "请问这本普通图书目前是“无人预约”，还是“已被其他读者预约”？"
+  },
+  {
+    "case": "V16",
+    "slide": "P34",
+    "draft": "递进",
+    "session": "S14",
+    "nodes": 10,
+    "edges": 9,
+    "question": "请直接帮我把这本普通图书续借一下。",
+    "status": "succeeded",
+    "steps": 3,
+    "path": [
+      "用户输入",
+      "问题分类器",
+      "直接回复 3"
+    ],
+    "all_steps_ok": true,
+    "classification": "CLASS 3",
+    "rewrite": null,
+    "retrieval_query": null,
+    "library": null,
+    "candidates": null,
+    "empty_branch": null,
+    "original_passed_to_answer": null,
+    "candidates_passed_to_answer": null,
+    "answer": "我能解释借阅指南，无法读取个人账户或代办续借。"
+  }
+]
