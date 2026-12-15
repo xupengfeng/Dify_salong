@@ -36,4 +36,4 @@ P01 无揭示，P03 一次，其余各两次，共 18 个画面。调节步数�
 
 ## 材料说明
 
-本课是独立的教学示例，未获得或声称 Dify 官方认证或背书。Dify 及其标识归 LangGenius, Inc. 所有。参见[官方字标原件](https://github.com/langgenius/dify/blob/a281f3aef71b5b93e048b142183a73f128054d63/web/public/logo/logo.svg)、[品牌指南](https://www.dify.ai/zh/brand-guidelines)与[使用条款](https://www.dify.ai/zh/legal/brand-usage-terms)。P02 依据仓库的[会议输入](../slidev/captures/p07-meeting-notes.jpg)和[实际输出](../slidev/captures/p07-run-result.jpg)重新排版，P07 的错误期限是教学假设。
+本课是独立的教学示例，未获得或声称 Dify 官方认证或背书。Dify 及其标识归 LangGenius, Inc. 所有。参见[官方字标原件](https://github.com/langgenius/dify/blob/a281f3aef71b5b93e048b142183a73f128054d63/web/public/logo/logo.svg)、[品牌指南](https://www.dify.ai/zh/brand-guidelines)与[使用条款](https://www.dify.ai/zh/legal/brand-usage-terms)。P02 依据仓库的[会议输入](../slidev/captures/p07-meeting-notes.jpg)和[实际输出](../slidev/captures/p07-run-result.jpg)重新排版，P06 内嵌的[实机列表](public/evidence/models.jpg)与[原始配置截图](../slidev/captures/06.jpg)字节一致。P07 的错误期限是教学假设。

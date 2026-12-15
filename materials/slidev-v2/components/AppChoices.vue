@@ -17,7 +17,7 @@ const options = [
     <p class="ask">{{ step < 2 ? '两项任务都可以有多个步骤，用户怎样参与？' : '从交互方式和执行逻辑出发，选择合适的应用类型。' }}</p>
     <table>
       <colgroup><col style="width: 345px"><col style="width: 470px"><col></colgroup>
-      <thead><tr><th>使用场景</th><th>交互与执行</th><th>适合的应用类型</th></tr></thead>
+      <thead><tr><th>使用场景</th><th>交互与执行</th><th>选型起点</th></tr></thead>
       <tbody>
         <tr v-for="(row, i) in options.slice(0, step < 2 ? 2 : 5)" :key="row.name"
             :class="{ compare: i < 2, chosen: step && i < 2 }">

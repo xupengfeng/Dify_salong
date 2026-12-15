@@ -15,7 +15,7 @@ const { $clicks: step } = useSlideContext()
       <template v-else>
         <h2>Dify 应用平台</h2>
         <p class="definition">面向大语言模型应用开发的<br>开源平台</p>
-        <p class="detail">接入资源，编排处理步骤，<br>调试、发布并跟踪应用运行。</p>
+        <p class="detail">将已有模型、知识和工具组织为<br>可复用、可发布、可验证的 AI 应用。</p>
       </template>
     </section>
 

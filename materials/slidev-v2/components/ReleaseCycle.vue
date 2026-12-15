@@ -39,7 +39,7 @@ const milestones = [
     <g v-if="step >= 2">
       <path d="M1106 351V403Q1106 415 1094 415H397Q385 415 385 403V351"
             class="emphasis" :marker-end="`url(#${back})`"/>
-      <text x="745" y="397" text-anchor="middle" style="font-size: 24px" class="accent heavy">根据记录改规则，再用原题复测</text>
+      <text x="745" y="397" text-anchor="middle" style="font-size: 24px" class="accent heavy">根据运行记录定位问题，修正后用原题复测</text>
     </g>
     <g v-else-if="step === 1">
       <text x="1106" y="398" text-anchor="end" style="font-size: 24px" class="heavy">从最后一项追到这次请求的原文。</text>

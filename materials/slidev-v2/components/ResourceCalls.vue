@@ -6,9 +6,9 @@ const { $clicks: step } = useSlideContext()
 const tip = 'p06-request-' + useId()
 const current = 'p06-current-' + useId()
 const resources = [
-  ['模型', '接入供应商，配置模型与凭据', '在 LLM 节点选择模型'],
-  ['知识', '导入文档，分段并建索引', '在检索节点指定知识库'],
-  ['工具与插件', '安装或配置工具，核对授权', '由节点或 Agent 按需调用'],
+  ['模型', '供应商与凭据', 'LLM 节点选模型'],
+  ['知识', '文档分段与索引', '检索节点指定库'],
+  ['工具', '插件与调用授权', '节点或 Agent 调用'],
 ]
 </script>
 
@@ -27,19 +27,24 @@ const resources = [
       </marker>
     </defs>
 
+    <text x="64" y="185" class="source">实机截图 · Dify 模型列表局部</text>
+    <!-- Keep the source intact. Only the model names and capability tags are in view. -->
+    <svg x="64" y="199" width="498" height="192" viewBox="32 105 332 128" overflow="hidden">
+      <image href="/evidence/models.jpg" width="606" height="240"/>
+    </svg>
     <g font-weight="700">
-      <text x="64" y="194" class="hint">资源</text>
-      <text x="293" y="194" class="hint">工作区先准备</text>
-      <text x="775" y="194" class="hint">具体应用再选用</text>
+      <text x="610" y="185" class="hint">资源</text>
+      <text x="731" y="185" class="hint">工作区先准备</text>
+      <text x="982" y="185" class="hint">应用中选用</text>
     </g>
-    <path d="M64 210H1216" class="fine"/>
+    <path d="M610 201H1216" class="fine"/>
     <g v-for="([name, prep, use], i) in resources" :key="name"
-       :transform="`translate(0 ${255 + i * 53})`" style="font-size: 25px">
-      <text x="64" class="heavy">{{ name }}</text>
-      <text x="293">{{ prep }}</text>
-      <text x="775">{{ use }}</text>
+       :transform="`translate(0 ${249 + i * 58})`" style="font-size: 24px">
+      <text x="610" class="heavy">{{ name }}</text>
+      <text x="731">{{ prep }}</text>
+      <text x="982">{{ use }}</text>
     </g>
-    <path d="M64 391H1216" class="fine"/>
+    <path d="M610 387H1216" class="fine"/>
     <text x="64" y="445" class="heavy" style="font-size: 28px">三类 API，谁向谁发起请求？</text>
     <text x="1216" y="445" class="source" text-anchor="end">接口示意，三种请求没有固定顺序</text>
 
