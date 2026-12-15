@@ -2,7 +2,9 @@
 
 Dify 技术沙龙的实施与复现记录。入门课使用虚构的校园图书馆借阅指南，演示知识库、Chatflow 与引用验收。仓库同时保留原航空制造场景的研究方案。
 
-**课堂材料**　[离线播放包](materials/Dify技术沙龙-Slidev本地播放包.zip) · [Slidev 源稿与启动说明](materials/slidev/README.md) · [逐页大纲](materials/Dify技术沙龙逐页Slides大纲.md) · [借阅指南实验文件](materials/slidev/public/library/)
+**新版第一章试制**　[下载播放包](materials/Dify技术沙龙-第一章Slidev试制版.zip) · [逐页预览与讲者示例](docs/沙龙第四阶段4.3第一章试制与播放审核.md) · [源稿与启动说明](materials/slidev-v2/README.md)
+
+**原版 35 页课堂材料**　[离线播放包](materials/Dify技术沙龙-Slidev本地播放包.zip) · [Slidev 源稿与启动说明](materials/slidev/README.md) · [逐页大纲](materials/Dify技术沙龙逐页Slides大纲.md) · [借阅指南实验文件](materials/slidev/public/library/)
 
 GitHub 仓库：[xupengfeng/Dify_salong](https://github.com/xupengfeng/Dify_salong)（公开仓库，默认分支 `main`）。
 
@@ -29,7 +31,7 @@ GitHub 仓库：[xupengfeng/Dify_salong](https://github.com/xupengfeng/Dify_salo
 
 [P29–P34 本机预览实测](docs/runs/2026-12-15-p29-p34/README.md)已完成四节点独立搭建与同次引用核对，逐步验证 7、8、10 节点，保留 16 次运行和修订前后的查询对照。普通成员操作、40 分钟实操、100 分钟全场与 P35 交接仍待验收。
 
-[4.1 技术演讲视觉案例调研](docs/沙龙第四阶段4.1技术演讲视觉案例调研.md)已通过文档评审。[4.2 整体视觉规范 V1.0](docs/沙龙第四阶段4.2整体视觉规范V1.0.md)和[四页低保真版式测试](docs/visual-spec-v1/README.md)已提交评审，含 P02、P04、P16、P37 的原尺寸预览与分步对照。4.3 第一章试制待规范评审后开展。现有 35 页播放版与离线包保持不变。
+[4.1 视觉案例调研](docs/沙龙第四阶段4.1技术演讲视觉案例调研.md)和 [4.2 视觉规范 V1.0](docs/沙龙第四阶段4.2整体视觉规范V1.0.md#vs)已通过评审。4.3 已完成[第一章 P01–P07 试制与播放检查](docs/沙龙第四阶段4.3第一章试制与播放审核.md)，共 7 页、18 个画面，使用独立 1280 × 720 画布。下一章待样章评审后制作。旧版 35 页工程与离线包保持不变。
 
 ## 原始六阶段路线与成果（历史规划）
 
