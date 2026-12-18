@@ -28,7 +28,7 @@ const current = computed(() => cases[step.value])
 <template>
   <p class="scope">实验四 · 十节点 Chatflow</p>
   <div class="salon">
-    <p class="lead">同一原问检索均成功：<em>确定性判空（IF）</em>决定路径，<em>模型语义核对（ELSE）</em>决定适用性。</p>
+    <p class="lead gate-lead">同一原问检索均成功：<em>确定性判空（IF）</em>决定路径；<em>非空进入 ELSE，由回答模型核对条款适用性</em>。</p>
     <p class="gate-question">同一原问：普通图书还没到期，也没人预约，我在哪里续借？　｜　应用检索节点阈值均关闭</p>
     <div class="gates">
       <div>
@@ -64,6 +64,7 @@ const current = computed(() => cases[step.value])
 </template>
 
 <style scoped>
+.gate-lead { font-size:23.5px !important; }
 .gate-question { margin-top:6px; font-size:19px; color:var(--muted); line-height:1.4; }
 .gates { display:grid; grid-template-columns:672px 432px; gap:48px; margin-top:14px; }
 .gates .lab-table { font-size:20px; }

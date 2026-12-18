@@ -39,7 +39,7 @@ const chain = [
           </div>
           <div>
             <dt>直接回复与引用归属</dt>
-            <dd>读取 <b class="code">LLM.text</b>，并开启应用引用和归属，确保同次答复可回溯原文。</dd>
+            <dd>读取 <b class="code">LLM.text</b>，并开启应用引用和归属，提供原文回溯入口；实际依据仍须核对。</dd>
           </div>
         </dl>
       </div>
