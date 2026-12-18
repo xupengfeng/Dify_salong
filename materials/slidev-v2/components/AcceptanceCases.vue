@@ -19,7 +19,7 @@ const conclusions = [
 <template>
   <div class="salon">
     <p class="lead">普通图书还没到期，能续借吗？如果能，在哪里申请？</p>
-    <div class="fixed">
+    <div class="case-conditions">
       <span>固定条件</span><b>普通图书</b><b>未到期</b>
       <span>变化条件</span><em>预约状态</em>
     </div>
@@ -37,8 +37,8 @@ const conclusions = [
 </template>
 
 <style scoped>
-.fixed { display: flex; gap: 38px; align-items: baseline; margin: 46px 0 37px; }
-.fixed span { color: var(--muted); font-size: 21px; }
-.fixed span:last-of-type { margin-left: 132px; }
+.case-conditions { display: flex; gap: 38px; align-items: baseline; margin: 46px 0 37px; }
+.case-conditions span { color: var(--muted); font-size: 21px; }
+.case-conditions span:last-of-type { margin-left: 132px; }
 .salon .lab-table tbody tr { height: 78px; }
 </style>
