@@ -15,10 +15,9 @@ const milestones = [
 </script>
 
 <template>
-  <p class="scope">应用迭代示意</p>
   <svg class="lesson-figure" viewBox="0 0 1280 720" role="img" aria-label="从验收样例到同一问题复测">
     <title>会议待办的验收与迭代</title>
-    <desc>先定义使用者需要的结果，再设计应用、预览调试、发布试用和追踪运行。以下用一个假设输出练习对照原文。</desc>
+    <desc>先定义使用者需要的结果，再设计应用、预览调试、发布试用和追踪运行。请对照原文核查清单。</desc>
     <defs>
       <marker :id="arrow" markerWidth="13" markerHeight="14" refX="12" refY="7" orient="auto" markerUnits="userSpaceOnUse">
         <path d="M0 0L13 7L0 14Z" fill="var(--line)"/>
@@ -46,7 +45,7 @@ const milestones = [
     </g>
 
     <text x="64" y="483" class="source">会议记录节选</text>
-    <text x="709" y="483" class="source">假设输出，仅作判断练习</text>
+    <text x="709" y="483" class="source">待核对的清单</text>
     <path d="M64 499H589 M709 499H1216" class="fine"/>
     <text x="64" y="556" style="font-size: 26px">小周负责检查投影设备，<tspan :class="{ accent: step === 1, heavy: step > 0 }">时间还没定</tspan>。</text>
     <text x="709" y="556" style="font-size: 26px">检查投影设备　｜　小周　｜　<tspan :class="{ accent: step === 1, heavy: step > 0 }">周五前</tspan></text>

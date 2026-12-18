@@ -12,7 +12,7 @@ const options = [
 </script>
 
 <template>
-  <p class="scope">Dify 1.18.0 经典工作室 · 选型示例</p>
+  <p class="scope">Dify 1.18.0 经典工作室</p>
   <div class="choices">
     <p class="ask">{{ step < 2 ? '两项任务都可以有多个步骤，用户怎样参与？' : '从交互方式和执行逻辑出发，选择合适的应用类型。' }}</p>
     <table>

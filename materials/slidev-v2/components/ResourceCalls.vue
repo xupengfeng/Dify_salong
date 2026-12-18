@@ -46,7 +46,7 @@ const resources = [
     </g>
     <path d="M610 387H1216" class="fine"/>
     <text x="64" y="445" class="heavy" style="font-size: 28px">三类 API，谁向谁发起请求？</text>
-    <text x="1216" y="445" class="source" text-anchor="end">接口示意，三种请求没有固定顺序</text>
+    <text x="1216" y="445" class="source" text-anchor="end">箭头表示请求方向，不表示先后顺序</text>
 
     <g style="font-size: 26px" text-anchor="middle">
       <text x="163" y="561">校园门户</text>

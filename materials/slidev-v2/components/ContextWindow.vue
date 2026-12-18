@@ -5,16 +5,15 @@ const { $clicks: step } = useSlideContext()
 </script>
 
 <template>
-  <p class="scope">上下文窗口示意 · 面积不表示 Token 数</p>
   <svg viewBox="0 0 1280 720" class="lesson-figure" role="img" aria-label="应用可用资源和实际输入的范围">
     <title>本轮上下文与回答余量</title>
-    <desc v-if="step < 2">假设两份纪要都可用，本轮用户消息只包含第一份，另有系统指令。</desc>
+    <desc v-if="step < 2">两份纪要都可用，本轮用户消息只包含第一份，另有系统指令。</desc>
     <desc v-else>借阅助手在系统消息中引用检索结果，实际输入还包含带入的历史和用户本轮问题。</desc>
 
     <text v-if="step < 2" x="64" y="186" style="font-size: 28px">另一份纪要补充了日期，这次能填“周五前”吗？</text>
     <text v-else x="64" y="186" style="font-size: 28px">借阅助手在系统消息中引用检索片段，作为回答问题的依据。</text>
 
-    <text x="64" y="252" class="hint heavy">{{ step < 2 ? '两份可用纪要 · 假设情境' : '借阅助手可用的资料' }}</text>
+    <text x="64" y="252" class="hint heavy">{{ step < 2 ? '两份可用纪要' : '借阅助手可用的资料' }}</text>
     <text x="526" y="252" class="hint heavy">上下文窗口（Context Window）</text>
     <path class="fine" d="M64 270H439"/>
     <rect x="526" y="270" width="688" height="310" fill="none" stroke="var(--line)" stroke-width="2"/>

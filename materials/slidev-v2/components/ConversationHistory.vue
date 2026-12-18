@@ -10,7 +10,6 @@ const conditions = [
 </script>
 
 <template>
-  <p class="scope">对话条件归纳 · 不代表已保存的字段</p>
   <svg viewBox="0 0 1280 720" class="lesson-figure" role="img" aria-label="同一句追问在两种会话中的条件">
     <title>追问时能保留哪些条件</title>
     <desc v-if="step === 0">新会话里只收到“那被预约了呢？”</desc>
@@ -48,7 +47,7 @@ const conditions = [
       <text v-if="step === 1" x="64" y="637" style="font-size: 27px" class="heavy">书种和到期状态还要向读者确认。</text>
       <text v-else-if="step === 2" x="64" y="637" style="font-size: 27px" class="heavy">读到首轮以后，哪些条件能沿用，哪一项必须更新？</text>
       <text v-else x="64" y="637" style="font-size: 27px" class="heavy">每条新消息触发一次流程。节点按记忆配置取用历史。</text>
-      <text v-if="step >= 3" x="64" y="681" class="source">应用也可以显式保存会话变量。本例通过消息历史补充条件。</text>
+      <text v-if="step >= 3" x="64" y="681" class="source">节点也可以读取应用显式保存的会话变量。</text>
     </g>
   </svg>
 </template>

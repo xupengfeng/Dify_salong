@@ -5,7 +5,6 @@ const { $clicks: step } = useSlideContext()
 </script>
 
 <template>
-  <p class="scope">会议待办 · 职责示意</p>
   <div class="roles">
     <section class="central">
       <template v-if="step === 0">

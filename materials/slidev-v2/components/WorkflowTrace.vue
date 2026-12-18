@@ -9,7 +9,7 @@ const canvas = '/evidence/meeting-workflow.png'
   <p class="scope">实机截图 · 会议待办 Workflow</p>
   <svg class="lesson-figure" viewBox="0 0 1280 720" role="img" aria-label="三节点实测工作流和数据来源">
     <title>沿连线看执行，沿变量看取值</title>
-    <desc>用户输入、LLM、输出三个节点顺序执行。下方放大的是同一画布的输入和输出变量。排查问题仅为假设。</desc>
+    <desc>用户输入、LLM、输出三个节点顺序执行。下方放大的是同一画布的输入和输出变量。</desc>
     <g class="hint heavy" text-anchor="middle">
       <text x="230" y="204">1　用户输入</text>
       <text x="640" y="204">2　LLM</text>
@@ -26,8 +26,7 @@ const canvas = '/evidence/meeting-workflow.png'
       <text x="64" y="642" style="font-size: 26px" class="hint-question">连线能告诉我们，最后一个节点读的是哪个值吗？</text>
     </g>
     <g v-else-if="step === 2">
-      <text x="64" y="463" class="hint">排查练习 · 假设情境</text>
-      <text x="64" y="535" style="font-size: 32px" class="heavy">三个节点都执行成功，用户却收到整段会议原文。</text>
+      <text x="64" y="535" style="font-size: 32px" class="heavy">如果三个节点都执行成功，用户却收到整段会议原文，</text>
       <text x="64" y="610" style="font-size: 28px">你会先检查哪一个节点？怎样判断问题出在哪里？</text>
     </g>
     <g v-else>

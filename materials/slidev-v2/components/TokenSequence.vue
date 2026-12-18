@@ -16,7 +16,7 @@ const candidates = computed(() => rounds[step.value === 2 ? 0 : 1])
 </script>
 
 <template>
-  <p class="scope">{{ step < 2 ? '公开编码器对照' : '逐步生成示意' }}</p>
+  <p v-if="step < 2" class="scope">公开编码器对照</p>
   <svg viewBox="0 0 1280 720" class="lesson-figure" role="img" aria-label="编码与生成的两种读法">
     <title>同一短语的切分与下一个 Token 的选择</title>
     <desc v-if="step === 0">只看无人预约这四个汉字，猜一猜会有多少个 Token。</desc>
@@ -41,7 +41,7 @@ const candidates = computed(() => rounds[step.value === 2 ? 0 : 1])
         </g>
         <text x="640" y="599" text-anchor="middle" style="font-size: 29px" class="heavy">字数相同，编码器选取的切分边界可以不同。</text>
       </g>
-      <text x="64" y="674" class="source">tiktoken 0.12.0 本机编码对照。只计算短语本身，课堂模型的实际用量需另查。</text>
+      <text x="64" y="674" class="source">tiktoken 0.12.0 · 仅计算短语本身。</text>
     </g>
 
     <g v-else>
@@ -71,7 +71,7 @@ const candidates = computed(() => rounds[step.value === 2 ? 0 : 1])
         <text x="623" y="507" style="font-size: 25px">“未明确”符合原文中的“时间还没定”。</text>
         <text x="623" y="559" style="font-size: 25px">生成概率不代表事实正确率。</text>
       </g>
-      <text x="64" y="674" class="source">续写采用 o200k_base 的切分作示意。条长仅表示假设的相对概率，未使用课堂模型实测分布。</text>
+      <text x="64" y="674" class="source">按 o200k_base 切分。条长表示相对概率。</text>
     </g>
   </svg>
 </template>

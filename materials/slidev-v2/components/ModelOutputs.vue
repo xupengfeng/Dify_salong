@@ -7,7 +7,6 @@ const sample = [0.3, -0.2, 0.5]
 </script>
 
 <template>
-  <p class="scope">分工示意 · 向量与名次均为教学假设</p>
   <svg viewBox="0 0 1280 720" class="lesson-figure" role="img" aria-label="同一业务问题的三类输出">
     <title>向量、候选顺序和答复</title>
     <desc>给出一句借阅问题，对照一组数字、两条候选的顺序和一段自然语言。模型按任务需要选用。</desc>
