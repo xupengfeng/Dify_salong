@@ -26,7 +26,7 @@ const milestones = [
         <path d="M0 0L16 8L0 16Z" fill="var(--blue)"/>
       </marker>
     </defs>
-    <text x="64" y="182" style="font-size: 28px">流程已经运行成功，这份清单可以交付吗？</text>
+    <text x="64" y="182" style="font-size: 28px">预览用来调试草稿。发布后，用户通过网页或 API 调用已发布的版本。</text>
 
     <path v-for="(m, i) in milestones.slice(1)" :key="m.name" class="line"
           :d="`M${milestones[i].x + 15} 286H${m.x - 17}`" :marker-end="`url(#${arrow})`"/>

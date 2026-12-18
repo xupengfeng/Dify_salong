@@ -17,7 +17,7 @@ const arrow = 'p02-arrow-' + useId()
         <path d="M1 2L11 8L1 14" class="line"/>
       </marker>
     </defs>
-    <text x="64" y="183" style="font-size: 28px">事项已经定了，期限还没定。这条待办怎么写？</text>
+    <text x="64" y="183" style="font-size: 28px">应用定义待办字段和缺项规则，模型从会议记录中提取对应的内容。</text>
 
     <text x="646" y="246" class="source">{{ step ? '实测输出整理' : '清单字段' }}</text>
     <g style="font-size: 22px" font-weight="700">
@@ -36,8 +36,8 @@ const arrow = 'p02-arrow-' + useId()
     </g>
 
     <g v-if="step === 0">
-      <text x="646" y="383" class="question">哪些事项可以写进清单？</text>
-      <text x="646" y="439" class="question">哪些期限能在原文里找到？</text>
+      <text x="646" y="383" class="question">只收录已决定执行的事项。</text>
+      <text x="646" y="439" class="question">原文未给出期限时，保留缺失状态。</text>
     </g>
     <g v-else>
       <g class="line" :marker-end="`url(#${arrow})`">

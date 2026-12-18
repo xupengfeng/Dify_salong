@@ -8,7 +8,7 @@ const { $clicks: step } = useSlideContext()
   <svg class="lesson-figure" viewBox="0 0 1280 720" role="img" aria-label="会议待办系统指令与适用范围">
     <title>用两条指令判断事项取舍与字段缺失</title>
     <desc>左侧实机截图是系统指令和用户输入变量。右侧依次判断是否决定、如何处理缺失期限。</desc>
-    <text x="64" y="183" style="font-size: 28px">检查设备和增加签到都没写期限，应该怎样处理？</text>
+    <text x="64" y="183" style="font-size: 28px">系统指令规定任务与输出约束，用户消息通过变量传入本次会议记录。</text>
 
     <text x="64" y="243" class="source">实机截图 · LLM 节点的系统消息与用户变量</text>
     <svg x="64" y="264" width="598" height="383.5" viewBox="16 314 368 236" overflow="hidden">
@@ -27,8 +27,8 @@ const { $clicks: step } = useSlideContext()
     </g>
     <path d="M731 530H1216" class="fine"/>
     <g v-if="step === 0">
-      <text x="731" y="584" style="font-size: 27px" class="heavy">先判断什么？</text>
-      <text x="731" y="630" style="font-size: 24px">事项是否确定，还是期限是否明确？</text>
+      <text x="731" y="584" style="font-size: 27px" class="heavy">把提示词拆成两条判断规则</text>
+      <text x="731" y="630" style="font-size: 24px">先决定是否收录，再处理缺失字段。</text>
     </g>
     <g v-else-if="step === 1">
       <text x="731" y="565" class="source">系统指令节选</text>

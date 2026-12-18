@@ -26,7 +26,7 @@ const outline = `M0 ${-h} A${radius} ${radius} 0 1 0 0 ${h} A${radius} ${radius}
     <g style="font-size: 24px">
       <text x="64" y="280" class="heavy" style="font-size: 29px">向量检索</text>
       <text x="64" y="330">比较问题和片段的向量相似度。</text>
-      <text x="64" y="370">换个说法也可能命中。</text>
+      <text x="64" y="370">“排队等书”也可能匹配“已预约”。</text>
       <text x="64" y="459" class="heavy" style="font-size: 29px">全文检索</text>
       <text x="64" y="509">匹配“普通图书”“预约”等词项。</text>
       <text x="64" y="549">逾期条款也含有“普通图书”。</text>
@@ -61,9 +61,9 @@ const outline = `M0 ${-h} A${radius} ${radius} 0 1 0 0 ${h} A${radius} ${radius}
       </g>
     </g>
     <g class="heavy" style="font-size: 28px">
-      <text v-if="step === 0" x="64" y="660">假设两路分别返回图中的片段，这 {{ vector.length + fullText.length }} 项来自几段不同的原文？</text>
+      <text v-if="step === 0" x="64" y="660">假设两路分别返回图中的片段，共 {{ vector.length + fullText.length }} 项。重复片段按同一来源识别。</text>
       <text v-else-if="step === 1" x="64" y="660">两路命中的乙都来自表一第 {{ rules.乙.row }} 行，合并时只保留一份。</text>
-      <text v-else x="64" y="660">去重后有 {{ union.length }} 个片段。哪些能送到回答模型？</text>
+      <text v-else x="64" y="660">合并后有 {{ union.length }} 个不同片段。两路命中同一段，仍须排序并核对适用条件。</text>
     </g>
   </svg>
 </template>

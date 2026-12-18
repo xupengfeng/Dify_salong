@@ -45,7 +45,7 @@ const resources = [
       <text x="982">{{ use }}</text>
     </g>
     <path d="M610 387H1216" class="fine"/>
-    <text x="64" y="445" class="heavy" style="font-size: 28px">三类 API，谁向谁发起请求？</text>
+    <text x="64" y="445" class="heavy" style="font-size: 28px">三类 API 的调用关系</text>
     <text x="1216" y="445" class="source" text-anchor="end">箭头表示请求方向，不表示先后顺序</text>
 
     <g style="font-size: 26px" text-anchor="middle">
@@ -55,7 +55,7 @@ const resources = [
       <text x="1105" y="612">日历服务</text>
     </g>
     <g v-if="step === 0">
-      <text x="64" y="671" style="font-size: 24px">应用 API　　模型 API　　工具 API</text>
+      <text x="64" y="671" style="font-size: 24px">管理员配置共享资源和访问权限，应用开发者在节点中选用获准的资源。</text>
     </g>
     <g v-else>
       <path d="M273 552H461" :class="step === 1 ? 'emphasis' : 'line'"

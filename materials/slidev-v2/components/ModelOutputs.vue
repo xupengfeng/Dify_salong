@@ -41,7 +41,7 @@ const sample = [0.3, -0.2, 0.5]
     </g>
 
     <path d="M64 480H1216" class="fine"/>
-    <text v-if="step === 0" x="64" y="559" style="font-size: 29px" class="heavy">哪种模型能给出向量？谁来排序？谁来组织答复？</text>
+    <text v-if="step === 0" x="64" y="559" style="font-size: 29px" class="heavy">向量用于检索，相关性分数用于排序，生成的文本用于答复。</text>
     <g v-else>
       <g style="font-size: 27px" font-weight="700">
         <text x="64" y="535">Embedding　向量化</text>
@@ -49,11 +49,11 @@ const sample = [0.3, -0.2, 0.5]
         <text x="846" y="535">LLM　生成</text>
       </g>
       <g style="font-size: 24px">
-        <text x="64" y="579">接收问题或文档片段</text>
-        <text x="466" y="579">接收问题与候选片段</text>
-        <text x="846" y="579">接收问题、要求与选入的资料</text>
+        <text x="64" y="579">把问题或片段编码为向量</text>
+        <text x="466" y="579">给问题与片段配对打分</text>
+        <text x="846" y="579">根据指令、问题和资料生成文本</text>
       </g>
-      <text v-if="step === 1" x="64" y="666" style="font-size: 26px">排在第一的条款，能直接当作办理结论吗？</text>
+      <text v-if="step === 1" x="64" y="666" style="font-size: 26px">排序模型给出相关性分数，检索系统据此排列候选。</text>
       <text v-else x="64" y="666" style="font-size: 26px" class="heavy">重排比较相关性。选用条款前，还要核对书种、到期和预约状态。</text>
     </g>
   </svg>

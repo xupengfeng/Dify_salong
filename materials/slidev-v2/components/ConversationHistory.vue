@@ -27,27 +27,27 @@ const conditions = [
     <text x="271" y="309" style="font-size: 38px" class="heavy">那<tspan :class="{ accent: step >= 3 }">被预约</tspan>了呢？</text>
 
     <g v-if="step === 0">
-      <text x="271" y="438" style="font-size: 29px">新会话只收到这一句。</text>
-      <text x="271" y="499" style="font-size: 29px">书种、到期和预约状态，能确定哪几项？</text>
+      <text x="271" y="438" style="font-size: 29px">Chatflow 每收到一条新消息，就执行一轮流程。</text>
+      <text x="271" y="499" style="font-size: 29px">省略的业务条件需要从历史消息中恢复，或向用户确认。</text>
     </g>
     <g v-else>
       <path d="M64 425H1216 M64 506H1216" class="fine"/>
-      <text x="64" y="404" class="hint">能读取哪些消息</text>
+      <text x="64" y="404" class="hint">会话与轮次</text>
       <text x="64" y="476" style="font-size: 26px">新会话，只有本轮</text>
-      <text v-if="step >= 2" x="64" y="560" style="font-size: 26px">同一会话，能读到首轮</text>
+      <text v-if="step >= 2" x="64" y="560" style="font-size: 26px">{{ step === 2 ? '同一会话，首轮条件' : '同一会话，本轮条件' }}</text>
       <g v-for="c in conditions" :key="c.name" :transform="`translate(${c.x} 0)`">
         <text x="0" y="404" class="hint">{{ c.name }}</text>
         <text x="0" y="476" style="font-size: 26px">{{ c.single }}</text>
-        <text v-if="step === 2" x="0" y="560" style="font-size: 26px">？</text>
+        <text v-if="step === 2" x="0" y="560" style="font-size: 26px">{{ c.action === '更新' ? '无人预约' : c.follow }}</text>
         <g v-if="step >= 3" :class="{ changed: c.action === '更新' }">
           <text x="0" y="560" style="font-size: 26px" class="heavy">{{ c.follow }}</text>
           <text x="127" y="559" class="hint">{{ c.action }}</text>
         </g>
       </g>
       <text v-if="step === 1" x="64" y="637" style="font-size: 27px" class="heavy">书种和到期状态还要向读者确认。</text>
-      <text v-else-if="step === 2" x="64" y="637" style="font-size: 27px" class="heavy">读到首轮以后，哪些条件能沿用，哪一项必须更新？</text>
-      <text v-else x="64" y="637" style="font-size: 27px" class="heavy">每条新消息触发一次流程。节点按记忆配置取用历史。</text>
-      <text v-if="step >= 3" x="64" y="681" class="source">节点也可以读取应用显式保存的会话变量。</text>
+      <text v-else-if="step === 2" x="64" y="637" style="font-size: 27px" class="heavy">首轮提供了书种和到期状态。本轮追问改变了预约条件。</text>
+      <text v-else x="64" y="637" style="font-size: 27px" class="heavy">节点记忆按配置带入历史消息，用本轮明确的新条件更新旧条件。</text>
+      <text v-if="step >= 3" x="64" y="681" class="source">会话变量由应用显式写入并跨轮读取。表中三项是条件归纳。</text>
     </g>
   </svg>
 </template>

@@ -46,9 +46,17 @@ const focus = 'rag-focus-' + useId()
       <text x="912" y="351" class="hint">乙　第{{ rules.乙.row }}行　未到期、{{ rules.乙.brief }}</text>
     </g>
 
-    <text x="64" y="488" class="heavy" style="font-size: 28px">提问后</text>
-    <text x="64" y="532" class="hint">在线问答</text>
-    <text v-if="step === 0" x="253" y="508" style="font-size: 29px">第 3 行已入库，回答模型这一次就能读到它吗？</text>
+    <text x="64" y="488" class="heavy" style="font-size: 28px">{{ step ? '提问后' : '知识利用' }}</text>
+    <text x="64" y="532" class="hint">{{ step ? '在线问答' : '三种方式' }}</text>
+    <g v-if="step === 0" style="font-size: 25px">
+      <text x="253" y="474" class="heavy">直接提供全文</text>
+      <text x="474" y="474">每次将短指南全文放入模型输入，占用上下文空间。</text>
+      <text x="253" y="536" class="heavy">RAG</text>
+      <text x="474" y="536">按问题检索，只把选中的条款送入上下文。</text>
+      <text x="253" y="598" class="heavy">微调</text>
+      <text x="474" y="598">用训练样本更新模型或适配器参数，改变模型行为。</text>
+      <text x="64" y="667" class="heavy" style="font-size: 26px">文档入库为检索准备资料和索引，不会训练回答模型。</text>
+    </g>
     <g v-else>
       <text x="253" y="492" style="font-size: 27px" class="heavy">读者原问</text>
       <text x="553" y="492" text-anchor="middle" class="heavy" style="font-size: 27px">检索</text>
@@ -65,9 +73,9 @@ const focus = 'rag-focus-' + useId()
       </g>
       <rect x="927" y="441" width="289" height="152" rx="5" fill="var(--tint)" stroke="var(--blue)" stroke-width="2"/>
       <text x="1072" y="501" text-anchor="middle" style="font-size: 28px" class="heavy">回答模型</text>
-      <text x="1072" y="550" class="hint" text-anchor="middle">{{ step === 1 ? '还要读取什么？' : '核对条件，依据原文回答' }}</text>
+      <text x="1072" y="550" class="hint" text-anchor="middle">{{ step === 1 ? '读取检索到的条款' : '核对条件，依据原文回答' }}</text>
     </g>
-    <text v-if="step === 1" x="64" y="666" style="font-size: 26px">检索找回了条款。读者的书是否到期、是否被预约，这些信息从哪里来？</text>
+    <text v-if="step === 1" x="64" y="666" style="font-size: 26px">检索提供规则。生成回答时，还需要从原问中读取业务条件。</text>
     <text v-if="step === 2" x="64" y="666" class="heavy" style="font-size: 27px">依据乙（表一第 {{ rules.乙.row }} 行），{{ rules.乙.action }}</text>
   </svg>
 </template>

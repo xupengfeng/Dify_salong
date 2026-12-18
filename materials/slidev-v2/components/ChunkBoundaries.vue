@@ -5,9 +5,9 @@ import { rules } from '../data/loanRules'
 const { $clicks: step } = useSlideContext()
 const rows = Object.values(rules).sort((a, b) => a.row - b.row)
 const questions = [
-  '如果只取出第 3 行，能确认服务对象吗？',
-  '往前多取一行，书种就清楚了吗？',
-  '两处“同上”都指向第 1 行。如何让每一段独立可读？',
+  '分段边界决定一条检索结果能保留多少上下文。',
+  '相邻片段重叠一行，仍然没有保留“同上”指代的书种。',
+  '两处“同上”都指向第 1 行的“普通图书”。',
 ]
 </script>
 

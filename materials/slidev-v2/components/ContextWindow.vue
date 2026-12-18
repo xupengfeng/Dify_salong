@@ -10,8 +10,8 @@ const { $clicks: step } = useSlideContext()
     <desc v-if="step < 2">两份纪要都可用，本轮用户消息只包含第一份，另有系统指令。</desc>
     <desc v-else>借阅助手在系统消息中引用检索结果，实际输入还包含带入的历史和用户本轮问题。</desc>
 
-    <text v-if="step < 2" x="64" y="186" style="font-size: 28px">另一份纪要补充了日期，这次能填“周五前”吗？</text>
-    <text v-else x="64" y="186" style="font-size: 28px">借阅助手在系统消息中引用检索片段，作为回答问题的依据。</text>
+    <text v-if="step < 2" x="64" y="186" style="font-size: 28px">上下文窗口限定一次调用的 Token 容量，输入和生成的回答都要占用空间。</text>
+    <text v-else x="64" y="186" style="font-size: 28px">历史消息、检索片段和工具结果，只有放入本轮输入才能供模型使用。</text>
 
     <text x="64" y="252" class="hint heavy">{{ step < 2 ? '两份可用纪要' : '借阅助手可用的资料' }}</text>
     <text x="526" y="252" class="hint heavy">上下文窗口（Context Window）</text>
@@ -37,7 +37,7 @@ const { $clicks: step } = useSlideContext()
         <text x="64" y="553" class="hint">本轮未送入</text>
         <text x="64" y="661" class="heavy" style="font-size: 27px">本轮提示（Prompt）包含系统消息和用户消息。期限仍写“未明确”。</text>
       </g>
-      <text v-else x="64" y="661" class="hint">本例的提示（Prompt）由系统消息与用户消息组成。请从中找依据。</text>
+      <text v-else x="64" y="661" class="hint">记录 B 补充了日期。本轮模型能依据哪份记录填写期限？</text>
     </g>
 
     <g v-else>

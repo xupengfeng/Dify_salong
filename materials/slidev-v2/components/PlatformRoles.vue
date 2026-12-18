@@ -8,8 +8,8 @@ const { $clicks: step } = useSlideContext()
   <div class="roles">
     <section class="central">
       <template v-if="step === 0">
-        <p class="lead">每周换一份纪要，</p>
-        <p class="focus">谁来保留规则，<br>组织这些能力？</p>
+        <p class="lead">每周处理不同的会议记录</p>
+        <p class="focus">复用同一套规则<br>和处理流程</p>
       </template>
       <template v-else>
         <h2>Dify 应用平台</h2>

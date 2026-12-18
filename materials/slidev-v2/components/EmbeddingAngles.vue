@@ -59,8 +59,9 @@ const candidates = [
     </g>
 
     <g v-if="step === 0">
-      <text x="658" y="319" style="font-size: 26px">用二维示例向量表示问题和片段。</text>
-      <text x="658" y="388" class="heavy" style="font-size: 30px">甲和乙，谁与 q 的夹角更小？</text>
+      <text x="658" y="284" style="font-size: 26px">Embedding 把文本编码成向量。</text>
+      <text x="658" y="338" style="font-size: 26px">用二维示例向量表示问题和片段。</text>
+      <text x="658" y="426" class="heavy" style="font-size: 30px">甲和乙，谁与 q 的夹角更小？</text>
     </g>
     <g v-else>
       <text x="658" y="249" class="heavy" style="font-size: 25px">夹角越小，余弦相似度越高</text>
@@ -70,7 +71,7 @@ const candidates = [
         <path d="M790 314H982" stroke="var(--ink)" stroke-width="2.5"/>
         <text x="886" y="352" text-anchor="middle">‖q‖ ‖v‖</text>
       </g>
-      <text x="658" y="410" style="font-size: 24px">q 的长度为 1，甲、乙的长度均为 5。</text>
+      <text x="658" y="410" style="font-size: 24px">q 的长度为 1，两个候选向量的长度均为 5。</text>
       <g v-for="(v, i) in candidates" :key="v.id" :transform="`translate(658 ${474 + i * 64})`">
         <g class="heavy" style="font-size: 31px">
           <text :class="{ accent: step === 1 && i === 0 }">{{ v.id }}</text>

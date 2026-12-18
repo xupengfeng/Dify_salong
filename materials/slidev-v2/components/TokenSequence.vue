@@ -24,7 +24,7 @@ const candidates = computed(() => rounds[step.value === 2 ? 0 : 1])
     <desc v-else>每次选出一个单元接回已有序列，然后基于更新的序列再次预测。</desc>
 
     <g v-if="step < 2">
-      <text x="64" y="187" style="font-size: 27px">Token 是模型处理文本的基本单元。</text>
+      <text x="64" y="187" style="font-size: 27px">分词器把文本切成 Token，每个 Token 对应词表中的一个编号。</text>
       <g v-if="step === 0" text-anchor="middle">
         <text x="640" y="366" style="font-size: 64px" class="heavy">无人预约</text>
         <text x="640" y="473" style="font-size: 32px">四个汉字，会用几个 Token？</text>
@@ -45,7 +45,7 @@ const candidates = computed(() => rounds[step.value === 2 ? 0 : 1])
     </g>
 
     <g v-else>
-      <text x="64" y="186" style="font-size: 27px">预测下一个 Token，把选中的单元接回序列，再预测下一步。</text>
+      <text x="64" y="186" style="font-size: 27px">自回归生成把刚选出的 Token 接回序列，作为下一次预测的条件。</text>
       <text x="64" y="259" class="hint">已有序列</text>
       <text x="64" y="321" style="font-size: 36px" class="heavy">小周检查投影设备，截止时间</text>
       <text v-if="step >= 3" x="533" y="321" style="font-size: 36px" class="heavy" :class="{ accent: step === 3 }">未</text>
@@ -59,12 +59,14 @@ const candidates = computed(() => rounds[step.value === 2 ? 0 : 1])
         <rect x="164" y="-12" :width="width" height="20" :fill="step >= 4 && i === 0 ? 'var(--blue)' : 'var(--line)'"/>
       </g>
       <g v-if="step === 2">
-        <text x="623" y="451" style="font-size: 29px" class="heavy">先得到候选分数，再转成概率。</text>
-        <text x="623" y="512" style="font-size: 25px">生成策略从候选中选出一个单元。</text>
+        <text x="623" y="451" style="font-size: 29px" class="heavy">模型为词表中的候选打分。</text>
+        <text x="623" y="512" style="font-size: 25px">Softmax 把分数（logits）转换成概率。</text>
+        <text x="623" y="564" style="font-size: 25px">生成策略据此选出下一个 Token。</text>
       </g>
       <g v-else-if="step === 3">
         <text x="623" y="451" style="font-size: 29px" class="heavy">选出“未”，输入序列随之改变。</text>
-        <text x="623" y="512" style="font-size: 25px">下一步的分布也要重新计算。</text>
+        <text x="623" y="512" style="font-size: 25px">重新计算下一个 Token 的条件概率。</text>
+        <text x="623" y="568" style="font-size: 26px">例如，P(“明确” | …截止时间未)</text>
       </g>
       <g v-else>
         <text x="623" y="451" style="font-size: 29px" class="heavy">继续选出“明确”。</text>

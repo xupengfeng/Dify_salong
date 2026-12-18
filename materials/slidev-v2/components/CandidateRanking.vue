@@ -34,8 +34,13 @@ const row = i => 383 + i * 83
       <text x="50" style="font-size: 24px">{{ rules[id].brief }}</text>
     </g>
     <g v-if="step === 0">
-      <text x="693" y="356" class="heavy" style="font-size: 30px">如果乙没有进入候选集合，</text>
-      <text x="693" y="409" class="heavy" style="font-size: 30px">重排能把它找回来吗？</text>
+      <text x="693" y="251" class="heavy" style="font-size: 29px">两种排序方法</text>
+      <path class="line" d="M693 274H1216"/>
+      <text x="693" y="352" class="heavy" style="font-size: 26px">加权融合</text>
+      <text x="693" y="401" style="font-size: 24px">按权重合并向量和关键词的相关性信号。</text>
+      <text x="693" y="480" class="heavy" style="font-size: 26px">模型重排</text>
+      <text x="693" y="529" style="font-size: 24px">重排模型对问题和每个候选重新打分。</text>
+      <text x="64" y="670" class="heavy" style="font-size: 26px">重排只对已有候选评分，无法补回检索遗漏的条款。</text>
     </g>
     <g v-else>
       <text x="635" y="316" class="hint" text-anchor="end">Rerank 示例得分</text>
@@ -54,8 +59,10 @@ const row = i => 383 + i * 83
     </g>
 
     <g v-if="step === 1">
-      <text x="693" y="377" style="font-size: 27px">知识库返回了 3 条，</text>
-      <text x="693" y="430" class="heavy" style="font-size: 28px">回答模型一定能读到乙吗？</text>
+      <text x="693" y="370" class="heavy" style="font-size: 26px">分数阈值决定哪些候选达标。</text>
+      <text x="693" y="438" class="heavy" style="font-size: 26px">Top K 限制最多返回几条。</text>
+      <text x="693" y="518" style="font-size: 23px">召回测试用于观察检索结果。</text>
+      <text x="693" y="559" style="font-size: 23px">应用实际传了什么，要查节点的输出。</text>
     </g>
     <g v-if="step >= 2">
       <text x="693" y="316" style="font-size: 23px">Top K = {{ topK }}</text>
@@ -75,7 +82,7 @@ const row = i => 383 + i * 83
       <text x="693" y="608" class="heavy" style="font-size: 24px">节点输出 {{ output.length }} 条　{{ output.join('、') }}</text>
     </g>
     <g class="heavy" style="font-size: 26px">
-      <text v-if="step === 2" x="64" y="670">保持 Top K 不变，开启 0.85 的分数阈值，乙还能留下吗？</text>
+      <text v-if="step === 2" x="64" y="670">Top K 为 2，关闭阈值时保留甲和乙。开启 0.85 的阈值后，乙还能留下吗？</text>
       <text v-if="step === 3" x="64" y="670">乙在检索节点被过滤了。甲只适用于无人预约的书，不能据此作答。</text>
     </g>
   </svg>

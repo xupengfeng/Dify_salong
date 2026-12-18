@@ -14,7 +14,7 @@ const options = [
 <template>
   <p class="scope">Dify 1.18.0 经典工作室</p>
   <div class="choices">
-    <p class="ask">{{ step < 2 ? '两项任务都可以有多个步骤，用户怎样参与？' : '从交互方式和执行逻辑出发，选择合适的应用类型。' }}</p>
+    <p class="ask">{{ step < 2 ? '一次提交与多轮对话，需要不同的输入和会话管理方式。' : '从交互方式和执行逻辑出发，选择合适的应用类型。' }}</p>
     <table>
       <colgroup><col style="width: 345px"><col style="width: 470px"><col></colgroup>
       <thead><tr><th>使用场景</th><th>交互与执行</th><th>选型起点</th></tr></thead>
@@ -24,17 +24,15 @@ const options = [
           <th scope="row">{{ row.task }}</th>
           <td>{{ step ? row.interaction : row.cue }}</td>
           <td>
-            <template v-if="step">
-              <strong>{{ row.name }}</strong>{{ row.label }}
-            </template>
-            <span v-else class="blank" aria-label="待判断"></span>
+            <strong>{{ row.name }}</strong>{{ row.label }}
           </td>
         </tr>
       </tbody>
     </table>
-    <div v-if="step === 0" class="options">
-      <span v-for="label in ['聊天助手', '文本生成', '工作流', '对话流', '智能体']" :key="label">{{ label }}</span>
-    </div>
+    <p v-if="step === 0" class="explanation">
+      会议待办的输入来自一份纪要。<br>
+      借阅追问还需要上一轮提供的书种和到期状态。
+    </p>
     <p v-else-if="step === 1" class="explanation">
       工作流可包含条件和迭代。<br>
       对话流在每轮消息到来时重新执行，可以利用已有会话信息。
@@ -54,8 +52,6 @@ const options = [
 .choices tbody th { font-weight: 600; }
 .choices td strong { margin-right: 16px; font-family: var(--digits); }
 .choices .chosen td:last-child { color: var(--blue); font-weight: 700; }
-.choices .blank { display: block; width: 198px; height: 24px; border-bottom: 2px dotted var(--line); }
-.choices .options { margin: 95px 10px 0; display:flex; justify-content:space-between; font-size: 28px; }
 .choices .explanation { margin: 60px 10px 0; line-height: 1.8; font-size: 27px; }
 .choices .caveat { margin: 37px 10px 0; font-size: 23px; color: var(--muted); }
 </style>

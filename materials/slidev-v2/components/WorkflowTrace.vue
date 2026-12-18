@@ -23,11 +23,11 @@ const canvas = '/evidence/meeting-workflow.png'
     <g v-if="step === 0">
       <text x="64" y="482" style="font-size: 31px" class="heavy">控制流决定下一步执行什么。</text>
       <text x="64" y="547" style="font-size: 26px">这次运行先接收纪要，再提取待办，最后把结果交给用户。</text>
-      <text x="64" y="642" style="font-size: 26px" class="hint-question">连线能告诉我们，最后一个节点读的是哪个值吗？</text>
+      <text x="64" y="642" style="font-size: 26px" class="hint-question">有条件分支时，程序按条件选择后续路径。变量绑定则决定节点读哪个值。</text>
     </g>
     <g v-else-if="step === 2">
-      <text x="64" y="535" style="font-size: 32px" class="heavy">如果三个节点都执行成功，用户却收到整段会议原文，</text>
-      <text x="64" y="610" style="font-size: 28px">你会先检查哪一个节点？怎样判断问题出在哪里？</text>
+      <text x="64" y="535" style="font-size: 32px" class="heavy">三个节点均执行成功，仍可能返回错误的内容。</text>
+      <text x="64" y="610" style="font-size: 28px">例如，输出若绑定到输入变量，用户收到的就是会议原文。</text>
     </g>
     <g v-else>
       <text x="64" y="445" class="hint">输入变量 · 实机局部</text>
