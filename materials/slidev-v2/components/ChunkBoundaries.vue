@@ -42,7 +42,7 @@ const questions = [
       <p v-if="step === 2" class="suggestion">把来源、书种、适用条件和办理方式一起保留下来。</p>
     </div>
     <template v-else>
-      <p class="caption">分段时补回书种，保留出处</p>
+      <p class="caption">清洗时补全指代，分段时保留完整条件与出处</p>
       <div v-for="id in ['甲', '乙']" :key="id" class="fragment">
         <strong>{{ id }}</strong>
         <span>表一第 {{ rules[id].row }} 行</span>

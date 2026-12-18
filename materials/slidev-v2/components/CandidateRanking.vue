@@ -19,6 +19,7 @@ const row = i => 383 + i * 83
 </script>
 
 <template>
+  <p class="scope">单库检索示例 · 高质量索引</p>
   <svg class="lesson-figure" viewBox="0 0 1280 720" role="img" aria-label="跟踪已预约条款乙的排序和筛选">
     <title>跟踪乙从候选到应用检索节点的路径</title>
     <desc>左侧按问题和片段配对打分，右侧对照相同条数限制下分数阈值对结果的影响。</desc>
@@ -37,7 +38,7 @@ const row = i => 383 + i * 83
       <text x="693" y="409" class="heavy" style="font-size: 30px">重排能把它找回来吗？</text>
     </g>
     <g v-else>
-      <text x="635" y="316" class="hint" text-anchor="end">Rerank 逐对打分</text>
+      <text x="635" y="316" class="hint" text-anchor="end">Rerank 示例得分</text>
       <g v-for="(id, i) in ranked" :key="id">
         <path :d="`M231 ${row(pool.indexOf(id)) - 10} C300 ${row(pool.indexOf(id)) - 10},318 ${row(i) - 10},388 ${row(i) - 10}`"
               :class="id === '乙' ? 'emphasis' : 'line'"/>

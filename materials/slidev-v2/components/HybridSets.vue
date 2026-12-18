@@ -61,7 +61,7 @@ const outline = `M0 ${-h} A${radius} ${radius} 0 1 0 0 ${h} A${radius} ${radius}
       </g>
     </g>
     <g class="heavy" style="font-size: 28px">
-      <text v-if="step === 0" x="64" y="660">两路共返回 {{ vector.length + fullText.length }} 项，来自几段不同的原文？</text>
+      <text v-if="step === 0" x="64" y="660">假设两路分别返回图中的片段，这 {{ vector.length + fullText.length }} 项来自几段不同的原文？</text>
       <text v-else-if="step === 1" x="64" y="660">两路命中的乙都来自表一第 {{ rules.乙.row }} 行，合并时只保留一份。</text>
       <text v-else x="64" y="660">去重后有 {{ union.length }} 个片段。哪些能送到回答模型？</text>
     </g>

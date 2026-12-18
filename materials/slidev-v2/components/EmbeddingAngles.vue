@@ -59,7 +59,7 @@ const candidates = [
     </g>
 
     <g v-if="step === 0">
-      <text x="658" y="319" style="font-size: 26px">用向量表示问题和片段。</text>
+      <text x="658" y="319" style="font-size: 26px">用二维示例向量表示问题和片段。</text>
       <text x="658" y="388" class="heavy" style="font-size: 30px">甲和乙，谁与 q 的夹角更小？</text>
     </g>
     <g v-else>
