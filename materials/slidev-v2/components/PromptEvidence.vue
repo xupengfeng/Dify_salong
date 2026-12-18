@@ -31,12 +31,15 @@ const { $clicks: step } = useSlideContext()
       <text x="731" y="630" style="font-size: 24px">事项是否确定，还是期限是否明确？</text>
     </g>
     <g v-else-if="step === 1">
-      <text x="731" y="584" style="font-size: 27px" class="heavy">先看事项是否决定。</text>
-      <text x="731" y="630" style="font-size: 24px">保留检查设备，签到暂不进入待办。</text>
+      <text x="731" y="565" class="source">系统指令节选</text>
+      <text x="731" y="607" style="font-size: 26px" class="heavy">尚未决定执行的事项不列入待办</text>
+      <text x="731" y="659" style="font-size: 25px">保留检查设备，排除签到事项。</text>
     </g>
     <g v-else>
-      <text x="731" y="576" class="hint">实测输出节选 · 缺项按指令填写</text>
-      <text x="731" y="628" style="font-size: 26px" class="heavy">检查投影设备｜小周｜<tspan class="accent">未明确</tspan></text>
+      <text x="731" y="561" class="source">系统指令节选</text>
+      <text x="731" y="599" style="font-size: 26px" class="heavy">截止时间未说明时填“未明确”</text>
+      <text x="731" y="638" class="source">实测输出节选</text>
+      <text x="731" y="676" style="font-size: 25px">检查投影设备｜小周｜<tspan class="accent heavy">未明确</tspan></text>
     </g>
   </svg>
 </template>

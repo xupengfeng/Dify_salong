@@ -53,7 +53,7 @@ const candidates = computed(() => rounds[step.value === 2 ? 0 : 1])
       <path v-if="step < 4" :d="`M${step === 2 ? 538 : 574} 283v45`" class="line"/>
       <path v-else d="M569 333h72" class="emphasis"/>
 
-      <text x="64" y="404" class="hint">{{ step === 2 ? '第 1 步' : '第 2 步' }}　部分候选的概率分布示意</text>
+      <text x="64" y="404" class="hint">{{ step === 4 ? '第二步选择前的候选分布' : step === 2 ? '第一步的候选分布' : '第二步的候选分布' }}　·　仅示部分候选</text>
       <g v-for="([word, width], i) in candidates" :key="word" :transform="`translate(0 ${451 + i*54})`">
         <text x="64" y="7" style="font-size: 25px" :class="{ accent: step >= 4 && i === 0 }">{{ word }}</text>
         <rect x="164" y="-12" :width="width" height="20" :fill="step >= 4 && i === 0 ? 'var(--blue)' : 'var(--line)'"/>
@@ -68,7 +68,7 @@ const candidates = computed(() => rounds[step.value === 2 ? 0 : 1])
       </g>
       <g v-else>
         <text x="623" y="451" style="font-size: 29px" class="heavy">继续选出“明确”。</text>
-        <text x="623" y="507" style="font-size: 25px">依据是原文中的“时间还没定”。</text>
+        <text x="623" y="507" style="font-size: 25px">“未明确”符合原文中的“时间还没定”。</text>
         <text x="623" y="559" style="font-size: 25px">生成概率不代表事实正确率。</text>
       </g>
       <text x="64" y="674" class="source">续写采用 o200k_base 的切分作示意。条长仅表示假设的相对概率，未使用课堂模型实测分布。</text>
