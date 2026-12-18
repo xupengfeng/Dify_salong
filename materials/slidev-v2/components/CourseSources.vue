@@ -1,7 +1,7 @@
 <script setup>
 import '../salon.css'
 
-const repo = 'https://github.com/xupengfeng/Dify_salong/blob/530f29ed00a0b422baca3f6c0608124d4783c75d/'
+const repo = 'https://github.com/xupengfeng/Dify_salong/blob/193c70ba05cc292dd30f0c0c265aaf5dc717d5d7/'
 const doc = path => repo + 'docs/' + path
 const dify = 'https://docs.dify.ai/en/cloud/use-dify/'
 const lab = 'runs/2026-12-15-p29-p34/'
@@ -18,6 +18,7 @@ const groups = [
     ['原始文献', doc(sources + '#literature')],
     ['技术选型矩阵', doc(sources + '#p37')],
     ['版本与实现依据', doc('沙龙核心技术证据与来源台账.md#retrieval')],
+    ['4.7 知识修订', doc('沙龙第四阶段4.7知识专项评审与分批修订实施方案.md')],
   ]],
   ['实验文件下载', [
     ['L1 原始表格', '/practicum/guide-original.md'],
@@ -50,7 +51,7 @@ const groups = [
            :target="i === 2 ? '_self' : '_blank'" rel="noopener noreferrer" @click.stop="$event.currentTarget.blur()">{{ text }}</a>
       </div>
     </section>
-    <p class="summary">三份 L1 语料随包提供。其余链接需联网，原始图例与署名按索引回查。</p>
+    <p class="summary">三份 L1 语料随包离线提供；仓库资料锚定已核验冻结提交 193c70b（需联网），原始图例与署名按索引回查。</p>
   </div>
 </template>
 
@@ -58,8 +59,8 @@ const groups = [
 .resources section { display:grid; grid-template-columns:230px 1fr; align-items:center; min-height:86px; border-bottom:1.5px solid var(--rule); }
 .resources section:first-child { border-top:2px solid var(--line); }
 .resources h2 { font-size:25px; font-weight:700; }
-.resources section div { display:flex; gap:32px; align-items:center; }
-.resources a { font-size:23px; line-height:1.55; font-weight:500; color:var(--blue); text-decoration:underline; text-decoration-thickness:1px; text-underline-offset:6px; white-space:nowrap; }
+.resources section div { display:flex; gap:26px; align-items:center; }
+.resources a { font-size:22px; line-height:1.55; font-weight:500; color:var(--blue); text-decoration:underline; text-decoration-thickness:1px; text-underline-offset:6px; white-space:nowrap; }
 .resources a:hover, .resources a:focus-visible { background:var(--tint); }
-.resources .summary { color:var(--muted); font-size:22px; font-weight:400; }
+.resources .summary { color:var(--muted); font-size:21px; font-weight:400; }
 </style>

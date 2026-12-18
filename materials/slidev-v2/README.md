@@ -1,28 +1,28 @@
-# Dify 与大模型应用开发 · Slidev 全稿初稿 P01–P40
+# Dify 与大模型应用开发 · Slidev 全稿 P01–P40（4.7 知识内容修订版）
 
-本包包含五章内容和资源索引。P01–P21 保留已评审的前两章，P22 起由业务需求进入实战与技术选型。画布 1280 × 720。保留原有的 [35 页版本](../slidev/README.md)，两套源稿相互独立。
+本工程包含五章内容和资源索引，画布 1280 × 720。当前为 **4.7 知识内容修订版**（已完成 P23 P0 修复及 A/B/C/D 四批共 31 页知识内容深化与实验证据对齐，**尚未开展全稿最终视觉与排版精修**）。原 `3e9efe4` 40 页初稿播放包、初稿审阅图册及原有 [35 页版本](../slidev/README.md) 均保留作为历史基线。
 
 ## 播放
 
-下载 [P01–P40 初稿播放包](../Dify技术沙龙-P01-P40初稿播放包.zip)并完整解压。在安装 Node.js 22.12 或兼容版本的 Windows 电脑上双击 `播放.cmd`，或在解压目录运行 `node play.mjs`。播放预构建版本无需安装 npm 依赖，也无需启动 Dify。请通过本机服务读取页面，直接双击 `dist/index.html` 无法加载正确路径。
+下载最新 **[P01–P40 知识内容修订版播放包](../Dify技术沙龙-P01-P40知识内容修订版播放包.zip)**（原历史初稿保留在 [P01–P40 初稿播放包](../Dify技术沙龙-P01-P40初稿播放包.zip)）并完整解压。在安装 Node.js 22.12 或兼容版本的 Windows 电脑上双击 `播放.cmd`，或在解压目录运行 `node play.mjs`。播放预构建版本无需安装 npm 依赖，也无需启动 Dify。请通过本机服务读取页面，直接双击 `dist/index.html` 无法加载正确路径。
 
 - 播放器只监听本机。默认使用 `http://127.0.0.1:4174/1`，若端口占用则自动另选，以终端显示的地址为准。按右键推进一步，左键回退，F11 可切换浏览器全屏。
 - 讲者在同一浏览器打开终端显示的 `/presenter/1`，将投影页放到第二屏。控制台可看备注、当前页和下一步。讲者与听众共用同一构建文件，备注不含私密信息。
 - 章节入口为 `/1`、`/8`、`/22`、`/25`、`/36`。直接查看新增内容可打开 `/22` 与 `/presenter/22`。在 `/40` 点击实验文件下载三份 L1 语料，也可从解压后的 `dist/practicum` 读取。其他资料链接需联网。
 - 将终端保持开启，结束时按 Ctrl+C。命令行加 `--no-open` 可只启动服务。
 
-[逐页审阅图册](../../docs/slidev-v2-p01-p40/README.md) · [全稿内容审查和原图索引](../../docs/沙龙第四阶段40页初稿整体内容审查.md) · [讲者窗口示例](../../docs/slidev-v2-p01-p40/p31-presenter.jpg)
+[4.7 知识内容修订版审阅图册（40 页 / 124 态）](../../docs/slidev-v2-4.7-knowledge-review/README.md) · [历史 40 页初稿审阅图册](../../docs/slidev-v2-p01-p40/README.md) · [4.7 知识专项评审与分批修订实施方案](../../docs/沙龙第四阶段4.7知识专项评审与分批修订实施方案.md) · [讲者窗口示例](../../docs/slidev-v2-4.7-knowledge-review/p31-presenter.jpg)
 
-| 内容 | 画面 | 入口 |
+| 内容 | 画面 | 知识修订版入口 |
 | --- | ---: | --- |
-| P01–P07 平台认知 | 18 | [平台与选型](../../docs/slidev-v2-p01-p40/README.md#platform) |
-| P08–P21 核心技术 | 53 | [模型与会话](../../docs/slidev-v2-p01-p40/README.md#model) · [RAG](../../docs/slidev-v2-p01-p40/README.md#rag) · [工具与可靠性](../../docs/slidev-v2-p01-p40/README.md#tools) |
-| P22–P24 应用设计 | 9 | [业务范围与架构](../../docs/slidev-v2-p01-p40/README.md#design) |
-| P25–P35 智能问答实战 | 30 | [实验与验收](../../docs/slidev-v2-p01-p40/README.md#lab) |
-| P36–P39 总结与迁移 | 12 | [技术选型和预约场景](../../docs/slidev-v2-p01-p40/README.md#transfer) |
-| P40 资源索引 | 1 | [材料与出处](../../docs/slidev-v2-p01-p40/README.md#resources) |
+| P01–P07 平台认知 | 18 | [平台与选型](../../docs/slidev-v2-4.7-knowledge-review/README.md#platform) |
+| P08–P21 核心技术 | 54 | [模型与会话](../../docs/slidev-v2-4.7-knowledge-review/README.md#model) · [RAG](../../docs/slidev-v2-4.7-knowledge-review/README.md#rag) · [工具与可靠性](../../docs/slidev-v2-4.7-knowledge-review/README.md#tools) |
+| P22–P24 应用设计 | 9 | [业务范围与架构](../../docs/slidev-v2-4.7-knowledge-review/README.md#design) |
+| P25–P35 智能问答实战 | 30 | [实验与验收](../../docs/slidev-v2-4.7-knowledge-review/README.md#lab) |
+| P36–P39 总结与迁移 | 12 | [技术选型和预约场景](../../docs/slidev-v2-4.7-knowledge-review/README.md#transfer) |
+| P40 资源索引 | 1 | [材料与出处](../../docs/slidev-v2-4.7-knowledge-review/README.md#resources) |
 
-历史阶段播放包保留 [7 页](../Dify技术沙龙-第一章Slidev试制版.zip)、[13 页](../Dify技术沙龙-P01-P13播放包.zip)、[18 页](../Dify技术沙龙-P01-P18播放包.zip)和 [21 页](../Dify技术沙龙-P01-P21播放包.zip)四个版本。
+历史初稿与阶段播放包原样保留：[40 页初稿（3e9efe4）](../Dify技术沙龙-P01-P40初稿播放包.zip)、[7 页](../Dify技术沙龙-第一章Slidev试制版.zip)、[13 页](../Dify技术沙龙-P01-P13播放包.zip)、[18 页](../Dify技术沙龙-P01-P18播放包.zip)和 [21 页](../Dify技术沙龙-P01-P21播放包.zip)。
 
 ## 编辑
 
@@ -48,7 +48,7 @@ npm run play
 | [public/dify.svg](public/dify.svg) | 与原版一致的官方字标，封面使用原比例 |
 | [play.mjs](play.mjs) | 本机静态服务，提供投影和讲者路由 |
 
-全包 40 页，83 次页内揭示，含首屏共 123 个画面。调节步数时同步修改该页 frontmatter、组件条件和备注里的 `[click]`。SVG 内的字号使用带 px 的 CSS 属性，避免 UnoCSS 将无单位的字号属性解释为工具类。
+全包 40 页，84 次页内揭示，含首屏共 124 个画面。调节步数时同步修改该页 frontmatter、组件条件和备注里的 `[click]`。SVG 内的字号使用带 px 的 CSS 属性，避免 UnoCSS 将无单位的字号属性解释为工具类。
 
 ## 材料说明
 
