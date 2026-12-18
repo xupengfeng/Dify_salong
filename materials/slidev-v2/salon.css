@@ -1,0 +1,26 @@
+/* Chapter 3 onward. The reviewed opening chapters retain their original styling. */
+.lecture .salon {
+  position: absolute;
+  inset: 158px 64px 38px;
+  font-size: 25px;
+  line-height: 1.48;
+}
+.salon .lead { font-size: 28px; line-height: 1.45; font-weight: 600; }
+.salon .summary { position: absolute; bottom: 0; left: 0; right: 0; font-size: 25px; font-weight: 650; line-height: 1.42; }
+.salon .focus, .salon em { color: var(--blue); font-style: normal; font-weight: 700; }
+.salon .sub { color: var(--muted); font-size: 21px; line-height: 1.48; }
+.salon .term { font-size: 28px; font-weight: 700; line-height: 1.4; }
+.salon .ruling { border-top: 2px solid var(--line); padding-top: 15px; }
+.salon .code { font: 600 23px/1.5 Consolas, var(--sans); }
+.salon .split { display: grid; gap: 46px; grid-template-columns: 1fr 1fr; }
+.salon .lab-table { width: 100%; border-collapse: collapse; text-align: left; font-size: 24px; table-layout: fixed; }
+.salon .lab-table :is(th, td) { padding: 12px 10px; border-bottom: 1.5px solid var(--rule); vertical-align: middle; }
+.salon .lab-table thead th { color: var(--muted); font-size: 21px; border-bottom: 2px solid var(--line); }
+.salon .lab-table tbody tr.current { background: var(--tint); }
+.salon .lab-table tbody tr.current th { color: var(--blue); }
+.salon .lab-table th { font-weight: 650; }
+.salon .evidence { display: block; max-width: 100%; }
+.salon .lab-list { display: grid; gap: 20px; }
+.salon .lab-list dt { font-size: 22px; font-weight: 650; color: var(--muted); margin-bottom: 6px; }
+.salon .lab-list dd { font-size: 25px; }
+.salon .lab-list > div { border-top: 1.5px solid var(--rule); padding-top: 13px; }
