@@ -20,13 +20,13 @@ const goals = [
   '单轮规则查询需要原问、条款与可核对的回答。',
   '用法和代办请求在检索前由互斥出口直接结束。',
   '多轮追问结合历史改写检索句，同时保留原问给回答端。',
-  '检索成功后先判空（IF 跳过 LLM），非空再核对适用性。',
+  '检索成功后先判空（IF 跳过回答 LLM），非空再核对适用性。',
 ]
 const findings = [
   'V01　4 节点最小链无改写节点：sys.query 直接入检索并传给回答 LLM，直接回复读 LLM.text。',
   'V02–V04　7 节点增加分类器与两条短出口，只有规则查询进入知识检索。',
   'V05–V10　8 节点检索改读 查询改写.text；回答端同时保留原问、改写句与 知识检索.result。',
-  'V11–V13　10 节点含 9 条控制流连线；空数组走 IF 直接回复、不调用回答 LLM。',
+  'V11–V13　10 节点含 9 条连线；空数组 IF 仅跳过回答 LLM（前置分类与改写仍可已执行）。',
 ]
 </script>
 
@@ -34,7 +34,7 @@ const findings = [
   <p class="scope">Chatflow · 本机预览</p>
   <svg class="lesson-figure" viewBox="0 0 1280 720" role="img" aria-label="从最小 RAG 到十节点 Chatflow 的控制流与核心数据流">
     <title>四至十节点控制流与核心变量数据流</title>
-    <desc>实线表示互斥控制流路径，虚线与变量名标明 sys.query、查询改写.text、知识检索.result 与 LLM.text 的数据流向。</desc>
+    <desc>实线表示控制流且分支出口互斥，虚线与变量名标明 sys.query、查询改写.text、知识检索.result 与 LLM.text 的数据流向。</desc>
     <defs>
       <marker v-for="(fill, i) in ['var(--line)', 'var(--blue)']" :id="tip + i" :key="i" markerUnits="userSpaceOnUse"
               markerWidth="13" markerHeight="12" refX="12" refY="6" orient="auto"><path d="M0 0L13 6L0 12Z" :fill="fill"/></marker>
@@ -46,7 +46,7 @@ const findings = [
     <!-- Legend distinguishing control flow vs data flow -->
     <g transform="translate(64 205)">
       <path d="M0 -6H36" class="line" :marker-end="`url(#${tip}0)`"/>
-      <text x="46" class="source">控制流（实线 · 互斥执行路径）</text>
+      <text x="46" class="source">控制流（实线 · 分支出口互斥）</text>
       <path d="M350 -6H386" class="line" stroke-dasharray="6 5" :marker-end="`url(#${tip}0)`"/>
       <text x="396" class="source">核心数据流（虚线 · 关键变量读取）</text>
     </g>
