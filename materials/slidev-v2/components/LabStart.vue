@@ -13,35 +13,35 @@ const { $clicks: step } = useSlideContext()
       <div>
         <p class="sub">工作室 · 本机已有编辑权限的工作区</p>
         <LabShot file="p04-studio.jpg" :width="552" :crop="[0,0,803,307]" alt="Dify 工作室中的创建入口及历史 Chatflow"/>
-        <p class="sub">工作区模型 · 已有配置（不代表普通成员同权可调）</p>
+        <p class="sub">工作区模型 · 已有配置（权限核验独立于普通成员账号）</p>
         <LabShot file="models.jpg" :width="456" :crop="[18,10,568,224]" alt="DeepSeek Flash、BGE-M3 与 bge-reranker-v2-m3 的配置列表"/>
       </div>
       <dl v-if="step === 0" class="lab-list">
         <div>
           <dt>工作区权限边界</dt>
-          <dd>左图为<em>本机已有编辑权限的工作区</em>；能见模型与资源配置，不代表普通成员具备同等权限或能调用。</dd>
+          <dd>左图为<em>本机已有编辑权限的工作区</em>；配置可见性与普通成员实际调用权限须分别核验。</dd>
         </div>
         <div>
-          <dt>课堂模型与语料</dt>
-          <dd><span class="code">DeepSeek Flash</span> 负责分类、改写与回答，<span class="code">BGE-M3</span> 用于向量化，<span class="code">bge-reranker-v2-m3</span> 用于实验二对照；语料为 L1 清洗稿。</dd>
+          <dt>实验模型与语料</dt>
+          <dd><span class="code">DeepSeek Flash</span> 负责分类、改写与回答，<span class="code">BGE-M3</span> 用于向量化，<span class="code">bge-reranker-v2-m3</span> 用于实验二对照；语料采用 L1 清洗稿。</dd>
         </div>
         <div>
-          <dt>实操前逐项核验</dt>
-          <dd>以实操账号分别确认可新建应用、可建库或读取共享 B 库、能调用模型并返回条款。</dd>
+          <dt>前置连通核验</dt>
+          <dd>以实操账号逐项验证应用创建、知识库访问、模型推理及条款召回链路。</dd>
         </div>
       </dl>
       <dl v-else class="lab-list">
         <div>
-          <dt>独立搭建（最低目标）</dt>
-          <dd>从空白 Chatflow 接通四节点问答链；可借预建 B 库，自建与借用进度须分开记录。</dd>
+          <dt>基础验收目标</dt>
+          <dd>基于空白 Chatflow 构建四节点最小问答链；自建与借用预建 B 库进度分开记录。</dd>
         </div>
         <div>
-          <dt>正例验收证据</dt>
-          <dd>答复给出申请入口，并在同一轮展开引用中核对 <em class="lab-nowrap">表一第 2 行</em>。</dd>
+          <dt>正例核验标准</dt>
+          <dd>答复准确给出申请入口，同轮展开引用中可核对 <em class="lab-nowrap">表一第 2 行</em>。</dd>
         </div>
         <div>
-          <dt>扩展与边界记录</dt>
-          <dd>依次增加分流、追问和判空，保留至少一条边界问题的实际执行路径与答复。</dd>
+          <dt>扩展与边界留档</dt>
+          <dd>按序扩展路由分流、多轮改写与判空机制，留存至少一条边界用例的执行记录。</dd>
         </div>
       </dl>
     </div>

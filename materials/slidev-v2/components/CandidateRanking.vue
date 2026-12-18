@@ -65,11 +65,11 @@ const row = i => 414 + i * 74
       <text x="693" y="286" class="heavy" style="font-size: 27px">库内两种排序方式</text>
       <path class="line" d="M693 304H1216"/>
       <text x="693" y="368" class="heavy" style="font-size: 25px">加权融合</text>
-      <text x="693" y="410" style="font-size: 22px">按权重合成向量与关键词综合分。</text>
-      <text x="693" y="446" class="accent heavy" style="font-size: 21px">权重是打分系数，不是候选条数配额。</text>
+      <text x="693" y="410" style="font-size: 22px">按设定系数合成向量与关键词综合分。</text>
+      <text x="693" y="446" class="accent heavy" style="font-size: 21px">混合检索权重用于相关性分数融合（非条数配额）。</text>
       <text x="693" y="514" class="heavy" style="font-size: 25px">模型重排（Rerank）</text>
-      <text x="693" y="556" style="font-size: 22px">重排模型将问题与每条候选配对打分。</text>
-      <text x="64" y="668" class="heavy" style="font-size: 25px">重排只对已有候选评分，无法补回召回阶段遗漏的条款。</text>
+      <text x="693" y="556" style="font-size: 22px">重排模型对查询与每条候选配对计算相关性分。</text>
+      <text x="64" y="668" class="heavy" style="font-size: 25px">重排仅作用于已有候选集合；召回阶段遗漏的条款须在上游补回。</text>
     </g>
 
     <g v-else>
@@ -90,11 +90,11 @@ const row = i => 414 + i * 74
 
     <g v-if="step === 1">
       <text x="693" y="376" class="heavy" style="font-size: 24px">分数阈值过滤低分项，Top K 限输出条数。</text>
-      <text x="693" y="434" style="font-size: 22px">本例为单库高质量索引：节点执行筛选与限数，</text>
-      <text x="693" y="470" style="font-size: 22px">不触发多库合并后的第二次重排。</text>
-      <text x="693" y="534" class="hint" style="font-size: 21px">召回测试面板仅用于独立调试观察；</text>
-      <text x="693" y="568" class="hint" style="font-size: 21px">回答模型实际收到什么，以检索节点输出为准。</text>
-      <text x="64" y="668" class="heavy" style="font-size: 25px">库内排序后，应用检索节点还可按自身 Top K 与阈值再次筛选。</text>
+      <text x="693" y="434" style="font-size: 22px">本例属单库高质量索引路径：节点执行筛选与限数</text>
+      <text x="693" y="470" style="font-size: 22px">（多库合并启用重排时方触发二次重排）。</text>
+      <text x="693" y="534" class="hint" style="font-size: 21px">召回测试面板作为独立调试观察入口；</text>
+      <text x="693" y="568" class="hint" style="font-size: 21px">下游模型实际接收内容以检索节点输出为准。</text>
+      <text x="64" y="668" class="heavy" style="font-size: 25px">库内排序完成后，应用检索节点按自身 Top K 与阈值执行二次筛选。</text>
     </g>
 
     <g v-if="step >= 2">
@@ -116,8 +116,8 @@ const row = i => 414 + i * 74
     </g>
 
     <g class="heavy" style="font-size: 24px">
-      <text v-if="step === 2" x="64" y="668">节点 Top K = 2 且阈值关闭时保留甲和乙。若开启 0.85 节点阈值，乙还能到达回答模型吗？</text>
-      <text v-if="step === 3" x="64" y="668">目标条款可能在召回、排序、筛选或传给模型任一环丢失；业务适用仍须核对原文条件。</text>
+      <text v-if="step === 2" x="64" y="668">节点 Top K = 2 且阈值关闭时保留甲、乙；若开启 0.85 节点阈值，乙是否仍可送达回答模型？</text>
+      <text v-if="step === 3" x="64" y="668">目标条款可能在召回、排序、筛选或模型输入环节流失；业务适用性须依原文条件核验。</text>
     </g>
   </svg>
 </template>

@@ -43,7 +43,7 @@ const current = computed(() => cases[step.value])
         </table>
         <p class="term">{{ current[4] }}</p>
         <p class="gate-detail">{{ current[5] }}</p>
-        <p class="gate-boundary">对照边界：三轮改写措辞微差且知识库实例不同，本组仅验证程序判空与模型核对分工，不能量化阈值独立影响。</p>
+        <p class="gate-boundary">对照边界：三轮改写措辞存在微差且知识库实例不同，本组用于验证程序判空与模型核对分工，不量化阈值独立效应。</p>
       </div>
       <div v-if="step===0">
         <p class="sub">V11　正常召回 · 回答与引用</p>

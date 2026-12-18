@@ -17,7 +17,7 @@ const arrow = 'p02-arrow-' + useId()
         <path d="M1 2L11 8L1 14" class="line"/>
       </marker>
     </defs>
-    <text x="64" y="183" style="font-size: 28px">应用定义待办字段和缺项规则，模型从会议记录中提取对应的内容。</text>
+    <text x="64" y="183" style="font-size: 27px">应用固化字段规范与缺项规则，模型据此从会议原文提取结构化待办。</text>
 
     <text x="646" y="246" class="source">{{ step ? '实测输出整理' : '清单字段' }}</text>
     <g style="font-size: 22px" font-weight="700">
@@ -36,8 +36,8 @@ const arrow = 'p02-arrow-' + useId()
     </g>
 
     <g v-if="step === 0">
-      <text x="646" y="383" class="question">只收录已决定执行的事项。</text>
-      <text x="646" y="439" class="question">原文未给出期限时，保留缺失状态。</text>
+      <text x="646" y="383" class="question">仅收录已明确执行的事项。</text>
+      <text x="646" y="439" class="question">原文缺失期限时保留缺失标记。</text>
     </g>
     <g v-else>
       <g class="line" :marker-end="`url(#${arrow})`">
@@ -54,8 +54,8 @@ const arrow = 'p02-arrow-' + useId()
     </g>
     <g v-if="step >= 2">
       <path d="M531 545H559 M559 535V555" class="line"/>
-      <text x="646" y="555" class="accent heavy" style="font-size: 25px">签到环节还在讨论，不列入待办。</text>
-      <text x="64" y="661" style="font-size: 27px" class="heavy">固定任务规则与输出字段，更换输入即可重复执行。</text>
+      <text x="646" y="555" class="accent heavy" style="font-size: 25px">签到环节尚属未决讨论，按规则不纳入清单。</text>
+      <text x="64" y="661" style="font-size: 27px" class="heavy">固化任务规则与输出字段后，更换输入即可复用同一流程。</text>
     </g>
   </svg>
 </template>

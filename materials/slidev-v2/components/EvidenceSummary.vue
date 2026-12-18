@@ -86,7 +86,7 @@ const loopCols = [
       <text x="64" y="592" class="hint" style="font-size:21px">
         以借阅助手为例：指南支持“在哪里申请续借”（规则说明），但无权承诺“已替你续借成功”（需写权限与回执）。
       </text>
-      <text x="64" y="668" class="heavy" style="font-size:24px">能力模块按业务需求装配，不靠堆叠组件替代权限与证据设计。</text>
+      <text x="64" y="668" class="heavy" style="font-size:24px">以业务权限及验收要求确定最小必要技术组合。</text>
     </g>
 
     <!-- Step 1: Closed-loop Tracing, Evaluation & Iteration -->

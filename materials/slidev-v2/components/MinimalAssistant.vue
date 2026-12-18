@@ -19,7 +19,7 @@ const chain = [
       <div class="ports">
         <div v-for="([name, role]) in chain" :key="name"><b>{{ name }}</b><p>{{ role }}</p></div>
       </div>
-      <p class="summary">从空白 Chatflow 独立搭建（未导入历史包）；知识检索仅绑 B 库，回答端须同时收到原问与片段。</p>
+      <p class="summary">基于空白 Chatflow 独立构建最小链（单绑 B 库），回答端同步接收原问与检索片段。</p>
     </template>
     <div v-else-if="step===1" class="bindings">
       <div>
@@ -54,7 +54,7 @@ const chain = [
         <LabShot file="p29-clause.jpg" :width="540" alt="V01 展开表一第 2 行，普通图书未到期且无人预约"/>
         <p class="term">甲　普通图书 · 未到期且无人预约</p>
         <p>“我的借阅” → <em>“申请续借”</em></p>
-        <p class="sub">#3 是 B 库分段位置，<em>表一第 2 行</em>才是业务原文出处；本轮仅说明入口，未读取账户或执行续借。</p>
+        <p class="sub">#3 标识 B 库内片段位置，<em>表一第 2 行</em>标识业务原文出处；本轮仅输出规则入口，未涉及账户读写。</p>
       </div>
     </div>
   </div>

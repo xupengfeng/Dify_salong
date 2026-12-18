@@ -40,10 +40,10 @@ const configs = ['语义 0.7 / 关键词 0.3', '语义 0.3 / 关键词 0.7', '�
       </div>
       <div v-else-if="step===1" class="facts">
         <p class="term">第 1 名　甲 · 无人预约</p>
-        <p>与“到哪里续借”高度相关，但预约条件与本题相反。</p>
+        <p>与“续借入口”语义高度相关，但预约条件与本题相反。</p>
         <p class="term focus">第 2 名　乙 · 已被预约</p>
-        <p>满足三项条件：按原到期日归还，无法续借。只看首位会漏掉乙。</p>
-        <p class="sub">本轮第 3 项均为第二节（核对日期），并非逾期条款丙。</p>
+        <p>满足三项业务条件（按原到期日归还、无法续借）；仅取首位将遗漏乙。</p>
+        <p class="sub">本轮第 3 项均为第二节（核对日期），未出现逾期条款丙。</p>
       </div>
       <div v-else class="eval-right">
         <table class="lab-table">
@@ -52,8 +52,8 @@ const configs = ['语义 0.7 / 关键词 0.3', '语义 0.3 / 关键词 0.7', '�
           <tbody><tr v-for="label in configs" :key="label"><th>{{ label }}</th><td class="focus">第 2 名</td><td>第 1 名</td></tr></tbody>
         </table>
         <p class="metrics">每组（n = 2）　Hit@1 = 1/2　　Hit@3 = 2/2</p>
-        <p class="eval-notes"><em>Hit@1 / Hit@3 仅衡量目标条款是否进入候选范围</em>，不能代替最终回答正确率。</p>
-        <p class="eval-notes">样本量仅为 2，不足以推断配置总体优劣；截看首位不等同重设 K = 1 重跑。</p>
+        <p class="eval-notes"><em>Hit@1 / Hit@3 度量目标条款进入候选范围的覆盖率</em>，与最终回答正确率分属不同指标。</p>
+        <p class="eval-notes">样本量仅为 2，仅反映本组对照结果；截取首位不等同重设 K = 1 重跑。</p>
       </div>
     </div>
   </div>

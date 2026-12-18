@@ -5,9 +5,9 @@ import { rules } from '../data/loanRules'
 const { $clicks: step } = useSlideContext()
 const rows = Object.values(rules).sort((a, b) => a.row - b.row)
 const questions = [
-  '分段边界决定一条检索结果能保留多少语义上下文。',
-  '相邻重叠（Overlap）保留局部文本，但未必覆盖跨行表头或连续“同上”。',
-  '两处“同上”均指向第 1 行的“普通图书”——块过短丢条件，过长混相反规则。',
+  '分段边界决定单条检索结果所保留的语义上下文。',
+  '相邻重叠（Overlap）可保留局部上下文，未必覆盖跨行表头或连续“同上”。',
+  '两处“同上”均指向第 1 行“普通图书”；块过短易丢条件，过长易混入相反规则。',
 ]
 </script>
 
@@ -39,7 +39,7 @@ const questions = [
 
     <div v-if="step < 3" class="chunk-challenge">
       <p>{{ questions[step] }}</p>
-      <p v-if="step === 2" class="chunk-suggestion">先做好文档治理（解析、清洗、补全指代与出处），再设置分段与索引参数。</p>
+      <p v-if="step === 2" class="chunk-suggestion">先完成文档治理（解析、清洗、指代补全与出处保留），再设定分段与索引参数。</p>
     </div>
 
     <template v-else>

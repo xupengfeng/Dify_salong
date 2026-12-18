@@ -26,7 +26,7 @@ const milestones = [
         <path d="M0 0L16 8L0 16Z" fill="var(--blue)"/>
       </marker>
     </defs>
-    <text x="64" y="182" style="font-size: 28px">预览用来调试草稿。发布后，用户通过网页或 API 调用已发布的版本。</text>
+    <text x="64" y="182" style="font-size: 27px">草稿预览用于开发期调试；发布后，用户与业务系统统一调用已发布版本快照。</text>
 
     <path v-for="(m, i) in milestones.slice(1)" :key="m.name" class="line"
           :d="`M${milestones[i].x + 15} 286H${m.x - 17}`" :marker-end="`url(#${arrow})`"/>
@@ -38,19 +38,19 @@ const milestones = [
     <g v-if="step >= 2">
       <path d="M1106 351V403Q1106 415 1094 415H397Q385 415 385 403V351"
             class="emphasis" :marker-end="`url(#${back})`"/>
-      <text x="745" y="397" text-anchor="middle" style="font-size: 24px" class="accent heavy">根据运行记录定位问题，修正后用原题复测</text>
+      <text x="745" y="397" text-anchor="middle" style="font-size: 24px" class="accent heavy">依据运行记录定位偏差，修订后以原题复测</text>
     </g>
     <g v-else-if="step === 1">
-      <text x="1106" y="398" text-anchor="end" style="font-size: 24px" class="heavy">从最后一项追到这次请求的原文。</text>
+      <text x="1106" y="398" text-anchor="end" style="font-size: 24px" class="heavy">由异常输出回溯至同次请求的原始输入。</text>
     </g>
 
     <text x="64" y="483" class="source">会议记录节选</text>
-    <text x="709" y="483" class="source">待核对的清单</text>
+    <text x="709" y="483" class="source">待核对清单（教学假设输出）</text>
     <path d="M64 499H589 M709 499H1216" class="fine"/>
     <text x="64" y="556" style="font-size: 26px">小周负责检查投影设备，<tspan :class="{ accent: step === 1, heavy: step > 0 }">时间还没定</tspan>。</text>
     <text x="709" y="556" style="font-size: 26px">检查投影设备　｜　小周　｜　<tspan :class="{ accent: step === 1, heavy: step > 0 }">周五前</tspan></text>
 
-    <text v-if="step === 1" x="64" y="656" style="font-size: 27px" class="heavy">原文没有给出小周的期限。运行成功只说明流程执行完成。</text>
-    <text v-if="step >= 2" x="64" y="656" style="font-size: 27px" class="heavy">复测目标　保留“检查投影设备”和“小周”，期限应为“未明确”。</text>
+    <text v-if="step === 1" x="64" y="656" style="font-size: 27px" class="heavy">原文未载明小周期限；流程执行成功须与业务字段核验区分。</text>
+    <text v-if="step >= 2" x="64" y="656" style="font-size: 27px" class="heavy">复测判据：保留“检查投影设备”与“小周”，期限字段输出“未明确”。</text>
   </svg>
 </template>

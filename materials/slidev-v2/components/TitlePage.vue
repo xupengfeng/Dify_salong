@@ -1,5 +1,5 @@
 <script setup>
-const topics = ['认识平台', '理解原理', '设计应用', '动手实践', '场景迁移']
+const topics = ['平台认知', '核心原理', '应用设计', '工程实践', '场景迁移']
 </script>
 
 <template>

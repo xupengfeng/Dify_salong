@@ -18,10 +18,10 @@ const { $clicks: step } = useSlideContext()
           <p class="term focus">核对日期　<span>第二节</span></p>
           <LabShot file="p33-date.jpg" :width="552" alt="片段 5 载明打开借阅记录核对到期日是否更新"/>
         </template>
-        <p v-else class="explain">“我的借阅”中的“申请续借”有三个前提。<br>普通图书、尚未到期、无人预约。</p>
+        <p v-else class="explain">“我的借阅”中“申请续借”须同时满足三项条件：<br>普通图书、尚未到期、无人预约。</p>
       </div>
     </div>
-    <p class="summary">{{ step ? '同一份指南中的两段原文分别支持两个入口。是否续借成功，仍需核对账户记录。' : '申请入口的依据只覆盖第一项结论。核对到期日还需要另一段原文。' }}</p>
+    <p class="summary">{{ step ? '同一文档的两段原文分别支撑两项结论；续借是否生效仍以个人账户记录为准。' : '表一第 2 行仅支撑申请入口，核对到期日须另行依据第二节原文。' }}</p>
   </div>
 </template>
 

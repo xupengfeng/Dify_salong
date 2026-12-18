@@ -23,7 +23,7 @@ const diagRows = [
           <p class="headline">{{ step ? '超出服务范围' : '用户条件缺失' }}</p>
           <p v-if="step">分类器将代办请求送入固定出口，未进入改写或知识检索。</p>
           <p v-else>书种和到期状态已知；检索句未补写预约状态，回答只追问预约这一项。</p>
-          <p class="focus">{{ step ? '说明无法读账户与代办，绝不声称已续借。' : '资料完整时，仍可能因输入缺条件而不能直接作答。' }}</p>
+          <p class="focus">{{ step ? '明确说明无权读取账户与代办，绝不作出已续借承诺。' : '即使知识库完整，输入缺失关键条件时仍须追问确认。' }}</p>
         </div>
         <LabShot v-if="!step" file="p34-missing.jpg" :crop="[0,53,357,405]" :width="390" alt="V15 七步执行后只追问预约状态"/>
         <LabShot v-else file="p34-action.jpg" :width="487" alt="V16 三步结束，拒绝代办"/>
@@ -44,7 +44,7 @@ const diagRows = [
         <LabShot file="p17-original-401.png" :width="436" alt="历史接口错误原图，仅显示 401 Unauthorized"/>
         <span class="sub">历史调用原图（与本批 V12–V16 分属不同运行，本批未重演故障）</span>
       </div>
-      <p class="summary">先分清<em>正常边界拦截</em>与<em>运行调用失败</em>：401 不可按空列表处理，仅凭状态码亦不能断定具体根因。</p>
+      <p class="summary">排查先区分<em>正常边界拦截</em>与<em>运行调用失败</em>：HTTP 401 须独立核查调用链与授权，仅凭状态码不足以断定根因。</p>
     </template>
   </div>
 </template>

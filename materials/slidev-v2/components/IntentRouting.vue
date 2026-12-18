@@ -34,10 +34,10 @@ const current = computed(() => routes[step.value - 1])
             <span>{{ r.id }}</span><b>{{ r.intent }}</b><span>{{ r.path }}</span><b>{{ r.steps }} 步</b>
           </div>
           <p class="decision">{{ current.result }}</p>
-          <p v-if="step < 3" class="route-boundary">边界说明：分类器仅决定流程出口，<em>不构成业务权限校验</em>；实际操作权限须由服务端核验。</p>
+          <p v-if="step < 3" class="route-boundary">权限边界：分类器仅承担流程路由，<em>业务操作鉴权须由服务端接口独立执行</em>。</p>
           <template v-else>
             <LabShot file="p30-source.jpg" :width="536" alt="V04 引用中的未到期且无人预约条款"/>
-            <p class="sub route-caption">分类器只决定出口、不授业务权限；本轮展开 #3 核对表一第 2 行。</p>
+            <p class="sub route-caption">分类器仅承担路由分流；本轮展开 #3 核对表一第 2 行。</p>
           </template>
         </div>
         <LabShot :file="current.file" :crop="current.crop" :width="step===3 ? 388 : 440" :alt="current.id + ' 的实际执行节点和答复'"/>

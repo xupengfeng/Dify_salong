@@ -45,10 +45,10 @@ const resources = [
       <text x="928">{{ use }}</text>
     </g>
     <path d="M596 378H1216" class="fine"/>
-    <text x="596" y="408" class="source">工作区已配置 ≠ 节点已绑定 ≠ 运行时具备调用权限</text>
+    <text x="596" y="408" class="source">工作区资源准备、应用节点绑定与运行期权限须分层核验。</text>
 
     <text x="64" y="452" class="heavy" style="font-size: 27px">三类接口的请求方向与授权域</text>
-    <text x="1216" y="452" class="source" text-anchor="end">箭头示请求发起方向，不代表先后顺序</text>
+    <text x="1216" y="452" class="source" text-anchor="end">箭头表请求发起方向（与执行时序无关）</text>
 
     <g style="font-size: 26px" text-anchor="middle">
       <text x="163" y="561">校园门户</text>
@@ -57,14 +57,14 @@ const resources = [
       <text x="1105" y="612">日历服务</text>
     </g>
     <g v-if="step === 0">
-      <text x="64" y="674" style="font-size: 23px">先区分工作区资源准备、应用节点绑定和运行期调用，三步各自独立核验。</text>
+      <text x="64" y="674" style="font-size: 23px">资源准备、节点绑定与运行调用分属三个环节，须逐层独立核验。</text>
     </g>
     <g v-else>
       <path d="M273 552H461" :class="step === 1 ? 'emphasis' : 'line'"
             :marker-end="`url(#${step === 1 ? current : tip})`"/>
       <text x="367" y="532" style="font-size: 23px" text-anchor="middle" :class="{ 'accent heavy': step === 1 }">应用 API</text>
       <text x="367" y="582" class="source" text-anchor="middle">应用密钥 / 调用方身份</text>
-      <text v-if="step === 1" x="64" y="674" style="font-size: 23px">调用方凭应用 API 访问获准应用，不等于能编辑画布或取得模型凭据。</text>
+      <text v-if="step === 1" x="64" y="674" style="font-size: 23px">调用方凭应用密钥访问获准应用，其权限与画布编辑及模型凭据隔离。</text>
     </g>
     <g v-if="step >= 2">
       <g class="emphasis" :marker-end="`url(#${current})`">

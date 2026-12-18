@@ -22,10 +22,10 @@ const layers = [
   ['Tool Calling', '模型按能力描述提出结构化调用请求，由运行环境执行。'],
 ]
 const conclusions = [
-  '四者分属不同职责而非必经串联链；按需组合，真正执行始终在运行环境与服务端。',
-  '模型只提出工具名和参数请求；发出请求时，外部服务尚未执行查询。',
-  '运行环境负责日期/时区解析与参数校验，日历服务核验权限；失败时状态仍然未知。',
-  '模型收到工具返回结果后，才有依据说明该时段的真实占用状态。',
+  '四类概念各司其职、按需组合；外部能力的实际执行由运行环境与服务端承担。',
+  '模型仅输出工具名与参数请求；此时外部服务尚未执行实际查询。',
+  '运行环境负责日期时区解析与参数校验，日历服务核验读权限；调用失败则状态未知。',
+  '模型接收结构化工具返回值后，方具备说明该时段占用状态的事实依据。',
 ]
 
 function connection({ from, to }, i) {
@@ -57,11 +57,11 @@ function connection({ from, to }, i) {
       <text x="64" y="458" class="hint">返回结果</text>
       <text x="64" y="498" style="font-size: 24px">占用状态或调用错误</text>
       <rect x="64" y="534" width="466" height="68" rx="4" fill="var(--tint)" stroke="var(--blue)" stroke-width="1.6"/>
-      <text x="82" y="564" style="font-size: 20px" class="heavy accent">固定工具节点也可直接按变量调用</text>
-      <text x="82" y="591" style="font-size: 19px">不要求模型自主选工具，也不强制经过 MCP。</text>
+      <text x="82" y="564" style="font-size: 20px" class="heavy accent">固定工具节点可直接按变量调用</text>
+      <text x="82" y="591" style="font-size: 19px">支持预设流程直连，无须模型选工具或必经 MCP。</text>
 
       <path d="M562 222V606" class="fine"/>
-      <text x="598" y="246" class="heavy" style="font-size: 25px">四类概念的职责区分（非必经串联链）</text>
+      <text x="598" y="246" class="heavy" style="font-size: 25px">四类概念的职责分工（按需组合，非必经串联）</text>
       <g v-for="([label, role], i) in layers" :key="label" :transform="`translate(598 ${296 + i * 82})`">
         <text class="heavy" style="font-size: 23px">{{ label }}</text>
         <text y="33" class="hint" style="font-size: 20px">{{ role }}</text>

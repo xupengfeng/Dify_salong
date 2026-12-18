@@ -24,10 +24,10 @@ const libraries = [
         <p class="sub">{{ note }}</p>
       </div>
     </div>
-    <p class="compare-boundary" v-if="step===0">实验边界：A → A′ 同时改变了文档清洗与分段边界，不能把差异单独归因于其中一项。</p>
-    <p class="compare-boundary" v-else>比较边界：A → A′ 同改清洗与分段，不可拆分归因；向量分（0.81）与混合分（0.73）属不同检索策略，<em>不跨策略横比分数</em>。</p>
-    <p class="summary" v-if="step===0">A 与 A′ 首位均命中表一第 2 行；差异在于 A′ 把“普通图书”写回片段，脱离原表仍能读懂。</p>
-    <p class="summary" v-else>三个库都把目标条款排在首位，本题未观察到名次提升；实验验证的是片段能否独立引用。</p>
+    <p class="compare-boundary" v-if="step===0">实验变量边界：A → A′ 同时变更文档清洗与分段边界，两种因素的贡献不作拆分归因。</p>
+    <p class="compare-boundary" v-else>实验比较边界：A → A′ 同步变更清洗与分段；向量分（0.81）与混合分（0.73）属不同检索策略，<em>不作跨策略横比</em>。</p>
+    <p class="summary" v-if="step===0">A 与 A′ 首位均命中表一第 2 行；差异在于 A′ 将“普通图书”补回片段，单段具备独立语义。</p>
+    <p class="summary" v-else>三库首位均命中目标条款，本题未观测到名次提升；对照核心在于单段能否独立引用。</p>
   </div>
 </template>
 

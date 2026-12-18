@@ -9,7 +9,7 @@ const { $clicks: step } = useSlideContext()
   <p class="scope">实验一 · L1 清洗稿</p>
   <div class="salon">
     <template v-if="!step">
-      <p class="lead">建库区分三层配置：先划定分段边界，再建立索引，再设库内检索默认参数。</p>
+      <p class="lead">知识库 B 按三层独立配置：分段规则、索引方式与库内检索默认参数。</p>
       <div class="settings">
         <dl class="lab-list">
           <div>
@@ -32,13 +32,13 @@ const { $clicks: step } = useSlideContext()
       </div>
     </template>
     <template v-else>
-      <p class="lead">配置与结果对应：单独取出一个片段，仍须读到书种、状态、办理方式和出处。</p>
+      <p class="lead">配置与片段对照：单条分段独立完整包含书种、状态、办理方式与出处。</p>
       <LabShot class="segments" file="16.jpg" :crop="[22,307,752,216]" :width="1048" alt="B 库实际分段 03 与 04，分别保留未预约和被预约两条规则"/>
       <div class="contrast">
         <p><b>Chunk-03 · 甲（表一第 2 行）</b><br>普通图书 · 未到期且无人预约 → 申请续借</p>
         <p><b>Chunk-04 · 乙（表一第 3 行）</b><br>普通图书 · 已被预约、尚未到期 → 无法续借</p>
       </div>
-      <p class="summary">本机共 5 段（含说明段）；<em>预览可见 ≠ 索引就绪</em>，入库后须用原题检索，回查规则用节表行号。</p>
+      <p class="summary">本机共 5 段（含说明段）；<em>分段预览与索引就绪须分别核验</em>，入库后以原题检索验证，出处用节表行号。</p>
     </template>
   </div>
 </template>

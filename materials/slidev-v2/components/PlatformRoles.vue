@@ -8,8 +8,8 @@ const { $clicks: step } = useSlideContext()
   <div class="platform-roles">
     <section class="central-role">
       <template v-if="step === 0">
-        <p class="role-lead">每周处理不同的会议记录</p>
-        <p class="role-focus">复用同一套规则<br>和处理流程</p>
+        <p class="role-lead">跨批次会议记录处理</p>
+        <p class="role-focus">复用统一规则<br>与编排流程</p>
       </template>
       <template v-else>
         <h2>Dify 应用平台</h2>
@@ -37,7 +37,7 @@ const { $clicks: step } = useSlideContext()
       </div>
     </dl>
   </div>
-  <p v-if="step" class="role-limit">同一产品可承担多种职责。快速编排与统一治理优先用平台，细粒度定制用代码框架。</p>
+  <p v-if="step" class="role-limit">同一产品可兼任多项职责；快速编排与统一治理适用平台方案，细粒度协议与状态定制适用代码框架。</p>
 </template>
 
 <style scoped>

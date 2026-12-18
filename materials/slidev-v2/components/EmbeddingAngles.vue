@@ -59,9 +59,9 @@ const candidates = [
     </g>
 
     <g v-if="step === 0">
-      <text x="658" y="284" style="font-size: 26px">Embedding 把文本编码成向量。</text>
-      <text x="658" y="338" style="font-size: 26px">用二维示例向量表示问题和片段。</text>
-      <text x="658" y="426" class="heavy" style="font-size: 30px">甲和乙，谁与 q 的夹角更小？</text>
+      <text x="658" y="284" style="font-size: 26px">Embedding 将文本映射为数值向量。</text>
+      <text x="658" y="338" style="font-size: 25px">本例以二维教学向量示意（非实测向量）。</text>
+      <text x="658" y="426" class="heavy" style="font-size: 28px">甲与乙中，哪支向量与 q 夹角更小？</text>
     </g>
     <g v-else>
       <text x="658" y="249" class="heavy" style="font-size: 25px">夹角越小，余弦相似度越高</text>
@@ -82,9 +82,9 @@ const candidates = [
         <text v-if="step === 2" x="348" :class="{ 'accent heavy': v.id === '乙' }"
               style="font-size: 26px">{{ rules[v.id].brief }}</text>
       </g>
-      <text v-if="step === 1" x="658" y="630" class="heavy" style="font-size: 28px">哪条适用于已被预约的书？</text>
-      <text v-else x="658" y="613" class="heavy" style="font-size: 28px">
-        甲与查询向量的夹角更小，<tspan x="658" dy="44">但乙才是适用条款。</tspan>
+      <text v-if="step === 1" x="658" y="630" class="heavy" style="font-size: 27px">条件核对：已被预约的图书应适用哪条？</text>
+      <text v-else x="658" y="613" class="heavy" style="font-size: 27px">
+        甲的余弦相似度更高，<tspan x="658" dy="44">乙满足“已被预约”的业务条件。</tspan>
       </text>
     </g>
   </svg>

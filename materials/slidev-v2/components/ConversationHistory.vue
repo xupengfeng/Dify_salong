@@ -8,9 +8,9 @@ const conditions = [
   { x: 943, name: '预约状态', single: '已被预约', follow: '已被预约', action: '更新' },
 ]
 const mechanisms = [
-  ['本轮输入', '携带最新提问与业务更正，', '优先覆盖冲突的旧条件。', 64],
-  ['节点记忆（Memory）', '按节点开关带入历史消息；', '关条数限制不等于关记忆。', 456],
-  ['显式会话变量', '由应用写入并跨轮读取；', '本课未定义，仅用消息历史。', 848],
+  ['本轮输入', '携带最新提问与业务更正，', '优先覆盖冲突的历史条件。', 64],
+  ['节点记忆（Memory）', '按节点开关带入历史消息，', '独立于自定义条数上限开关。', 456],
+  ['显式会话变量', '由应用写入并跨轮读取；', '本课未定义，仅依消息历史。', 848],
 ]
 </script>
 
@@ -32,8 +32,8 @@ const mechanisms = [
     <text x="271" y="288" style="font-size: 36px" class="heavy">那<tspan :class="{ accent: step >= 3 }">被预约</tspan>了呢？</text>
 
     <g v-if="step === 0">
-      <text x="271" y="420" style="font-size: 28px">Chatflow 每收到一条新消息，就重跑一轮流程。</text>
-      <text x="271" y="480" style="font-size: 28px">省略的业务条件须从历史消息恢复，或向读者追问确认。</text>
+      <text x="271" y="420" style="font-size: 27px">Chatflow 在每轮新消息触发时重新执行编排流程。</text>
+      <text x="271" y="480" style="font-size: 27px">省略的业务条件须依历史消息恢复，或向用户追问确认。</text>
     </g>
     <g v-else>
       <path d="M64 388H1216 M64 456H1216" class="fine"/>
@@ -50,8 +50,8 @@ const mechanisms = [
         </g>
       </g>
 
-      <text v-if="step === 1" x="64" y="618" style="font-size: 27px" class="heavy">书种和到期状态未知，仍须向读者确认，不能自行补齐。</text>
-      <text v-else-if="step === 2" x="64" y="618" style="font-size: 27px" class="heavy">首轮提供了书种和到期状态，本轮追问改变了预约条件。</text>
+      <text v-if="step === 1" x="64" y="618" style="font-size: 27px" class="heavy">书种与到期状态缺失，须向用户追问确认，避免自行补齐。</text>
+      <text v-else-if="step === 2" x="64" y="618" style="font-size: 27px" class="heavy">首轮提供书种与到期状态，本轮追问覆盖更新预约条件。</text>
 
       <g v-else>
         <path d="M64 544H1216" class="line"/>

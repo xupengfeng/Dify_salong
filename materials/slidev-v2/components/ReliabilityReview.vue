@@ -26,8 +26,8 @@ const rows = [
         <p>{{ verify }}</p>
       </div>
     </div>
-    <p class="summary" v-if="step === 0">上游语料或送检句已失真时，调下游排序无法根治；改动须绑定复测用例，多变量同改不做单归因。</p>
-    <p class="summary" v-else>严格区分<em>历史实测</em>、<em>后续实验复测</em>与<em>待执行</em>复测，不将待执行项混标为本批已验收。</p>
+    <p class="summary" v-if="step === 0">上游语料或检索句失真时，调优下游排序难以消除输入偏差；改动须绑定复测用例，多变量同改不作单归因。</p>
+    <p class="summary" v-else>严格区分<em>历史实测</em>、<em>后续实验复测</em>与<em>待执行</em>复测，保持各阶段验证边界清晰。</p>
   </div>
 </template>
 

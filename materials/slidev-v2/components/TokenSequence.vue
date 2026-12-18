@@ -38,10 +38,10 @@ const stages = [
     </defs>
 
     <g v-if="step < 2">
-      <text x="64" y="187" style="font-size: 27px">分词器把文本切成 Token，每个 Token 对应词表中的一个编号。</text>
+      <text x="64" y="187" style="font-size: 27px">分词器将文本切分为 Token 单元，各单元映射至词表中的唯一编号。</text>
       <g v-if="step === 0" text-anchor="middle">
         <text x="640" y="366" style="font-size: 64px" class="heavy">无人预约</text>
-        <text x="640" y="473" style="font-size: 32px">四个汉字，会用几个 Token？</text>
+        <text x="640" y="473" style="font-size: 30px">待切分短语（4 个汉字 · 对应若干子词/字节单元）</text>
       </g>
       <g v-else>
         <g v-for="(row, i) in encoders" :key="row.name" :transform="`translate(0 ${300 + i * 165})`">
@@ -53,9 +53,9 @@ const stages = [
                 class="emphasis"/>
           <text x="1006" y="12" style="font-size: 33px" class="heavy">{{ row.groups.length }} 个</text>
         </g>
-        <text x="640" y="599" text-anchor="middle" style="font-size: 28px" class="heavy">字数相同，不同编码器的切分单元与 Token 数量可以不同。</text>
+        <text x="640" y="599" text-anchor="middle" style="font-size: 27px" class="heavy">字符数相同，不同编码器的切分粒度与 Token 数量仍存在差异。</text>
       </g>
-      <text x="64" y="676" class="source">tiktoken 0.12.0 公开编码对照 · 仅计算短语本身，不代表课堂模型实际分词或计费。</text>
+      <text x="64" y="676" class="source">tiktoken 0.12.0 公开编码对照 · 仅统计短语本身，不代表课堂模型实际分词与计费。</text>
     </g>
 
     <g v-else>
@@ -114,13 +114,13 @@ const stages = [
       </g>
 
       <g v-else>
-        <text x="582" y="416" style="font-size: 28px" class="heavy">继续选出“明确”</text>
-        <text x="582" y="472" style="font-size: 24px">“未明确”符合原文中的“时间还没定”。</text>
-        <text x="582" y="524" style="font-size: 25px" class="accent heavy">生成概率高 ≠ 事实正确率高。</text>
-        <text x="582" y="576" style="font-size: 22px" class="hint">续写“周五前”同样顺口，但那属于小林，仍须核对原文。</text>
+        <text x="582" y="416" style="font-size: 28px" class="heavy">继而选出“明确”</text>
+        <text x="582" y="472" style="font-size: 24px">“未明确”与原文“时间还没定”保持一致。</text>
+        <text x="582" y="524" style="font-size: 25px" class="accent heavy">语言生成概率与事实正确率分属不同维度。</text>
+        <text x="582" y="576" style="font-size: 21px" class="hint">续写“周五前”在语言上同样连贯，但归属小林，须依原文核验。</text>
       </g>
 
-      <text x="64" y="676" class="source">续写按 o200k_base 切分；机制说明不含实测 DeepSeek 分数或计费。</text>
+      <text x="64" y="676" class="source">示例续写按 o200k_base 切分；示意分布独立于课堂 DeepSeek 实测概率与计费。</text>
     </g>
   </svg>
 </template>

@@ -5,9 +5,9 @@ import { useSlideContext } from '@slidev/client'
 const { $clicks: step } = useSlideContext()
 const arrow = 'choice-' + useId()
 const prompts = [
-  '预设编排与动态决策都能调用日历，区别在于谁决定下一步行动。',
-  '无论确定性规则分支（IF/ELSE）还是模型分类预设出口，后续路径仍由开发者规定。',
-  'Agent 把工具反馈送回决策点，在授权工具集与预算内动态决定继续、补问或结束。',
+  '预设编排与动态决策均可调用外部日历，核心差异在于下一步决策主体。',
+  '确定性规则分支（IF/ELSE）与模型分类预设出口的后续路径均由开发者预先定义。',
+  'Agent 将工具反馈送回决策循环，在授权工具集与预算约束内动态决定继续、补问或停止。',
 ]
 </script>
 
@@ -72,7 +72,7 @@ const prompts = [
     <text v-if="step < 3" x="64" y="662" class="heavy" style="font-size: 25px">{{ prompts[step] }}</text>
     <g v-else style="font-size: 24px">
       <text x="64" y="622" class="heavy">停止条件：达成目标返回候选、备选或步数/预算耗尽停止、缺权限或持续失败转人工。</text>
-      <text x="64" y="670" class="accent heavy">调用工具或多轮对话本身不等于 Agent；本设计例仅授权查询，未接入真实日历。</text>
+      <text x="64" y="670" class="accent heavy">工具调用与多轮对话属基础能力，动态反馈决策才是 Agent 核心特征（本例未接真实日历）。</text>
     </g>
   </svg>
 </template>

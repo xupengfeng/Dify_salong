@@ -14,7 +14,7 @@ const requests = [
 <template>
   <p class="scope">案例 · 图书馆借阅助手</p>
   <div class="salon">
-    <p class="lead">同一位读者想续借普通图书，三种请求需要不同的系统能力。</p>
+    <p class="lead">面向普通图书续借场景，三类请求对应不同的数据来源与系统权限。</p>
     <div class="scope-map">
       <div v-for="([verb, request, source, access, outcome], i) in requests" :key="verb"
            :class="{ active: step === 0 ? i === 0 : i > 0 }">
@@ -26,8 +26,8 @@ const requests = [
         <p class="outcome">{{ outcome }}</p>
       </div>
     </div>
-    <p class="summary" v-if="!step">L1 指南第二节提供核对方法。具体到期日来自个人借阅记录。</p>
-    <p class="summary" v-else>本课助手只接入借阅指南，可以解释规则和指明入口，<em>不能读账户或提交申请。</em></p>
+    <p class="summary" v-if="!step">L1 指南第二节给出核对方法；具体到期日取决于个人账户的实时记录。</p>
+    <p class="summary" v-else>本课助手仅接入静态借阅指南，覆盖规则解释与入口指引；<em>账户查询与业务代办须另行授权。</em></p>
   </div>
 </template>
 

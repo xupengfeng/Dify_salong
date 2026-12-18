@@ -21,7 +21,7 @@ const concepts = [
     name: 'Dify Context 字段',
     sub: 'LLM 节点配置项',
     line1: 'Dify LLM 节点中接收并绑定检索结果的配置字段；',
-    line2: '须在提示模板中引用才会进入消息，不是新增 API 消息角色。',
+    line2: '经提示模板引用后写入现有消息角色，属配置槽而非新增 API 角色。',
     y: 498,
   },
 ]
@@ -37,7 +37,7 @@ const concepts = [
 
     <!-- Step 0: Concepts first (per §3.2 & K02) -->
     <g v-if="step === 0">
-      <text x="64" y="184" style="font-size: 27px">先区分三个常被混称的“上下文”概念，再核对本轮究竟送入了什么。</text>
+      <text x="64" y="184" style="font-size: 27px">界定三类“上下文”概念，明确单次推理的实际输入边界。</text>
       <g v-for="(c, i) in concepts" :key="c.name" :transform="`translate(64 ${c.y})`">
         <path d="M0 -24H1152" :class="i === 0 ? 'line' : 'fine'"/>
         <text y="16" class="heavy" :class="{ accent: i === 2 }" style="font-size: 26px">{{ c.name }}</text>
@@ -45,14 +45,14 @@ const concepts = [
         <text x="312" y="14" style="font-size: 23px">{{ c.line1 }}</text>
         <text x="312" y="50" style="font-size: 23px">{{ c.line2 }}</text>
       </g>
-      <text x="64" y="638" class="heavy" style="font-size: 26px">资源可用不等于本轮实际收到；实际收到也不等于模型必然正确利用。</text>
-      <text x="64" y="678" class="source">system/user/assistant/tool 为典型消息接口角色示例，非所有供应商 API 的统一规范。</text>
+      <text x="64" y="638" class="heavy" style="font-size: 26px">区分三个递进状态：资料可用、本轮实际送入、模型有效利用。</text>
+      <text x="64" y="678" class="source">system/user/assistant/tool 为典型消息接口角色示例，不同供应商 API 规范存在差异。</text>
     </g>
 
     <!-- Steps 1–3: Case verification -->
     <g v-else>
-      <text v-if="step < 3" x="64" y="184" style="font-size: 27px">案例验证一：工作区有多份可用纪要，本轮只送入其中一份。</text>
-      <text v-else x="64" y="184" style="font-size: 27px">案例验证二：Dify 的 Context 字段须在提示模板中引用，才会进入本轮消息。</text>
+      <text v-if="step < 3" x="64" y="184" style="font-size: 27px">案例验证一：多份可用纪要中，本轮请求仅送入会议记录 A。</text>
+      <text v-else x="64" y="184" style="font-size: 27px">案例验证二：节点 Context 须经提示模板引用，方写入本轮消息。</text>
 
       <text x="64" y="250" class="hint heavy">{{ step < 3 ? '两份可用纪要' : '借阅助手可用的资料' }}</text>
       <text x="526" y="250" class="hint heavy">本次调用的上下文窗口（示意）</text>
@@ -76,9 +76,9 @@ const concepts = [
           <path class="emphasis" d="M420 347H469Q477 347 477 355V440Q477 448 485 448H527"/>
           <path d="M513 441L527 448L513 455Z" fill="var(--blue)"/>
           <text x="64" y="551" class="hint">本轮未送入</text>
-          <text x="64" y="644" class="heavy" style="font-size: 26px">记录 B 未进入本次实际上下文，小周的期限仍应写“未明确”。</text>
+          <text x="64" y="644" class="heavy" style="font-size: 26px">记录 B 未进入本轮实际上下文，小周期限仍须输出“未明确”。</text>
         </g>
-        <text v-else x="64" y="644" class="hint">记录 B 补充了日期。本轮模型能依据哪份记录填写期限？</text>
+        <text v-else x="64" y="644" class="hint">记录 B 已补充日期；本轮推理仅可依据实际送入的消息集合。</text>
       </g>
 
       <g v-else>
@@ -102,8 +102,8 @@ const concepts = [
           <text x="728" y="421">普通图书，未到期且无人预约。</text>
           <text x="728" y="477">我在哪里续借？</text>
         </g>
-        <text x="64" y="640" style="font-size: 26px" class="heavy">节点 Context 经提示引用写入系统消息，并未新增消息角色。</text>
-        <text x="64" y="678" class="source">即便全部放入窗口，干扰内容与位置也可能影响模型利用效果（一般文献提醒，非本机实测）。</text>
+        <text x="64" y="640" style="font-size: 26px" class="heavy">节点 Context 经模板引用后合入系统消息，仍沿用既有消息角色。</text>
+        <text x="64" y="678" class="source">长上下文中的干扰信息与位置效应可能影响利用效果（文献一般提醒，独立于本机实测）。</text>
       </g>
     </g>
   </svg>

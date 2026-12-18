@@ -31,15 +31,15 @@ const canvas = '/evidence/meeting-workflow.png'
       <text x="656" y="498" style="font-size: 22px"><tspan class="heavy">名称与类型</tspan>　显式引用字段，区分 String / Array 等</text>
       <text x="656" y="538" style="font-size: 21px"><tspan class="heavy">作用范围</tspan>　节点输出须满足执行与作用域条件，</text>
       <text x="762" y="570" style="font-size: 21px">同时可按配置读取系统、环境及会话变量</text>
-      <text x="656" y="610" class="hint" style="font-size: 20px">画布有连线不等于下游已经绑定了正确字段。</text>
+      <text x="656" y="610" class="hint" style="font-size: 20px">执行路径与变量绑定需要分别核验。</text>
 
-      <text x="64" y="662" style="font-size: 25px" class="heavy">先按连线核对实际走过的路径，再按变量核对传入与传出的值。</text>
+      <text x="64" y="662" style="font-size: 25px" class="heavy">先沿连线核对实际执行路径，再沿变量核对各节点输入与输出值。</text>
     </g>
 
     <g v-else-if="step === 2">
-      <text x="64" y="510" style="font-size: 32px" class="heavy">三个节点均执行成功，仍可能返回错误的内容。</text>
-      <text x="64" y="582" style="font-size: 27px">例如，输出字段若错绑到输入变量 <tspan class="wf-variable">meeting_notes</tspan>，用户收到的就是会议原文。</text>
-      <text x="64" y="646" class="hint" style="font-size: 23px">排查时先从最后的输出节点往前核对变量引用与实际值。</text>
+      <text x="64" y="510" style="font-size: 32px" class="heavy">各节点执行成功，仍可能返回错误的业务结果。</text>
+      <text x="64" y="582" style="font-size: 27px">例如，输出字段错绑至输入变量 <tspan class="wf-variable">meeting_notes</tspan> 时，应用将直接返回会议原文。</text>
+      <text x="64" y="646" class="hint" style="font-size: 23px">排查时宜自最终输出节点逆向核对变量绑定与实际值。</text>
     </g>
 
     <g v-else>
@@ -53,8 +53,8 @@ const canvas = '/evidence/meeting-workflow.png'
       </svg>
       <text x="64" y="572" style="font-size: 23px">LLM 读取上游 <tspan class="wf-variable">meeting_notes</tspan>（String）。</text>
       <text x="701" y="572" style="font-size: 23px" :class="{ accent: step === 3, heavy: step === 3 }">输出 <tspan class="wf-variable">todos</tspan> 绑定 <tspan class="wf-variable">LLM.text</tspan>（String）。</text>
-      <text v-if="step === 1" x="64" y="636" class="heavy" style="font-size: 26px">两行待办仍是单个 String；若下游需逐条迭代分派，须核对数组或结构化类型。</text>
-      <text v-else x="64" y="636" class="heavy" style="font-size: 26px">若误回原文，先查输出绑定，再核对 LLM 实际生成的 text 与上游输入。</text>
+      <text v-if="step === 1" x="64" y="636" class="heavy" style="font-size: 26px">两行待办同属单个 String；若下游需逐条迭代分派，须核对数组或结构化类型。</text>
+      <text v-else x="64" y="636" class="heavy" style="font-size: 26px">若输出误回原文，先核查输出绑定，再追溯 LLM 实际输出与上游输入。</text>
       <text x="64" y="680" class="source">todos 来自流程说明；截图显示实际引用的变量与 String 类型。</text>
     </g>
   </svg>

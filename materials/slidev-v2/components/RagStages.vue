@@ -7,9 +7,9 @@ const { $clicks: step } = useSlideContext()
 const arrow = 'rag-arrow-' + useId()
 const focus = 'rag-focus-' + useId()
 const approaches = [
-  ['直接上下文输入', '仅当前请求上下文', '短且固定的材料直接放入，短文档不必一律用 RAG'],
-  ['RAG（检索增强）', '外部索引＋按需选入上下文', '长文档、常更新或需出处定位与范围隔离'],
-  ['微调（Fine-tuning）', '模型或适配器参数', '固定任务模式与输出风格，不保证条款最新'],
+  ['直接上下文输入', '仅当前请求上下文', '短且固定材料直入上下文（短文档无须一律建 RAG）'],
+  ['RAG（检索增强）', '外部索引＋按需选入上下文', '长文档、高频更新或须出处定位与范围隔离'],
+  ['微调（Fine-tuning）', '模型或适配器参数', '固化任务模式与输出风格；知识更新依赖重训'],
   ['实时工具查询', '外部接口返回结果', '个人账户、实时库存或受控业务状态'],
 ]
 </script>
@@ -63,7 +63,7 @@ const approaches = [
         <text x="306" style="font-size: 21px">{{ target }}</text>
         <text x="650" style="font-size: 21px">{{ fit }}</text>
       </g>
-      <text x="64" y="672" class="heavy" style="font-size: 24px">入库只建外部索引，不训练回答模型。短文档并非必然用 RAG，本课借短指南解剖链路。</text>
+      <text x="64" y="672" class="heavy" style="font-size: 24px">离线入库仅构建外部索引，不改变模型权重；短文档可直入上下文，本课借短指南解剖链路。</text>
     </g>
 
     <g v-else>
@@ -85,7 +85,7 @@ const approaches = [
       <rect x="927" y="437" width="289" height="152" rx="5" fill="var(--tint)" stroke="var(--blue)" stroke-width="2"/>
       <text x="1072" y="497" text-anchor="middle" style="font-size: 28px" class="heavy">回答模型</text>
       <text x="1072" y="546" class="hint" text-anchor="middle">{{ step === 1 ? '读取检索到的条款' : '核对条件，依据原文回答' }}</text>
-      <text v-if="step === 1" x="64" y="666" style="font-size: 26px">检索提供规则。生成回答时，还需要从原问中读取业务条件。</text>
+      <text v-if="step === 1" x="64" y="666" style="font-size: 26px">检索环节提供候选规则；生成阶段须结合用户原问中的业务条件。</text>
       <text v-if="step === 2" x="64" y="666" class="heavy" style="font-size: 27px">依据乙（表一第 {{ rules.乙.row }} 行），{{ rules.乙.action }}</text>
     </g>
   </svg>
