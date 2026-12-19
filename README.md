@@ -2,7 +2,7 @@
 
 Dify 技术沙龙的实施与复现记录。入门课使用虚构的校园图书馆借阅指南，演示知识库、Chatflow 与引用验收。仓库同时保留原航空制造场景的研究方案。
 
-**当前 40 页课件（G1 绘图方向通过）**　[最新可编辑源码（5906540）](https://github.com/xupengfeng/Dify_salong/tree/5906540e0558778c32e013f6c2b7df83b4c2b5f2/materials/slidev-v2) · [G1 重绘与验收](docs/slidev-v2-4.7-g1/README.md) · [G1 评审与 G2 实施方案](docs/沙龙第四阶段4.7G1绘图评审与G2实施方案.md) · [文字专项渲染与验收](docs/slidev-v2-4.7-text-polish/README.md)
+**当前 40 页课件（G1 修订与 G2 四页已验收）**　[最新可编辑源码（0cc0e06）](https://github.com/xupengfeng/Dify_salong/tree/0cc0e06296ce146487e055110f77ac54ed43baf1/materials/slidev-v2) · [G2 精修与验收](docs/slidev-v2-4.7-g2/README.md) · [G1 重绘与验收](docs/slidev-v2-4.7-g1/README.md) · [G1 评审与 G2 实施方案](docs/沙龙第四阶段4.7G1绘图评审与G2实施方案.md) · [文字专项渲染与验收](docs/slidev-v2-4.7-text-polish/README.md)
 
 **知识内容修订版（25cb91b）**　[下载知识修订版播放包](materials/Dify技术沙龙-P01-P40知识内容修订版播放包.zip) · [124 态审阅图册](docs/slidev-v2-4.7-knowledge-review/README.md)。本包早于文字与技术绘图专项，不是最新源稿的重新构建版。
 
@@ -35,7 +35,7 @@ GitHub 仓库：[xupengfeng/Dify_salong](https://github.com/xupengfeng/Dify_salo
 
 [P29–P34 本机预览实测](docs/runs/2026-12-15-p29-p34/README.md)已完成四节点独立搭建与同次引用核对，逐步验证 7、8、10 节点，保留 16 次运行和修订前后的查询对照。普通成员操作、40 分钟实操、100 分钟全场与 P35 交接仍待验收。
 
-[4.1 视觉案例调研](docs/沙龙第四阶段4.1技术演讲视觉案例调研.md)、[4.2 视觉规范](docs/沙龙第四阶段4.2整体视觉规范V1.0.md#vs)和[4.3 第一章](docs/沙龙第四阶段4.3第一章试制与播放审核.md)已通过评审，保留[修订后的第一章独立包](materials/Dify技术沙龙-第一章Slidev试制版.zip)。4.4 前两批 P08–P18 通过评审，C01–C10 已完成。第三批 P19–P21 与[第二章视觉与知识衔接检查](docs/沙龙第四阶段4.4第二章视觉与知识衔接评审.md)已通过本阶段评审。[P01–P21](docs/slidev-v2-p01-p21/README.md) 沿用已审版本。第三至五章和资源页已接入，形成 40 页、123 个投影画面的完整初稿。可直接查看[案例设计](docs/slidev-v2-p01-p40/README.md#design)、[实战界面](docs/slidev-v2-p01-p40/README.md#lab)与[技术选型和场景迁移](docs/slidev-v2-p01-p40/README.md#transfer)。完整初稿已通过阶段评审，以 [3e9efe4](https://github.com/xupengfeng/Dify_salong/commit/3e9efe47191975802884dcf8e68daafb7fd1619f) 为初稿基线。[P23 布局修复](docs/slidev-v2-p23-fix/README.md)已通过评审，A/B/C/D 批共 31 页知识修订与 K01–K09 技术约束已完成，形成 [25cb91b](https://github.com/xupengfeng/Dify_salong/commit/25cb91b9a6b62f387acb23fcca87dc8ef269a010) [知识内容修订版](docs/slidev-v2-4.7-knowledge-review/README.md)。全稿[文字表达专项](docs/slidev-v2-4.7-text-polish/README.md)评审通过，以 [478b3d6](https://github.com/xupengfeng/Dify_salong/commit/478b3d69ec619a08e9ead5cd85ec90b748a07d0f) 冻结知识与文字主干，当前 40 页、84 次揭示、124 个状态。按[文字专项评审与技术绘图实施方案](docs/沙龙第四阶段4.7文字专项评审与技术绘图实施方案.md)执行 G1–G6。[G1 绘图验收](docs/slidev-v2-4.7-g1/README.md)（[5906540](https://github.com/xupengfeng/Dify_salong/commit/5906540e0558778c32e013f6c2b7df83b4c2b5f2)）已完成 P39/P24 重绘并通过方向评审。按[G1 评审与 G2 实施方案](docs/沙龙第四阶段4.7G1绘图评审与G2实施方案.md)落实局部修订，当前 G2 为 P04、P06、P08、P10；后续 G3–G6 继续按总方案实施。 随后开展页面排版与动画播放专项。当前尚未最终定稿，真人预演及实验交接待验。原 35 页工程与历次播放包保留。
+[4.1 视觉案例调研](docs/沙龙第四阶段4.1技术演讲视觉案例调研.md)、[4.2 视觉规范](docs/沙龙第四阶段4.2整体视觉规范V1.0.md#vs)和[4.3 第一章](docs/沙龙第四阶段4.3第一章试制与播放审核.md)已通过评审，保留[修订后的第一章独立包](materials/Dify技术沙龙-第一章Slidev试制版.zip)。4.4 前两批 P08–P18 通过评审，C01–C10 已完成。第三批 P19–P21 与[第二章视觉与知识衔接检查](docs/沙龙第四阶段4.4第二章视觉与知识衔接评审.md)已通过本阶段评审。[P01–P21](docs/slidev-v2-p01-p21/README.md) 沿用已审版本。第三至五章和资源页已接入，形成 40 页、123 个投影画面的完整初稿。可直接查看[案例设计](docs/slidev-v2-p01-p40/README.md#design)、[实战界面](docs/slidev-v2-p01-p40/README.md#lab)与[技术选型和场景迁移](docs/slidev-v2-p01-p40/README.md#transfer)。完整初稿已通过阶段评审，以 [3e9efe4](https://github.com/xupengfeng/Dify_salong/commit/3e9efe47191975802884dcf8e68daafb7fd1619f) 为初稿基线。[P23 布局修复](docs/slidev-v2-p23-fix/README.md)已通过评审，A/B/C/D 批共 31 页知识修订与 K01–K09 技术约束已完成，形成 [25cb91b](https://github.com/xupengfeng/Dify_salong/commit/25cb91b9a6b62f387acb23fcca87dc8ef269a010) [知识内容修订版](docs/slidev-v2-4.7-knowledge-review/README.md)。全稿[文字表达专项](docs/slidev-v2-4.7-text-polish/README.md)评审通过，以 [478b3d6](https://github.com/xupengfeng/Dify_salong/commit/478b3d69ec619a08e9ead5cd85ec90b748a07d0f) 冻结知识与文字主干，当前 40 页、84 次揭示、124 个状态。按[文字专项评审与技术绘图实施方案](docs/沙龙第四阶段4.7文字专项评审与技术绘图实施方案.md)执行 G1–G6。[G1 绘图验收](docs/slidev-v2-4.7-g1/README.md)（[5906540](https://github.com/xupengfeng/Dify_salong/commit/5906540e0558778c32e013f6c2b7df83b4c2b5f2)）已完成 P39/P24 重绘并通过方向评审。已按[G1 评审与 G2 实施方案](docs/沙龙第四阶段4.7G1绘图评审与G2实施方案.md)落实 G1-R01–R06 局部修订并完成 [G2 四页精修与验收](docs/slidev-v2-4.7-g2/README.md)（[0cc0e06](https://github.com/xupengfeng/Dify_salong/commit/0cc0e06296ce146487e055110f77ac54ed43baf1)，P04、P06、P08、P10，累计完成重点图形 6/23 页）；待审阅后按总方案推进 G3–G6，随后开展页面排版与动画播放专项。当前尚未最终定稿，真人预演及实验交接待验。原 35 页工程与历次播放包保留。
 
 **后续归档约定**　依据用户 2026-12-19 确认，本项目每轮修订建议、评审结论和实施方案默认归档、提交并推送至本仓库 main，核验远端及变更范围，不再等待重复的归档指令；具体约束见[G1 评审与 G2 实施方案](docs/沙龙第四阶段4.7G1绘图评审与G2实施方案.md)第六节。只归档方案不等同于实施源码修改；远端 README 单独维护，不混入本地环境/部署信息。
 
@@ -57,7 +57,7 @@ GitHub 仓库：[xupengfeng/Dify_salong](https://github.com/xupengfeng/Dify_salo
 ## 文档入口
 
 - [4.7 G1 绘图评审与 G2 实施方案](docs/沙龙第四阶段4.7G1绘图评审与G2实施方案.md)：当前专项执行依据，含 AI 协同绘图风格、G1-R01–R06、G2 四页和后续自动归档约定。
-- [G1 重绘与验收](docs/slidev-v2-4.7-g1/README.md) · [七枚 AI 视觉资产](materials/slidev-v2/public/art/)
+- [G1 局部修订与 G2 精修验收](docs/slidev-v2-4.7-g2/README.md) · [G1 重绘与验收](docs/slidev-v2-4.7-g1/README.md) · [七枚 AI 视觉资产](materials/slidev-v2/public/art/)
 - [4.7 文字专项评审与技术绘图实施方案](docs/沙龙第四阶段4.7文字专项评审与技术绘图实施方案.md)：技术绘图总方案，含五项措辞微调、23 页重点图形任务、17 页常规检查及 G1–G6 验收顺序。
 - [全稿文字表达专项验收](docs/slidev-v2-4.7-text-polish/README.md) · [知识修订版全稿图册](docs/slidev-v2-4.7-knowledge-review/README.md) · [A 批](docs/slidev-v2-4.7-batch-a/README.md) · [B 批](docs/slidev-v2-4.7-batch-b/README.md) · [C 批](docs/slidev-v2-4.7-batch-c/README.md)
 - [4.7 知识专项评审与分批修订实施方案](docs/沙龙第四阶段4.7知识专项评审与分批修订实施方案.md)：已完成的知识专项实施依据，含 P23 P0 关闭、40 页台账评审、技术约束及分批任务。
