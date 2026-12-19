@@ -5,79 +5,177 @@ import { useSlideContext } from '@slidev/client'
 const { $clicks: step } = useSlideContext()
 const tip = 'p06-request-' + useId()
 const current = 'p06-current-' + useId()
+
 const resources = [
-  ['模型', '供应商与凭据', '节点选 LLM / 向量 / 重排'],
-  ['知识', '分段与索引就绪', '检索节点绑定知识库'],
-  ['工具', 'API / 插件 / MCP', '工具节点或 Agent 选用'],
+  { name: '模型', art: '/art/p39-llm.png', prep: '供应商与凭据', use: '节点选 LLM / 向量 / 重排' },
+  { name: '知识', art: '/art/p39-rag.png', prep: '分段与索引就绪', use: '检索节点绑定知识库' },
+  { name: '工具', art: '/art/p39-tools.png', prep: 'API / 插件 / MCP', use: '工具节点或 Agent 选用' },
 ]
 </script>
 
 <template>
-  <svg viewBox="0 0 1280 720" class="lesson-figure" role="img" aria-label="工作区准备、应用绑定与三类接口授权域">
-    <title>资源接入和三类接口方向</title>
-    <desc v-if="step === 0">工作区先准备模型、知识和工具，再由应用节点绑定，最后在运行期校验调用。</desc>
-    <desc v-else-if="step === 1">业务系统持应用密钥通过应用 API 调用 Dify 应用。</desc>
-    <desc v-else>应用 API、模型接口与业务工具接口分属三类不同授权域。</desc>
+  <p class="scope">开发配置与运行调用分离</p>
+  <svg viewBox="0 0 1280 720" class="lesson-figure" role="img" aria-label="上部展示工作区资源准备、实机模型列表局部与应用节点绑定；下部展示以 Dify 应用为中心的三类运行接口请求方向与独立授权域">
+    <title>资源接入与三类接口授权域</title>
+    <desc v-if="step === 0">工作区先准备模型、知识和工具，再由应用节点绑定，与运行期接口权限分层核验。</desc>
+    <desc v-else-if="step === 1">外部调用方校园门户持应用密钥经应用 API 请求 Dify 应用，权限与画布编辑及模型凭据隔离。</desc>
+    <desc v-else>Dify 应用按需分别持工作区模型凭据调用模型 API、持外部业务授权调用工具 API，三类授权域彼此独立。</desc>
     <defs>
-      <marker :id="tip" markerUnits="userSpaceOnUse" markerWidth="15" markerHeight="14" refX="14" refY="7" orient="auto">
-        <path d="M0 0L15 7L0 14Z" fill="var(--line)"/>
+      <marker :id="tip" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="11" refX="10.5" refY="5.5" orient="auto">
+        <path d="M0 0.8L11.5 5.5L0 10.2Z" fill="#66758A"/>
       </marker>
-      <marker :id="current" markerUnits="userSpaceOnUse" markerWidth="15" markerHeight="14" refX="14" refY="7" orient="auto">
-        <path d="M0 0L15 7L0 14Z" fill="var(--blue)"/>
+      <marker :id="current" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="11" refX="10.5" refY="5.5" orient="auto">
+        <path d="M0 0.8L11.5 5.5L0 10.2Z" fill="#0033FF"/>
       </marker>
     </defs>
 
-    <text x="64" y="180" class="source">实机截图 · Dify 模型列表局部</text>
-    <!-- Keep the source intact. Only the model names and capability tags are in view. -->
-    <svg x="64" y="194" width="490" height="189" viewBox="32 105 332 128" overflow="hidden">
-      <image href="/evidence/models.jpg" width="606" height="240"/>
-    </svg>
-    <g font-weight="700">
-      <text x="596" y="180" class="hint">资源</text>
-      <text x="688" y="180" class="hint">工作区准备</text>
-      <text x="928" y="180" class="hint">应用节点绑定</text>
-    </g>
-    <path d="M596 196H1216" class="fine"/>
-    <g v-for="([name, prep, use], i) in resources" :key="name"
-       :transform="`translate(0 ${242 + i * 56})`" style="font-size: 23px">
-      <text x="596" class="heavy">{{ name }}</text>
-      <text x="688">{{ prep }}</text>
-      <text x="928">{{ use }}</text>
-    </g>
-    <path d="M596 378H1216" class="fine"/>
-    <text x="596" y="408" class="source">工作区资源准备、应用节点绑定与运行期权限须分层核验。</text>
+    <!-- ==================== UPPER ZONE: DEV-TIME CONFIG & NODE BINDING ==================== -->
+    <g>
+      <!-- Zone badge & layered-check principle -->
+      <rect x="64" y="152" width="176" height="28" rx="14"
+            :fill="step === 0 ? 'var(--tint)' : '#F8FAFC'"
+            :stroke="step === 0 ? 'var(--blue)' : '#CFD7E2'" stroke-width="1.4"/>
+      <text x="152" y="172" text-anchor="middle" style="font-size:18px"
+            :class="step === 0 ? 'accent heavy' : 'hint heavy'">开发配置与节点绑定</text>
+      <text x="1216" y="172" text-anchor="end" class="source" style="font-size:19px">
+        工作区资源准备、应用节点绑定与运行期权限须分层核验
+      </text>
 
-    <text x="64" y="452" class="heavy" style="font-size: 27px">三类接口的请求方向与授权域</text>
-    <text x="1216" y="452" class="source" text-anchor="end">箭头表请求发起方向（与执行时序无关）</text>
+      <!-- Left: Real Dify model list screenshot (intact, strictly proportional) -->
+      <rect x="64" y="192" width="468" height="202" rx="10" fill="#F8FAFC" stroke="#CFD7E2" stroke-width="1.4"/>
+      <text x="78" y="214" class="source" style="font-size:17.5px">实机截图 · Dify 工作区模型列表局部</text>
+      <svg x="74" y="222" width="448" height="164" viewBox="32 105 332 122" overflow="hidden">
+        <image href="/evidence/models.jpg" width="606" height="240"/>
+      </svg>
 
-    <g style="font-size: 26px" text-anchor="middle">
-      <text x="163" y="561">校园门户</text>
-      <text x="575" y="562" style="font-size: 30px" class="heavy">Dify 应用</text>
-      <text x="1105" y="509">模型服务</text>
-      <text x="1105" y="612">日历服务</text>
-    </g>
-    <g v-if="step === 0">
-      <text x="64" y="674" style="font-size: 23px">资源准备、节点绑定与运行调用分属三个环节，须逐层独立核验。</text>
-    </g>
-    <g v-else>
-      <path d="M273 552H461" :class="step === 1 ? 'emphasis' : 'line'"
-            :marker-end="`url(#${step === 1 ? current : tip})`"/>
-      <text x="367" y="532" style="font-size: 23px" text-anchor="middle" :class="{ 'accent heavy': step === 1 }">应用 API</text>
-      <text x="367" y="582" class="source" text-anchor="middle">应用密钥 / 调用方身份</text>
-      <text v-if="step === 1" x="64" y="674" style="font-size: 23px">调用方凭应用密钥访问获准应用，其权限与画布编辑及模型凭据隔离。</text>
-    </g>
-    <g v-if="step >= 2">
-      <g class="emphasis" :marker-end="`url(#${current})`">
-        <path d="M687 535H736Q744 535 744 527V508Q744 500 752 500H983"/>
-        <path d="M687 568H736Q744 568 744 576V595Q744 603 752 603H983"/>
+      <!-- Right: Structured Resource -> Prep -> Node Binding Flow Table -->
+      <rect x="556" y="192" width="660" height="202" rx="10"
+            :fill="step === 0 ? '#FFFFFF' : '#F8FAFC'"
+            :stroke="step === 0 ? '#94A3B8' : '#CFD7E2'" stroke-width="1.5"/>
+
+      <!-- Table headers -->
+      <text x="578" y="220" class="hint heavy" style="font-size:19px">资源</text>
+      <text x="698" y="220" class="hint heavy" style="font-size:19px">工作区准备</text>
+      <text x="936" y="220" class="hint heavy" style="font-size:19px">应用节点绑定</text>
+      <line x1="574" y1="232" x2="1198" y2="232" stroke="#DCE3EE" stroke-width="1.5"/>
+
+      <g v-for="(r, i) in resources" :key="r.name" :transform="`translate(0 ${268 + i * 52})`">
+        <line v-if="i > 0" x1="574" y1="-26" x2="1198" y2="-26" stroke="#EDF2F7" stroke-width="1.2"/>
+        <image :href="r.art" x="576" y="-20" width="38" height="34" preserveAspectRatio="xMidYMid meet"/>
+        <text x="622" y="5" class="heavy" style="font-size:21.5px">{{ r.name }}</text>
+        <text x="698" y="5" style="font-size:20.5px">{{ r.prep }}</text>
+        <!-- Crisp prep -> binding directional arrow -->
+        <path d="M886 -2H922" :stroke="step === 0 ? 'var(--blue)' : '#66758A'" stroke-width="2" fill="none"
+              :marker-end="`url(#${step === 0 ? current : tip})`"/>
+        <text x="936" y="5" style="font-size:20.5px" :class="{ heavy: step === 0 }">{{ r.use }}</text>
       </g>
-      <g text-anchor="middle">
-        <text x="867" y="484" style="font-size: 23px" class="accent heavy">模型 API</text>
-        <text x="867" y="524" class="source">工作区模型凭据</text>
-        <text x="867" y="586" style="font-size: 23px" class="accent heavy">工具 API</text>
-        <text x="867" y="626" class="source">外部业务授权</text>
-      </g>
-      <text x="64" y="674" style="font-size: 23px">三类接口分属独立授权域：请求方、模型凭据与外部业务读写权限彼此隔离。</text>
     </g>
+
+    <!-- ==================== HORIZONTAL ARCHITECTURAL DIVIDER ==================== -->
+    <line x1="64" y1="414" x2="1216" y2="414" stroke="#CFD7E2" stroke-width="1.6" stroke-dasharray="6 5"/>
+
+    <!-- ==================== LOWER ZONE: RUNTIME INTERFACES & 3 INDEPENDENT AUTH DOMAINS ==================== -->
+    <g>
+      <rect x="64" y="428" width="176" height="28" rx="14"
+            :fill="step >= 1 ? 'var(--tint)' : '#F8FAFC'"
+            :stroke="step >= 1 ? 'var(--blue)' : '#CFD7E2'" stroke-width="1.4"/>
+      <text x="152" y="448" text-anchor="middle" style="font-size:18px"
+            :class="step >= 1 ? 'accent heavy' : 'hint heavy'">运行期接口与授权</text>
+      <text x="256" y="449" class="heavy" style="font-size:23px">三类接口的请求方向与独立授权域</text>
+      <text x="1216" y="448" text-anchor="end" class="source" style="font-size:19px">
+        箭头表请求发起方向（与执行时序无关）
+      </text>
+
+      <!-- Left External Caller Card: 校园门户 -->
+      <rect x="64" y="494" width="184" height="96" rx="10"
+            :fill="step === 1 ? 'var(--tint)' : '#F8FAFC'"
+            :stroke="step === 1 ? 'var(--blue)' : '#66758A'"
+            :stroke-width="step === 1 ? 2.2 : 1.6"/>
+      <text x="156" y="538" text-anchor="middle" style="font-size:24px"
+            :class="step === 1 ? 'accent heavy' : 'heavy'">校园门户</text>
+      <text x="156" y="569" text-anchor="middle" class="hint" style="font-size:18.5px">外部调用方系统</text>
+
+      <!-- Center Runtime Hub: Dify 应用 -->
+      <rect x="514" y="484" width="196" height="116" rx="12"
+            :fill="step >= 1 ? 'var(--tint)' : '#FFFFFF'"
+            :stroke="step >= 1 ? 'var(--blue)' : '#141923'"
+            :stroke-width="step >= 1 ? 2.4 : 2"/>
+      <image href="/art/p39-orchestrate.png" x="580" y="493" width="64" height="46" preserveAspectRatio="xMidYMid meet"/>
+      <text x="612" y="566" text-anchor="middle" style="font-size:25px"
+            :class="step >= 1 ? 'accent heavy' : 'heavy'">Dify 应用</text>
+      <text x="612" y="590" text-anchor="middle" class="hint" style="font-size:17.5px">已发布运行中心</text>
+
+      <!-- Right Target 1: 模型服务 -->
+      <rect x="1032" y="472" width="184" height="64" rx="10"
+            :fill="step >= 2 ? 'var(--tint)' : '#F8FAFC'"
+            :stroke="step >= 2 ? 'var(--blue)' : '#66758A'"
+            :stroke-width="step >= 2 ? 2.2 : 1.6"/>
+      <text x="1124" y="502" text-anchor="middle" style="font-size:23px"
+            :class="step >= 2 ? 'accent heavy' : 'heavy'">模型服务</text>
+      <text x="1124" y="525" text-anchor="middle" class="hint" style="font-size:17.5px">LLM / 向量 / 重排</text>
+
+      <!-- Right Target 2: 日历服务 -->
+      <rect x="1032" y="556" width="184" height="64" rx="10"
+            :fill="step >= 2 ? 'var(--tint)' : '#F8FAFC'"
+            :stroke="step >= 2 ? 'var(--blue)' : '#66758A'"
+            :stroke-width="step >= 2 ? 2.2 : 1.6"/>
+      <text x="1124" y="586" text-anchor="middle" style="font-size:23px"
+            :class="step >= 2 ? 'accent heavy' : 'heavy'">日历服务</text>
+      <text x="1124" y="609" text-anchor="middle" class="hint" style="font-size:17.5px">外部业务系统</text>
+
+      <!-- Step 0 neutral open-question cues (VS01: strictly symmetric, zero direction spoiler) -->
+      <g v-if="step === 0">
+        <path d="M256 542H506" stroke="#CBD5E1" stroke-width="2" stroke-dasharray="6 6" fill="none"/>
+        <path d="M718 522H764Q772 522 772 514V512Q772 504 780 504H1024" stroke="#CBD5E1" stroke-width="2" stroke-dasharray="6 6" fill="none"/>
+        <path d="M718 562H764Q772 562 772 570V580Q772 588 780 588H1024" stroke="#CBD5E1" stroke-width="2" stroke-dasharray="6 6" fill="none"/>
+      </g>
+
+      <!-- Step >= 1: Auth Domain 1 — 应用 API (External Caller -> Dify App) -->
+      <g v-else>
+        <path d="M250 542H509"
+              :class="step === 1 ? 'emphasis' : 'line'"
+              :marker-end="`url(#${step === 1 ? current : tip})`"/>
+        <text x="381" y="524" text-anchor="middle" style="font-size:22px"
+              :class="step === 1 ? 'accent heavy' : 'heavy'">应用 API</text>
+
+        <!-- Auth Domain 1 badge -->
+        <rect x="258" y="556" width="246" height="48" rx="8"
+              :fill="step === 1 ? 'var(--tint)' : '#F8FAFC'"
+              :stroke="step === 1 ? 'var(--blue)' : '#CBD5E1'"
+              :stroke-width="step === 1 ? 1.8 : 1.2" stroke-dasharray="4 3"/>
+        <text x="381" y="577" text-anchor="middle" style="font-size:17px"
+              :class="step === 1 ? 'accent heavy' : 'hint heavy'">授权域 1 · 应用密钥</text>
+        <text x="381" y="597" text-anchor="middle" class="source" style="font-size:16.5px">调用方身份（隔离模型凭据）</text>
+      </g>
+
+      <!-- Step >= 2: Auth Domains 2 & 3 — 模型 API & 工具 API (independent outgoing fan-out) -->
+      <g v-if="step >= 2">
+        <!-- Upper outgoing branch -> 模型服务 -->
+        <path d="M710 520H750Q758 520 758 512V510Q758 502 766 502H1027"
+              class="emphasis" :marker-end="`url(#${current})`"/>
+        <text x="892" y="489" text-anchor="middle" style="font-size:22px" class="accent heavy">模型 API</text>
+        <rect x="780" y="510" width="224" height="30" rx="6" fill="var(--tint)" stroke="var(--blue)" stroke-width="1.4" stroke-dasharray="4 3"/>
+        <text x="892" y="531" text-anchor="middle" style="font-size:17.5px" class="accent heavy">授权域 2 · 工作区模型凭据</text>
+
+        <!-- Lower outgoing branch -> 日历服务 -->
+        <path d="M710 564H750Q758 564 758 572V580Q758 588 766 588H1027"
+              class="emphasis" :marker-end="`url(#${current})`"/>
+        <text x="892" y="576" text-anchor="middle" style="font-size:22px" class="accent heavy">工具 API</text>
+        <rect x="780" y="596" width="224" height="30" rx="6" fill="var(--tint)" stroke="var(--blue)" stroke-width="1.4" stroke-dasharray="4 3"/>
+        <text x="892" y="617" text-anchor="middle" style="font-size:17.5px" class="accent heavy">授权域 3 · 外部业务授权</text>
+      </g>
+    </g>
+
+    <!-- ==================== BOTTOM CONCLUSION LINE ==================== -->
+    <line x1="64" y1="644" x2="1216" y2="644" stroke="#E2E8F0" stroke-width="1.4"/>
+    <text v-if="step === 0" x="64" y="682" style="font-size:23px" class="heavy">
+      资源准备、节点绑定与运行调用分属三个环节，须逐层独立核验。
+    </text>
+    <text v-else-if="step === 1" x="64" y="682" style="font-size:23px" class="heavy">
+      调用方凭应用密钥访问获准应用，其权限与画布编辑及模型凭据隔离。
+    </text>
+    <text v-else x="64" y="682" style="font-size:23px" class="heavy">
+      三类接口分属独立授权域：请求方、模型凭据与外部业务读写权限彼此隔离。
+    </text>
   </svg>
 </template>
