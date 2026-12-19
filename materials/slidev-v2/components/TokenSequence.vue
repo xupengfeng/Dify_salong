@@ -12,14 +12,14 @@ const charX = [450, 582, 714, 846]
 // Bar lengths are illustrative only, not actual DeepSeek inference probabilities or billing metrics.
 const rounds = [
   [
-    { word: '未', logit: 'z₁', width: 222 },
-    { word: '周', logit: 'z₂', width: 164 },
-    { word: '待', logit: 'z₃', width: 88 },
+    { word: '未', logit: 'z₁', width: 212 },
+    { word: '周', logit: 'z₂', width: 156 },
+    { word: '待', logit: 'z₃', width: 84 },
   ],
   [
-    { word: '明确', logit: "z'₁", width: 242 },
-    { word: '定', logit: "z'₂", width: 124 },
-    { word: '知', logit: "z'₃", width: 66 },
+    { word: '明确', logit: "z'₁", width: 232 },
+    { word: '定', logit: "z'₂", width: 118 },
+    { word: '知', logit: "z'₃", width: 64 },
   ],
 ]
 const candidates = computed(() => rounds[step.value === 2 ? 0 : 1])
@@ -110,7 +110,7 @@ const stages = [
 
           <rect x="952" y="6" width="236" height="62" rx="8" fill="var(--tint)" stroke="var(--blue)" stroke-width="1.8"/>
           <text x="1070" y="47" text-anchor="middle" class="heavy accent" style="font-size:28px">4 个 Token</text>
-          <text x="1070" y="92" text-anchor="middle" class="accent" style="font-size:18px">逐字切分</text>
+          <text x="1070" y="92" text-anchor="middle" class="accent" style="font-size:17.5px">本例切分为四个单元</text>
         </g>
 
         <!-- Row 2: o200k_base -> 2 tokens -->
@@ -128,7 +128,7 @@ const stages = [
 
           <rect x="952" y="6" width="236" height="62" rx="8" fill="#F8FAFC" stroke="#141923" stroke-width="1.8"/>
           <text x="1070" y="47" text-anchor="middle" class="heavy" style="font-size:28px">2 个 Token</text>
-          <text x="1070" y="92" text-anchor="middle" class="hint" style="font-size:18px">按词合并</text>
+          <text x="1070" y="92" text-anchor="middle" class="hint" style="font-size:17.5px">本例合并为两个单元</text>
         </g>
 
         <text x="64" y="596" class="heavy" style="font-size:25px">
@@ -136,8 +136,8 @@ const stages = [
         </text>
       </g>
 
-      <text x="64" y="680" class="source" style="font-size:19px">
-        tiktoken 0.12.0 公开编码对照 · 仅统计短语本身，不代表课堂模型实际分词与计费。
+      <text x="64" y="680" class="source" style="font-size:18.5px">
+        tiktoken 0.12.0 公开编码对照 · {{ step === 1 ? 'T1–T4 / T1–T2 为本例位置编号（非真实词表 ID）；' : '' }}仅统计短语本身，不代表课堂模型实际分词与计费。
       </text>
     </g>
 
@@ -184,7 +184,7 @@ const stages = [
         <g v-if="step === 2">
           <rect x="504" y="280" width="66" height="42" rx="7" fill="var(--tint)" stroke="var(--blue)" stroke-width="2" stroke-dasharray="5 4"/>
           <text x="537" y="311" text-anchor="middle" class="accent heavy" style="font-size:26px">?</text>
-          <text x="586" y="310" class="accent heavy" style="font-size:19.5px">← 第 1 步预测位（先计算分布，再解码选词）</text>
+          <text x="586" y="310" class="accent heavy" style="font-size:19.5px">← 第 1 步预测位（先计算分布，再解码选择）</text>
         </g>
 
         <!-- Step 3: Token "未" appended into prefix, opening slot 2 -->
@@ -216,27 +216,27 @@ const stages = [
         <text x="507" y="376" text-anchor="middle" class="hint" style="font-size:16.5px">仅示部分候选</text>
 
         <!-- Column headers -->
-        <text x="84" y="416" class="hint" style="font-size:18px">候选词</text>
-        <text x="190" y="416" text-anchor="middle" class="hint" style="font-size:18px">logits</text>
-        <text x="242" y="416" class="hint" style="font-size:18px">Softmax 分布（条长示意）</text>
+        <text x="84" y="416" class="hint" style="font-size:17px">候选 Token</text>
+        <text x="208" y="416" text-anchor="middle" class="hint" style="font-size:17.5px">logits</text>
+        <text x="252" y="416" class="hint" style="font-size:17.5px">Softmax 分布（条长示意）</text>
         <line x1="84" y1="426" x2="566" y2="426" stroke="#E2E8F0" stroke-width="1.4"/>
-        <line x1="226" y1="426" x2="226" y2="594" stroke="#CBD5E1" stroke-width="1.6"/>
+        <line x1="238" y1="426" x2="238" y2="594" stroke="#CBD5E1" stroke-width="1.6"/>
 
-        <!-- Candidate rows (VS01: neutral before selection in steps 2 & 3; selected highlighted in step 4) -->
+        <!-- Candidate rows (VS01: neutral uniform visual emphasis before selection in steps 2 & 3, while bar lengths still differ) -->
         <g v-for="(c, i) in candidates" :key="c.word" :transform="`translate(0 ${460 + i * 48})`">
           <text x="84" y="7" style="font-size:24px"
                 :class="step === 4 && i === 0 ? 'accent heavy' : 'heavy'">{{ c.word }}</text>
-          <text x="190" y="6" text-anchor="middle" class="tok-math-sm"
+          <text x="208" y="6" text-anchor="middle" class="tok-math-sm"
                 :class="{ accent: step === 4 && i === 0 }">{{ c.logit }}</text>
-          <rect x="242" y="-12" :width="c.width" height="22" rx="4"
+          <rect x="252" y="-12" :width="c.width" height="22" rx="4"
                 :fill="step === 4 && i === 0 ? 'var(--blue)' : '#66758A'"/>
-          <text v-if="step === 4 && i === 0" :x="242 + c.width + 12" y="6" class="accent heavy" style="font-size:18.5px">← 选出</text>
+          <text v-if="step === 4 && i === 0" :x="252 + c.width + 12" y="6" class="accent heavy" style="font-size:18.5px">← 选出</text>
         </g>
 
         <!-- R08 ellipsis row reminding audience of full vocabulary -->
         <text x="84" y="592" class="hint" style="font-size:20px">…</text>
-        <text x="190" y="592" text-anchor="middle" class="hint" style="font-size:19px">…</text>
-        <text x="242" y="592" class="source" style="font-size:18px">词表其余候选（完整词表归一化）</text>
+        <text x="208" y="592" text-anchor="middle" class="hint" style="font-size:19px">…</text>
+        <text x="252" y="592" class="source" style="font-size:18px">词表其余候选（完整词表归一化）</text>
 
         <text x="84" y="627" class="source" style="font-size:18px">条长为教学示意，非 DeepSeek 实测概率。</text>
       </g>
@@ -305,8 +305,8 @@ const stages = [
           <text x="650" y="458" style="font-size:19.5px">与会议原文“时间还没定”保持一致。</text>
 
           <rect x="630" y="484" width="562" height="68" rx="8" fill="#F8FAFC" stroke="#94A3B8" stroke-width="1.5" stroke-dasharray="5 4"/>
-          <text x="650" y="513" class="heavy" style="font-size:21px">若续写“周五前”</text>
-          <text x="650" y="540" class="hint" style="font-size:19.5px">语言同样连贯，但归属小林，须依原文核验。</text>
+          <text x="650" y="512" class="heavy" style="font-size:20px">若从原始前缀“截止时间”另一路续写“周五前”</text>
+          <text x="650" y="540" class="hint" style="font-size:18.5px">非追加“未”后同一步候选；连贯但归属小林，须核原文。</text>
 
           <rect x="630" y="570" width="5" height="54" rx="2.5" fill="var(--blue)"/>
           <text x="650" y="594" class="accent heavy" style="font-size:22.5px">语言生成概率与事实正确率分属不同维度。</text>

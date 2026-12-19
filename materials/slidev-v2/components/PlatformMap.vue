@@ -143,9 +143,9 @@ const govItems = [
             :stroke="step === 1 ? 'var(--blue)' : '#66758A'"
             :stroke-width="step === 1 ? 2.2 : 1.6" stroke-dasharray="5 4" fill="none"
             :marker-end="`url(#${step === 1 ? focus : tip})`"/>
-      <rect x="404" y="554" width="286" height="24" rx="5" fill="#FFFFFF"/>
+      <rect x="403" y="554" width="288" height="24" rx="5" fill="#FFFFFF"/>
       <text x="547" y="572" text-anchor="middle" style="font-size:17.5px" :class="step === 1 ? 'accent heavy' : 'source'">
-        高质量向量索引按需调用向量模型
+        向量索引与向量检索依赖向量模型
       </text>
     </g>
 
@@ -174,28 +174,31 @@ const govItems = [
 
     <!-- ==================== EXTERNAL BOTTOM ROW: EXTERNAL PROVIDERS (OUTSIDE PLATFORM BOUNDARY) ==================== -->
     <g>
-      <text x="64" y="638" class="hint" style="font-size:20px">外部服务方</text>
+      <text x="64" y="630" class="hint" style="font-size:20px">外部服务方</text>
 
       <!-- Cross-boundary arrows downward into external services -->
-      <path d="M300 541V604" :class="step === 1 ? 'emphasis' : 'line'" :marker-end="`url(#${step === 1 ? focus : tip})`"/>
-      <path d="M764 541V604" :class="step === 1 ? 'emphasis' : 'line'" :marker-end="`url(#${step === 1 ? focus : tip})`"/>
+      <path d="M300 541V596" :class="step === 1 ? 'emphasis' : 'line'" :marker-end="`url(#${step === 1 ? focus : tip})`"/>
+      <path d="M764 541V596" :class="step === 1 ? 'emphasis' : 'line'" :marker-end="`url(#${step === 1 ? focus : tip})`"/>
 
       <!-- External Provider 1: 模型服务 -->
-      <rect x="194" y="608" width="212" height="44" rx="8" fill="#F8FAFC" stroke="#66758A" stroke-width="1.6" stroke-dasharray="6 4"/>
-      <text x="300" y="637" text-anchor="middle" style="font-size:22px" class="heavy">模型服务</text>
+      <rect x="194" y="600" width="212" height="42" rx="8" fill="#F8FAFC" stroke="#66758A" stroke-width="1.6" stroke-dasharray="6 4"/>
+      <text x="300" y="628" text-anchor="middle" style="font-size:22px" class="heavy">模型服务</text>
 
       <!-- External Provider 2: 外部业务系统 -->
-      <rect x="658" y="608" width="212" height="44" rx="8" fill="#F8FAFC" stroke="#66758A" stroke-width="1.6" stroke-dasharray="6 4"/>
-      <text x="764" y="637" text-anchor="middle" style="font-size:22px" class="heavy">外部业务系统</text>
+      <rect x="658" y="600" width="212" height="42" rx="8" fill="#F8FAFC" stroke="#66758A" stroke-width="1.6" stroke-dasharray="6 4"/>
+      <text x="764" y="628" text-anchor="middle" style="font-size:22px" class="heavy">外部业务系统</text>
 
       <!-- Cleanly spaced external deployment note (generous horizontal clearance) -->
-      <text x="532" y="637" text-anchor="middle" class="source" style="font-size:18px">本地 / 云端部署</text>
-      <text x="1066" y="637" text-anchor="middle" class="source" style="font-size:18px">均位于平台逻辑边界之外</text>
+      <text x="532" y="628" text-anchor="middle" class="source" style="font-size:18px">本地 / 云端部署</text>
+      <text x="1066" y="628" text-anchor="middle" class="source" style="font-size:18px">均位于平台逻辑边界之外</text>
     </g>
 
     <!-- ==================== BOTTOM TECHNICAL QUALIFIER FOOTER ==================== -->
-    <text x="64" y="690" class="source" style="font-size:19px">
-      箭头表调用方向（略去返回路径），框线表逻辑职责；模型支持本地或外部部署，经济与全文索引可独立于向量模型运行。
+    <text x="64" y="670" class="source" style="font-size:18px">
+      箭头表调用方向（略去返回路径），框线表逻辑职责；模型服务支持本地或外部部署（固定版本经典知识库路径）。
+    </text>
+    <text x="64" y="695" class="source" style="font-size:18px">
+      向量索引与向量检索依赖相应向量表示；经济索引或纯全文检索路径不以向量模型为必需条件。
     </text>
   </svg>
 </template>

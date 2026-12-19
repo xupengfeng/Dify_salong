@@ -17,9 +17,9 @@ const resources = [
   <p class="scope">开发配置与运行调用分离</p>
   <svg viewBox="0 0 1280 720" class="lesson-figure" role="img" aria-label="上部展示工作区资源准备、实机模型列表局部与应用节点绑定；下部展示以 Dify 应用为中心的三类运行接口请求方向与独立授权域">
     <title>资源接入与三类接口授权域</title>
-    <desc v-if="step === 0">工作区先准备模型、知识和工具，再由应用节点绑定，与运行期接口权限分层核验。</desc>
-    <desc v-else-if="step === 1">外部调用方校园门户持应用密钥经应用 API 请求 Dify 应用，权限与画布编辑及模型凭据隔离。</desc>
-    <desc v-else>Dify 应用按需分别持工作区模型凭据调用模型 API、持外部业务授权调用工具 API，三类授权域彼此独立。</desc>
+    <desc v-if="step === 0">上部为实机模型列表局部与资源准备绑定；下部为接口关系示意（未接真实日历），工作区准备、节点绑定与运行期权限分层核验。</desc>
+    <desc v-else-if="step === 1">接口关系示意（未接真实日历）：外部调用方校园门户持应用密钥经应用 API 请求 Dify 应用，不自动授予画布编辑权或工作区模型凭据。</desc>
+    <desc v-else>接口关系示意（未接真实日历）：三类逻辑授权域分别核验，一类授权不自动授予另一类权限，不宣称为物理隔离或绝对安全保证。</desc>
     <defs>
       <marker :id="tip" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="11" refX="10.5" refY="5.5" orient="auto">
         <path d="M0 0.8L11.5 5.5L0 10.2Z" fill="#66758A"/>
@@ -81,8 +81,10 @@ const resources = [
             :stroke="step >= 1 ? 'var(--blue)' : '#CFD7E2'" stroke-width="1.4"/>
       <text x="152" y="448" text-anchor="middle" style="font-size:18px"
             :class="step >= 1 ? 'accent heavy' : 'hint heavy'">运行期接口与授权</text>
-      <text x="256" y="449" class="heavy" style="font-size:23px">三类接口的请求方向与独立授权域</text>
-      <text x="1216" y="448" text-anchor="end" class="source" style="font-size:19px">
+      <text x="250" y="449" class="heavy" style="font-size:22px">三类接口请求方向与逻辑授权域</text>
+      <rect x="590" y="428" width="246" height="28" rx="14" fill="#F8FAFC" stroke="#94A3B8" stroke-width="1.3"/>
+      <text x="713" y="448" text-anchor="middle" class="hint heavy" style="font-size:17px">接口关系示意 · 未接真实日历</text>
+      <text x="1216" y="448" text-anchor="end" class="source" style="font-size:18px">
         箭头表请求发起方向（与执行时序无关）
       </text>
 
@@ -103,7 +105,7 @@ const resources = [
       <image href="/art/p39-orchestrate.png" x="580" y="493" width="64" height="46" preserveAspectRatio="xMidYMid meet"/>
       <text x="612" y="566" text-anchor="middle" style="font-size:25px"
             :class="step >= 1 ? 'accent heavy' : 'heavy'">Dify 应用</text>
-      <text x="612" y="590" text-anchor="middle" class="hint" style="font-size:17.5px">已发布运行中心</text>
+      <text x="612" y="590" text-anchor="middle" class="hint" style="font-size:17.5px">已发布应用（示意）</text>
 
       <!-- Right Target 1: 模型服务 -->
       <rect x="1032" y="472" width="184" height="64" rx="10"
@@ -121,7 +123,7 @@ const resources = [
             :stroke-width="step >= 2 ? 2.2 : 1.6"/>
       <text x="1124" y="586" text-anchor="middle" style="font-size:23px"
             :class="step >= 2 ? 'accent heavy' : 'heavy'">日历服务</text>
-      <text x="1124" y="609" text-anchor="middle" class="hint" style="font-size:17.5px">外部业务系统</text>
+      <text x="1124" y="609" text-anchor="middle" class="hint" style="font-size:17px">外部业务系统（示意）</text>
 
       <!-- Step 0 neutral open-question cues (VS01: strictly symmetric, zero direction spoiler) -->
       <g v-if="step === 0">
@@ -145,7 +147,7 @@ const resources = [
               :stroke-width="step === 1 ? 1.8 : 1.2" stroke-dasharray="4 3"/>
         <text x="381" y="577" text-anchor="middle" style="font-size:17px"
               :class="step === 1 ? 'accent heavy' : 'hint heavy'">授权域 1 · 应用密钥</text>
-        <text x="381" y="597" text-anchor="middle" class="source" style="font-size:16.5px">调用方身份（隔离模型凭据）</text>
+        <text x="381" y="597" text-anchor="middle" class="source" style="font-size:16.5px">调用方身份（不授予模型凭据）</text>
       </g>
 
       <!-- Step >= 2: Auth Domains 2 & 3 — 模型 API & 工具 API (independent outgoing fan-out) -->
@@ -168,14 +170,14 @@ const resources = [
 
     <!-- ==================== BOTTOM CONCLUSION LINE ==================== -->
     <line x1="64" y1="644" x2="1216" y2="644" stroke="#E2E8F0" stroke-width="1.4"/>
-    <text v-if="step === 0" x="64" y="682" style="font-size:23px" class="heavy">
-      资源准备、节点绑定与运行调用分属三个环节，须逐层独立核验。
+    <text v-if="step === 0" x="64" y="682" style="font-size:22.5px" class="heavy">
+      资源准备、节点绑定与运行期三类授权分属不同环节，须逐层分别核验（下部为接口关系示意）。
     </text>
-    <text v-else-if="step === 1" x="64" y="682" style="font-size:23px" class="heavy">
-      调用方凭应用密钥访问获准应用，其权限与画布编辑及模型凭据隔离。
+    <text v-else-if="step === 1" x="64" y="682" style="font-size:22.5px" class="heavy">
+      调用方凭应用密钥访问获准应用，不自动授予画布编辑权或工作区模型凭据（逻辑授权须分别核验）。
     </text>
-    <text v-else x="64" y="682" style="font-size:23px" class="heavy">
-      三类接口分属独立授权域：请求方、模型凭据与外部业务读写权限彼此隔离。
+    <text v-else x="64" y="682" style="font-size:22.5px" class="heavy">
+      三类逻辑授权域须分别核验：一类授权不自动授予另一类权限（不等同于物理隔离或绝对安全保证）。
     </text>
   </svg>
 </template>

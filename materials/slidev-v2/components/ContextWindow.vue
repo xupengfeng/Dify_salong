@@ -8,12 +8,12 @@ const blueTip = 'p10-blue-' + useId()
 </script>
 
 <template>
-  <p class="scope">{{ step === 0 ? '三种上下文概念辨析' : step < 3 ? '验证 · 会议记录' : '验证 · 借阅助手' }}</p>
-  <svg viewBox="0 0 1280 720" class="lesson-figure" role="img" aria-label="以容器边界与信息对象装配表达 Context Window、实际上下文与 Dify Context 字段，并通过会议记录与借阅助手案例核验">
+  <p class="scope">{{ step === 0 ? '三种上下文概念辨析' : step < 3 ? '教学情景示意 · 会议记录' : '配置示意节选 · 借阅助手' }}</p>
+  <svg viewBox="0 0 1280 720" class="lesson-figure" role="img" aria-label="以容器边界与信息对象装配表达 Context Window、实际上下文与 Dify Context 字段，并通过教学情景示意与借阅助手配置节选对照">
     <title>上下文组织与容量约束</title>
-    <desc v-if="step === 0">用嵌套容器图区分三类概念：外框为 Context Window 容量边界，内部为实际送入模型的消息集合（实际上下文），左侧为经模板引用写入现有消息的 Dify Context 配置字段。</desc>
-    <desc v-else-if="step < 3">左侧可用资源区包含会议记录 A 与补充记录 B，右侧上下文窗口仅装入系统指令与会议记录 A，补充记录 B 留在窗口之外。</desc>
-    <desc v-else>借阅助手将检索结果绑定到节点 Context 字段，经提示模板引用写入系统消息，与历史消息和用户输入共同组成实际上下文。</desc>
+    <desc v-if="step === 0">用嵌套容器图区分三类概念：外框为 Context Window 容量边界，内部为实际送入模型的消息集合（history 仅表历史消息分组，非独立标准角色），左侧为经模板引用写入现有消息的 Dify Context 配置字段。</desc>
+    <desc v-else-if="step < 3">教学情景示意：左侧可用资源区包含会议记录 A 与假设补充记录 B（反事实例子），右侧上下文窗口仅装入系统指令与会议记录 A，记录 B 未被选入本轮消息，不等于因容量超限被截断。</desc>
+    <desc v-else>依据配置的借阅助手消息布局示意/节选（非真实 API 完整载荷）：检索结果绑定到节点 Context 字段，经提示模板引用写入系统消息，与历史消息分组和用户输入共同组成实际上下文。</desc>
     <defs>
       <marker :id="tip" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="11" refX="10.5" refY="5.5" orient="auto">
         <path d="M0 0.8L11.5 5.5L0 10.2Z" fill="#66758A"/>
@@ -65,11 +65,11 @@ const blueTip = 'p10-blue-' + useId()
       <rect x="756" y="304" width="408" height="38" rx="6" fill="var(--tint)" stroke="var(--blue)" stroke-width="1.5" stroke-dasharray="5 4"/>
       <text x="960" y="330" text-anchor="middle" class="accent heavy" style="font-size:19px">+ 模板引用的 Context 检索资料</text>
 
-      <!-- Role Block 2: history -->
-      <rect x="536" y="362" width="642" height="42" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.4"/>
-      <rect x="548" y="370" width="90" height="26" rx="6" fill="#F1F5F9"/>
-      <text x="593" y="388" text-anchor="middle" class="ctx-role">history</text>
-      <text x="652" y="390" style="font-size:19.5px">会话历史消息（assistant / user，按需带入）</text>
+      <!-- Message Group 2: history (group of prior messages, NOT a standalone standard API role) -->
+      <rect x="536" y="362" width="642" height="42" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.4" stroke-dasharray="5 3"/>
+      <rect x="548" y="370" width="90" height="26" rx="6" fill="#F8FAFC" stroke="#94A3B8" stroke-width="1.1" stroke-dasharray="3 2"/>
+      <text x="593" y="388" text-anchor="middle" class="hint heavy" style="font-size:15.5px">历史分组</text>
+      <text x="652" y="390" style="font-size:18.5px">过往 user / assistant 消息（分组示意，非独立标准角色）</text>
 
       <!-- Role Block 3: user -->
       <rect x="536" y="412" width="642" height="42" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.4"/>
@@ -98,30 +98,34 @@ const blueTip = 'p10-blue-' + useId()
       <text x="64" y="638" class="heavy" style="font-size:24.5px">
         区分容量上限、本轮实际送入消息与 Dify 节点配置槽，三者不可混为一谈。
       </text>
-      <text x="64" y="678" class="source" style="font-size:19px">
-        system / user / assistant / tool 为典型消息接口角色示例，不同供应商 API 规范存在差异。
+      <text x="64" y="678" class="source" style="font-size:18.5px">
+        system / user / assistant / tool 为常见消息角色示例（历史消息组非独立标准角色），不同供应商 API 规范存在差异。
       </text>
     </g>
 
     <!-- ==================== STEPS 1–3: LEFT RESOURCE POOL -> RIGHT CAPACITY CONTAINER ==================== -->
     <g v-else>
-      <text v-if="step < 3" x="64" y="174" class="heavy" style="font-size:24.5px">
-        案例验证一：多份可用纪要中，本轮请求仅送入会议记录 A。
+      <text v-if="step < 3" x="64" y="174" class="heavy" style="font-size:24px">
+        教学情景示意：假设存在补充记录 B，本轮请求仅选入会议记录 A。
       </text>
-      <text v-else x="64" y="174" class="heavy" style="font-size:24.5px">
-        案例验证二：节点 Context 须经提示模板引用，方写入本轮消息。
+      <text v-else x="64" y="174" class="heavy" style="font-size:24px">
+        配置示意节选：借阅助手节点 Context 经提示模板引用写入现有消息。
       </text>
 
       <!-- Shared Left Available Resource Pool Frame -->
       <rect x="64" y="204" width="382" height="382" rx="12" fill="#F8FAFC" stroke="#94A3B8" stroke-width="1.6" stroke-dasharray="6 4"/>
-      <text x="84" y="236" class="hint heavy" style="font-size:20px">
-        {{ step < 3 ? '左侧可用资源区（两份纪要）' : '借阅助手可用资源与配置槽' }}
+      <text x="84" y="236" class="hint heavy" style="font-size:19.5px">
+        {{ step < 3 ? '左侧可用资源区（教学情景示意）' : '借阅助手可用资源与配置槽' }}
       </text>
 
       <!-- Shared Right Context Window Capacity Container -->
       <rect x="520" y="204" width="696" height="382" rx="12" fill="#FFFFFF" stroke="#66758A" stroke-width="2.2"/>
-      <text x="542" y="236" class="heavy" style="font-size:20px">Context Window · 本轮实际上下文</text>
-      <text x="1196" y="236" text-anchor="end" class="source" style="font-size:18px">容量比例仅为示意</text>
+      <text x="542" y="236" class="heavy" style="font-size:19.5px">
+        {{ step < 3 ? 'Context Window · 本轮实际上下文' : 'Context Window · 消息布局示意（节选）' }}
+      </text>
+      <text x="1196" y="236" text-anchor="end" class="source" style="font-size:17.5px">
+        {{ step < 3 ? '容量比例仅为示意' : '依据配置示意 · 非完整 API 载荷' }}
+      </text>
 
       <!-- Shared Bottom Output Reservation Band -->
       <path d="M522 514H1214V574Q1214 584 1204 584H532Q522 584 522 574Z" fill="var(--tint)"/>
@@ -142,15 +146,15 @@ const blueTip = 'p10-blue-' + useId()
         <rect v-if="step === 2" x="104" y="352" width="128" height="28" rx="14" fill="#FFFFFF" stroke="var(--blue)" stroke-width="1.3"/>
         <text v-if="step === 2" x="168" y="372" text-anchor="middle" class="accent heavy" style="font-size:17px">✓ 本轮已送入</text>
 
-        <!-- Resource Card B (Left OUTSIDE Context Window) -->
+        <!-- Resource Card B (Counterfactual hypothetical record, NOT sent in this turn — NOT capacity truncation) -->
         <rect x="84" y="422" width="342" height="142" rx="10" fill="#FFFFFF"
               :stroke="step === 2 ? '#94A3B8' : '#66758A'" stroke-width="1.6"
               :stroke-dasharray="step === 2 ? '6 5' : 'none'"/>
-        <text x="104" y="458" class="heavy" :class="{ hint: step === 2 }" style="font-size:23px">补充记录 B</text>
+        <text x="104" y="458" class="heavy" :class="{ hint: step === 2 }" style="font-size:21.5px">假设补充记录 B（反事实）</text>
         <text x="104" y="498" style="font-size:21px" :class="{ hint: step === 2 }">小周确认周五前完成。</text>
         <g v-if="step === 2">
-          <rect x="104" y="518" width="218" height="30" rx="15" fill="#F1F5F9" stroke="#94A3B8" stroke-width="1.2"/>
-          <text x="213" y="539" text-anchor="middle" class="hint heavy" style="font-size:17.5px">× 本轮未送入（窗口外）</text>
+          <rect x="104" y="518" width="272" height="30" rx="15" fill="#F1F5F9" stroke="#94A3B8" stroke-width="1.2"/>
+          <text x="240" y="539" text-anchor="middle" class="hint heavy" style="font-size:16.5px">× 未选入本轮消息（非容量截断）</text>
         </g>
 
         <!-- Connection arrow: Card A -> User Message inside Context Window -->
@@ -178,14 +182,14 @@ const blueTip = 'p10-blue-' + useId()
         <text x="560" y="462" style="font-size:23.5px" :class="{ 'accent heavy': step === 2 }">小周检查设备，时间还没定。</text>
 
         <!-- Bottom conclusion -->
-        <text v-if="step === 1" x="64" y="642" class="hint heavy" style="font-size:24px">
-          记录 B 已补充日期；本轮推理仅可依据右侧实际送入的消息集合。
+        <text v-if="step === 1" x="64" y="642" class="hint heavy" style="font-size:23.5px">
+          假设记录 B 已补充日期；本轮推理仅可依据右侧实际送入的消息集合。
         </text>
-        <text v-else x="64" y="642" class="accent heavy" style="font-size:25px">
-          记录 B 未进入本轮实际上下文，小周期限仍须输出“未明确”。
+        <text v-else x="64" y="642" class="accent heavy" style="font-size:24.5px">
+          假设记录 B 未选入本轮实际上下文，小周期限仍须输出“未明确”。
         </text>
-        <text x="64" y="680" class="source" style="font-size:19px">
-          资料“可用”不等于“本轮已送入”；模型无法凭空读取留在上下文窗口之外的补充文档。
+        <text x="64" y="680" class="source" style="font-size:18.5px">
+          教学情景示意（非独立实测）：记录 B 系本轮未选入，不等同于因窗口容量超限被截断。
         </text>
       </g>
 
@@ -216,11 +220,11 @@ const blueTip = 'p10-blue-' + useId()
         <text x="578" y="335" class="accent" style="font-size:17px">提示模板引用 Context（合入系统消息）</text>
         <text x="578" y="359" class="accent heavy" style="font-size:20.5px">在“我的借阅”中选择“申请续借”。</text>
 
-        <!-- Right Message Block 2: history -->
-        <rect x="542" y="396" width="652" height="48" rx="8" fill="#F8FAFC" stroke="#CFD7E2" stroke-width="1.4"/>
-        <rect x="560" y="407" width="90" height="26" rx="6" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.1"/>
-        <text x="605" y="425" text-anchor="middle" class="ctx-role">history</text>
-        <text x="664" y="427" style="font-size:21px">普通图书，未到期且无人预约。</text>
+        <!-- Right Message Block 2: History message group (not standalone standard role) -->
+        <rect x="542" y="396" width="652" height="48" rx="8" fill="#F8FAFC" stroke="#CFD7E2" stroke-width="1.4" stroke-dasharray="5 3"/>
+        <rect x="560" y="407" width="90" height="26" rx="6" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1.1" stroke-dasharray="3 2"/>
+        <text x="605" y="425" text-anchor="middle" class="hint heavy" style="font-size:15.5px">历史分组</text>
+        <text x="664" y="427" style="font-size:18.5px">前轮消息（user/assistant）：普通图书，未到期且无人预约。</text>
 
         <!-- Right Message Block 3: user -->
         <rect x="542" y="454" width="652" height="48" rx="8" fill="#F8FAFC" stroke="#CFD7E2" stroke-width="1.4"/>
@@ -236,8 +240,8 @@ const blueTip = 'p10-blue-' + useId()
         <path d="M426 482H474Q482 482 482 474V430Q482 422 490 422H538" class="line" :marker-end="`url(#${tip})`"/>
 
         <!-- Bottom conclusion & literature boundary -->
-        <text x="64" y="638" class="heavy" style="font-size:24.5px">
-          节点 Context 经模板引用后合入系统消息，仍沿用既有消息角色。
+        <text x="64" y="638" class="heavy" style="font-size:23.5px">
+          节点 Context 经模板引用后合入现有消息，不新增标准角色（依据配置示意节选）。
         </text>
         <text x="64" y="678" class="source" style="font-size:19px">
           长上下文中的干扰信息与位置效应可能影响利用效果（文献一般提醒，独立于本机实测）。
