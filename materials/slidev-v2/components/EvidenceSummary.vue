@@ -6,102 +6,176 @@ const { $clicks: step } = useSlideContext()
 const tip = 'course-map-' + useId()
 
 const modules = [
-  ['模型与上下文', 'Token/概率 · Prompt 约束', '实际上下文与会话记忆', 520, 250],
-  ['知识检索（RAG）', '治理分段 · 向量/全文/重排', '库内与节点双层筛选', 748, 250],
-  ['外部工具接入', 'API / 插件 / MCP 职责分层', '参数解析与服务端鉴权', 520, 356],
-  ['执行决策方式', '确定性分支 / 分类预设出口', '动态反馈再选 Agent 与护栏', 748, 356],
+  {
+    title: '模型与上下文',
+    l1: 'Token 概率 · Prompt',
+    l2: '上下文与会话记忆',
+    art: '/art/p39-llm.png',
+    x: 104,
+  },
+  {
+    title: '知识检索 RAG',
+    l1: '治理分段 · 混合重排',
+    l2: '库内/节点双层筛选',
+    art: '/art/p39-rag.png',
+    x: 372,
+  },
+  {
+    title: '外部工具接入',
+    l1: 'API / 插件 / MCP',
+    l2: '参数解析与鉴权边界',
+    art: '/art/p39-tools.png',
+    x: 640,
+  },
+  {
+    title: '执行决策方式',
+    l1: '确定分支 · 分类路由',
+    l2: '动态反馈与 Agent',
+    art: '/art/p39-decision.png',
+    x: 908,
+  },
 ]
 
-const loopCols = [
-  ['单次运行追踪', '沿数据流定位最早失真环节；区分正常边界拦截与 401 等运行失败。', 64],
-  ['成组测试评价', '用正反与边界用例，在测试范围内核验检索覆盖、适用性与忠实性。', 456],
-  ['工程迭代交接', '先修上游再动下游；区分历史实测、复测与待验；跨环境重绑复测。', 848],
+const loopSteps = [
+  {
+    badge: '① 单次运行追踪',
+    l1: '沿数据流定位最早失真环节',
+    l2: '区分边界拦截与 401 等故障',
+    x: 112,
+    cx: 266,
+  },
+  {
+    badge: '② 成组测试评价',
+    l1: '正反与边界用例核验三维度',
+    l2: '限定在指定测试范围内评价',
+    x: 486,
+    cx: 640,
+  },
+  {
+    badge: '③ 工程迭代交接',
+    l1: '先修上游再按验证状态复测',
+    l2: '跨环境重绑资源与权限复核',
+    x: 860,
+    cx: 1014,
+  },
 ]
 </script>
 
 <template>
   <p class="scope">全课知识关系示意 · 非 Dify 内部架构</p>
-  <svg class="lesson-figure" viewBox="0 0 1280 720" role="img" aria-label="从业务请求经编排按需组合模型检索工具与决策，到可核验结果及追踪评价迭代闭环">
-    <title>全课 AI 应用开发知识体系关系图</title>
-    <desc>展示业务需求与权限边界、Dify 应用编排、按需组合的四类能力模块、可核验结果，以及运行追踪、成组评价与迭代闭环。</desc>
+  <svg class="lesson-figure" viewBox="0 0 1280 720" role="img" aria-label="横向主轴为业务需求与边界到 Dify 应用编排再到可核验结果，下方按需装配四类能力模块，底部以追踪评价交接形成反馈闭环">
+    <title>全课 AI 应用开发知识体系与工程闭环</title>
+    <desc>课程知识关系示意（非 Dify 内部架构）：横向主轴呈现需求与边界、Dify 应用编排与可核验结果；主轴下方以辐射虚线按需装配模型、RAG、工具与决策四类非串联能力；底部反馈闭环将结果核验回传至设计与编排。</desc>
     <defs>
-      <marker v-for="(fill, i) in ['var(--line)', 'var(--blue)']" :id="tip + i" :key="i" markerUnits="userSpaceOnUse"
-              markerWidth="12" markerHeight="11" refX="11" refY="5.5" orient="auto">
-        <path d="M0 0L12 5.5L0 11Z" :fill="fill"/>
+      <marker v-for="(fill, i) in ['#141923', '#66758A', '#0033FF']" :id="tip + i" :key="i" markerUnits="userSpaceOnUse"
+              markerWidth="11" markerHeight="10" refX="10" refY="5" orient="auto">
+        <path d="M0 0.8L11 5L0 9.2Z" :fill="fill"/>
       </marker>
     </defs>
 
-    <text x="64" y="178" class="heavy" style="font-size:25px">
-      {{ step === 0 ? '从业务目标与权限出发，经应用编排按需组合四类能力，产出可核验结果。' : '以结果核验、运行追踪与成组评价形成持续迭代闭环。' }}
+    <!-- Lead statement -->
+    <text x="64" y="176" class="heavy" style="font-size:24px">
+      {{ step === 0 ? '从业务目标与权限出发，经应用编排按需装配四类能力，产出可核验结果。' : '以结果核验、运行追踪与成组评价形成回传设计与编排的持续迭代闭环。' }}
     </text>
 
-    <!-- 1. Business Request & Scope -->
-    <rect x="64" y="238" width="178" height="202" rx="6" fill="var(--paper)" stroke="var(--line)" stroke-width="2"/>
-    <text x="80" y="272" class="heavy" style="font-size:21px">1 · 需求与边界</text>
-    <text x="80" y="306" class="hint" style="font-size:17px">明确交付承诺</text>
-    <text x="80" y="338" style="font-size:17px">规则说明 vs 执行</text>
-    <text x="80" y="370" style="font-size:17px">数据来源与权限</text>
-    <text x="80" y="402" style="font-size:17px">先写正反验收例</text>
-
-    <path d="M242 339H269" class="line" :marker-end="`url(#${tip}0)`"/>
-
-    <!-- 2. Dify Orchestration & State -->
-    <rect x="272" y="238" width="194" height="202" rx="6" fill="var(--tint)" stroke="var(--blue)" stroke-width="2"/>
-    <text x="288" y="272" class="heavy accent" style="font-size:21px">2 · 编排与治理</text>
-    <text x="288" y="306" class="hint" style="font-size:17px">Dify 平台职责</text>
-    <text x="288" y="338" style="font-size:17px">Workflow / Chatflow</text>
-    <text x="288" y="370" style="font-size:17px">控制流与变量数据流</text>
-    <text x="288" y="402" style="font-size:17px">资源绑定 / 预览发布</text>
-
-    <path d="M466 339H504" class="line" stroke-dasharray="6 5" :marker-end="`url(#${tip}0)`"/>
-
-    <!-- 3. Composable Capabilities (Non-serial 2x2 container) -->
-    <rect x="506" y="212" width="474" height="252" rx="8" fill="none" stroke="var(--line)" stroke-width="1.5" stroke-dasharray="7 5"/>
-    <text x="743" y="236" text-anchor="middle" class="hint" style="font-size:17px">按需组合的能力模块（非必经串联流程）</text>
-
-    <g v-for="([title, l1, l2, x, y]) in modules" :key="title">
-      <rect :x="x" :y="y" width="218" height="92" rx="5" fill="var(--paper)" stroke="var(--line)" stroke-width="1.6"/>
-      <text :x="x + 12" :y="y + 28" class="heavy" style="font-size:19px">{{ title }}</text>
-      <text :x="x + 12" :y="y + 55" class="hint" style="font-size:15px">{{ l1 }}</text>
-      <text :x="x + 12" :y="y + 78" class="hint" style="font-size:15px">{{ l2 }}</text>
+    <!-- ==================== TIER 1: PRIMARY HORIZONTAL SPINE ==================== -->
+    <!-- Spine 1: Requirements & Scope (w=312, symmetric with Spine 3 around cx=640) -->
+    <g>
+      <rect x="64" y="202" width="312" height="122" rx="10" fill="var(--paper)" stroke="#B8C4D4" stroke-width="1.6"/>
+      <rect x="64" y="216" width="4.5" height="94" rx="2.25" fill="#141923"/>
+      <image href="/art/p39-scope.png" x="80" y="218" width="76" height="88" preserveAspectRatio="xMidYMid meet"/>
+      <text x="168" y="239" class="heavy" style="font-size:21px">需求与边界</text>
+      <text x="168" y="271" class="hint" style="font-size:17px">交付承诺 · 数据权限</text>
+      <text x="168" y="299" class="hint" style="font-size:17px">先写正反验收用例</text>
     </g>
 
-    <path d="M980 339H1008" class="line" stroke-dasharray="6 5" :marker-end="`url(#${tip}0)`"/>
+    <!-- Spine Arrow 1 -> 2 -->
+    <path d="M380 263H418" stroke="#141923" stroke-width="2.6" fill="none" :marker-end="`url(#${tip}0)`"/>
 
-    <!-- 4. Verifiable Outcomes -->
-    <rect x="1012" y="238" width="204" height="202" rx="6" :fill="step === 1 ? 'var(--tint)' : 'var(--paper)'"
-          :stroke="step === 1 ? 'var(--blue)' : 'var(--line)'" stroke-width="2"/>
-    <text x="1028" y="272" class="heavy" :class="{ accent: step === 1 }" style="font-size:21px">3 · 可核验结果</text>
-    <text x="1028" y="308" style="font-size:17px"><tspan class="heavy">规则说明</tspan>　查原文条件</text>
-    <text x="1028" y="344" style="font-size:17px"><tspan class="heavy">实时查询</tspan>　核指定时点</text>
-    <text x="1028" y="380" style="font-size:17px"><tspan class="heavy">业务写入</tspan>　确认＋回执</text>
-    <text x="1028" y="416" class="hint" style="font-size:16px">说明入口 ≠ 业务办成</text>
+    <!-- Spine 2: Dify Orchestration Hub (x=422..858, exact center cx=640) -->
+    <g>
+      <rect x="422" y="196" width="436" height="134" rx="12" fill="var(--tint)" stroke="var(--blue)" stroke-width="2.2"/>
+      <image href="/art/p39-orchestrate.png" x="438" y="217" width="128" height="90" preserveAspectRatio="xMidYMid meet"/>
+      <text x="580" y="236" class="heavy accent" style="font-size:22px">Dify 应用编排</text>
+      <text x="580" y="268" class="heavy" style="font-size:18px">Workflow / Chatflow</text>
+      <text x="580" y="298" class="hint" style="font-size:17px">控制流 · 变量数据流 · 资源治理</text>
+    </g>
 
-    <!-- Step 0: Composable minimum-necessary note -->
+    <!-- Spine Arrow 2 -> 3 -->
+    <path d="M862 263H900" stroke="#141923" stroke-width="2.6" fill="none" :marker-end="`url(#${tip}0)`"/>
+
+    <!-- Spine 3: Verifiable Outcomes (x=904..1216, w=312, symmetric with Spine 1) -->
+    <g>
+      <rect x="904" y="202" width="312" height="122" rx="10"
+            :fill="step === 1 ? 'var(--tint)' : 'var(--paper)'"
+            :stroke="step === 1 ? 'var(--blue)' : '#B8C4D4'"
+            :stroke-width="step === 1 ? 2.2 : 1.6"/>
+      <rect v-if="step === 0" x="1211.5" y="216" width="4.5" height="94" rx="2.25" fill="#141923"/>
+      <image href="/art/p39-evidence.png" x="914" y="220" width="70" height="84" preserveAspectRatio="xMidYMid meet"/>
+      <text x="994" y="233" class="heavy" :class="{ accent: step === 1 }" style="font-size:21px">可核验结果</text>
+      <text x="994" y="261" style="font-size:17px"><tspan class="heavy">规则说明</tspan>　查原文条件</text>
+      <text x="994" y="286" style="font-size:17px"><tspan class="heavy">实时查询</tspan>　核指定时点</text>
+      <text x="994" y="311" style="font-size:17px"><tspan class="heavy">业务写入</tspan>　确认＋回执</text>
+    </g>
+
+    <!-- ==================== RADIAL PLUG-IN BUS (CENTERED AT cx=640) ==================== -->
+    <g>
+      <path d="M640 330V364" stroke="#66758A" stroke-width="2" stroke-dasharray="5 4" fill="none"/>
+      <path d="M238 364H1042" stroke="#66758A" stroke-width="2" stroke-dasharray="5 4" fill="none"/>
+      <path v-for="cx in [238, 506, 774, 1042]" :key="cx" :d="`M${cx} 364V386`"
+            stroke="#66758A" stroke-width="2" stroke-dasharray="5 4" fill="none" :marker-end="`url(#${tip}1)`"/>
+      <rect x="482" y="350" width="316" height="26" rx="13" fill="var(--paper)" stroke="#CFD7E2" stroke-width="1.2"/>
+      <text x="640" y="368" text-anchor="middle" class="hint" style="font-size:15.5px; font-weight:600">
+        按需装配的能力模块（非必经串联）
+      </text>
+    </g>
+
+    <!-- ==================== TIER 2: COMPOSABLE CAPABILITY DOCK ==================== -->
+    <g>
+      <rect x="104" y="388" width="1072" height="110" rx="12" fill="#F8FAFC" stroke="#CFD7E2" stroke-width="1.4"/>
+      <line v-for="dx in [372, 640, 908]" :key="dx" :x1="dx" y1="402" :x2="dx" y2="484" stroke="#DCE3EE" stroke-width="1.4"/>
+
+      <g v-for="m in modules" :key="m.title">
+        <image :href="m.art" :x="m.x + 12" y="408" width="74" height="68" preserveAspectRatio="xMidYMid meet"/>
+        <text :x="m.x + 94" y="427" class="heavy" style="font-size:19px">{{ m.title }}</text>
+        <text :x="m.x + 94" y="455" class="hint" style="font-size:16px">{{ m.l1 }}</text>
+        <text :x="m.x + 94" y="479" class="hint" style="font-size:16px">{{ m.l2 }}</text>
+      </g>
+    </g>
+
+    <!-- ==================== TIER 3 (STEP 0): MINIMUM-NECESSARY PRINCIPLE ==================== -->
     <g v-if="step === 0">
-      <path d="M64 494H1216" class="fine"/>
-      <text x="64" y="542" style="font-size:23px">
+      <rect x="64" y="528" width="5" height="80" rx="2.5" fill="var(--blue)"/>
+      <text x="86" y="556" style="font-size:22px">
         <tspan class="heavy">最小必要组合：</tspan>短文档未必建 RAG，结构化查询未必用 LLM，固定工具调用未必选 Agent。
       </text>
-      <text x="64" y="592" class="hint" style="font-size:21px">
-        以借阅助手为例：指南支持“在哪里申请续借”（规则说明），但无权承诺“已替你续借成功”（需写权限与回执）。
+      <text x="86" y="596" class="hint" style="font-size:20px">
+        借阅助手示例：指南支持“在哪里申请续借”（规则说明），无权承诺“已替你续借成功”（需写权限与回执）。
       </text>
-      <text x="64" y="668" class="heavy" style="font-size:24px">以业务权限及验收要求确定最小必要技术组合。</text>
+      <text x="64" y="672" class="heavy" style="font-size:24px">以业务权限及验收要求确定最小必要技术组合。</text>
     </g>
 
-    <!-- Step 1: Closed-loop Tracing, Evaluation & Iteration -->
+    <!-- ==================== TIER 3 (STEP 1): ENGINEERING FEEDBACK CLOSED LOOP ==================== -->
     <g v-else>
-      <path d="M1114 440V492H153V443" class="emphasis" :marker-end="`url(#${tip}1)`"/>
-      <rect x="440" y="476" width="400" height="30" fill="var(--paper)"/>
-      <text x="640" y="497" text-anchor="middle" class="accent heavy" style="font-size:19px">4 · 运行追踪 · 成组评价 · 工程迭代闭环</text>
+      <!-- Continuous outer return path: Outcomes -> bottom feedback channel -> Scope & Orchestration -->
+      <path d="M1198 324V514Q1198 528 1184 528H96Q82 528 82 514V328"
+            stroke="var(--blue)" stroke-width="3" fill="none" :marker-end="`url(#${tip}2)`"/>
+      <!-- Secondary branch into Dify Orchestration (clear corridor at y=346, straight 11px vertical arrow tail) -->
+      <path d="M82 356Q82 346 92 346H448Q454 346 454 340V331"
+            stroke="var(--blue)" stroke-width="2.4" fill="none" :marker-end="`url(#${tip}2)`"/>
+      <!-- Subtle loop direction label near return entry -->
+      <rect x="118" y="333" width="164" height="24" rx="12" fill="var(--paper)"/>
+      <text x="200" y="350" text-anchor="middle" class="accent heavy" style="font-size:15.5px">反馈至设计与编排</text>
 
-      <g v-for="([title, desc, x]) in loopCols" :key="title" :transform="`translate(${x} 540)`">
-        <text class="heavy" style="font-size:21px">{{ title }}</text>
-        <text y="34" class="hint" style="font-size:18px">{{ desc.slice(0, 18) }}</text>
-        <text y="60" class="hint" style="font-size:18px">{{ desc.slice(18) }}</text>
+      <!-- Three milestone pills seated on the feedback rail + clean descriptions below -->
+      <g v-for="s in loopSteps" :key="s.badge">
+        <rect :x="s.cx - 88" y="513" width="176" height="30" rx="15" fill="var(--tint)" stroke="var(--blue)" stroke-width="1.6"/>
+        <text :x="s.cx" y="534" text-anchor="middle" class="accent heavy" style="font-size:17.5px">{{ s.badge }}</text>
+        <text :x="s.cx" y="577" text-anchor="middle" style="font-size:18px">{{ s.l1 }}</text>
+        <text :x="s.cx" y="605" text-anchor="middle" class="hint" style="font-size:17.5px">{{ s.l2 }}</text>
       </g>
 
-      <text x="64" y="668" class="heavy" style="font-size:24px">先定交付承诺与验收证据（规则查原文、写入核回执），再组合最小必要的技术能力。</text>
+      <text x="64" y="672" class="heavy" style="font-size:23.5px">先定交付承诺与验收证据（规则查原文、写入核回执），再组合最小必要的技术能力。</text>
     </g>
   </svg>
 </template>
