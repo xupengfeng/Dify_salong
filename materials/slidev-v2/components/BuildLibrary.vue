@@ -52,4 +52,5 @@ const { $clicks: step } = useSlideContext()
 .segments { margin: 18px auto 12px; }
 .contrast { display: grid; grid-template-columns: 1fr 1fr; gap: 36px; padding: 0 52px; font-size: 21px; line-height: 1.42; }
 .contrast b { color: var(--ink); }
+.salon .summary { font-size: 23.5px; }
 </style>

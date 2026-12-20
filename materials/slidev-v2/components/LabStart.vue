@@ -13,7 +13,7 @@ const { $clicks: step } = useSlideContext()
       <div>
         <p class="sub">工作室 · 本机已有编辑权限的工作区</p>
         <LabShot file="p04-studio.jpg" :width="552" :crop="[0,0,803,307]" alt="Dify 工作室中的创建入口及历史 Chatflow"/>
-        <p class="sub">工作区模型 · 已有配置（权限核验独立于普通成员账号）</p>
+        <p class="sub">工作区模型 · 本机已有配置，普通成员权限须另行核验</p>
         <LabShot file="models.jpg" :width="456" :crop="[18,10,568,224]" alt="DeepSeek Flash、BGE-M3 与 bge-reranker-v2-m3 的配置列表"/>
       </div>
       <dl v-if="step === 0" class="lab-list">
@@ -27,7 +27,7 @@ const { $clicks: step } = useSlideContext()
         </div>
         <div>
           <dt>前置连通核验</dt>
-          <dd>以实操账号逐项验证应用创建、知识库访问、模型推理及条款召回链路。</dd>
+          <dd>普通成员建应用/库、读共享 B 库、调模型及条款召回仍待实操账号逐项验证。</dd>
         </div>
       </dl>
       <dl v-else class="lab-list">

@@ -25,8 +25,8 @@ const v01Candidates = [
   <svg class="lesson-figure" viewBox="0 0 1280 720" role="img" aria-label="V01 最小四节点 Chatflow 原生画布、变量传递链与同次问答引用配对图">
     <title>最小 RAG 问答链配置与变量实证</title>
     <desc v-if="step === 0">首态呈现 V01 原生四节点三条连线画布（p29-graph.png），从空白 Chatflow 独立搭建并单绑 B 库，下方对齐四节点职责与核心变量交接。</desc>
-    <desc v-else-if="step === 1">第二态左置 p29-query.jpg 原图证明 sys.query 与检索输入逐字一致，右置精确变量传递链、两层检索参数与 runs.json 转录的 V01 三条候选分值。</desc>
-    <desc v-else>第三态将 V01 同次答复原图（p29-run.jpg）与展开引用原图（p29-clause.jpg）通过连线配对，区分库内片段位置 #3 与业务出处表一第 2 行，保留无账户读写与引用不自动证明正确的限定。</desc>
+    <desc v-else-if="step === 1">第二态左置 p29-query.jpg 原图证明 sys.query 与检索输入逐字一致，右置精确变量传递链、两层检索参数与 runs.json 的 V01 三条候选分数转录及内容摘要（台账核实原问与 3 段全文均送达回答模型）。</desc>
+    <desc v-else>第三态将 V01 同次答复原图（p29-run.jpg）与展开引用原图（p29-clause.jpg）通过连线配对，核验申请入口及三项条件与展开 #3 原文吻合，区分库内位置 #3 与业务出处表一第 2 行，注明答复中的日期核验指引依据第二节 #5（见前态台账，P33 另作双依据展开核验），不暗示 V01 已展开 #5 或完成账户操作。</desc>
     <defs>
       <marker :id="tipLine" markerWidth="10" markerHeight="9" refX="9" refY="4.5" markerUnits="userSpaceOnUse" orient="auto">
         <path d="M0 0.8L9.5 4.5L0 8.2Z" fill="#66758A"/>
@@ -131,7 +131,7 @@ const v01Candidates = [
 
       <rect x="950" y="246" width="246" height="62" rx="8" fill="#F8FAFC" stroke="var(--blue)" stroke-width="1.4"/>
       <text x="1073" y="273" text-anchor="middle" class="accent heavy p29-mono">知识检索.result</text>
-      <text x="1073" y="295" text-anchor="middle" class="hint" style="font-size:13.5px">实测返回 3 段全文（见下表）</text>
+      <text x="1073" y="295" text-anchor="middle" class="hint" style="font-size:13px">实测返回 3 段（下表为内容摘要）</text>
 
       <!-- Dual feeds into Answer LLM (original query + Context binding) -->
       <path d="M554 308V386H650" class="emphasis" :marker-end="`url(#${tipBlue})`"/>
@@ -145,7 +145,7 @@ const v01Candidates = [
       <!-- Row 2 of variable flow: Answer LLM -> Direct Reply -->
       <rect x="654" y="348" width="258" height="72" rx="8" fill="#FFFFFF" stroke="var(--blue)" stroke-width="1.8"/>
       <text x="783" y="374" text-anchor="middle" class="accent heavy" style="font-size:17px">回答 LLM（DeepSeek Flash）</text>
-      <text x="783" y="395" text-anchor="middle" class="hint" style="font-size:14px">原问 ✓ ＋ 3 段全文 ✓ 均送达</text>
+      <text x="783" y="395" text-anchor="middle" class="hint" style="font-size:13.5px">台账核实：原问与 3 段全文送达</text>
       <text x="783" y="413" text-anchor="middle" class="source" style="font-size:13.5px">生成答复并标明原文位置</text>
 
       <path d="M912 384H980" class="emphasis" :marker-end="`url(#${tipBlue})`"/>
@@ -156,22 +156,27 @@ const v01Candidates = [
       <text x="1090" y="378" text-anchor="middle" class="heavy" style="font-size:17px">直接回复</text>
       <text x="1090" y="400" text-anchor="middle" class="hint" style="font-size:13.5px">读 LLM.text · 开启引用归属</text>
 
-      <!-- V01 3 Candidates Ledger (verbatim from runs.json) -->
-      <rect x="490" y="436" width="706" height="174" rx="9" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.3"/>
-      <text x="506" y="460" class="heavy" style="font-size:15.5px">
-        V01 实测数据转录（runs.json）：知识检索返回 3 条候选（guide-clean.md）
+      <!-- V01 3 Candidates Ledger (score transcript & content summary from runs.json) -->
+      <rect x="490" y="432" width="706" height="182" rx="9" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.3"/>
+      <text x="506" y="453" class="heavy" style="font-size:14.5px">
+        V01 候选台账（runs.json 核实 3 段全文送达模型；下表为分数转录与内容摘要）
       </text>
-      <g v-for="(c, i) in v01Candidates" :key="c.pos" :transform="`translate(506 ${472 + i * 43})`">
-        <rect x="0" y="0" width="674" height="36" rx="6"
+      <text x="518" y="474" class="source heavy" style="font-size:12.5px">位置</text>
+      <text x="558" y="474" class="source heavy" style="font-size:12.5px">业务出处</text>
+      <text x="656" y="474" class="source heavy" style="font-size:12.5px">分数转录</text>
+      <text x="740" y="474" class="source heavy" style="font-size:12.5px">内容摘要（非完整载荷）</text>
+      <text x="1127" y="474" text-anchor="middle" class="source heavy" style="font-size:12.5px">适用核对</text>
+      <g v-for="(c, i) in v01Candidates" :key="c.pos" :transform="`translate(506 ${484 + i * 41})`">
+        <rect x="0" y="0" width="674" height="35" rx="6"
               :fill="c.ok ? 'var(--tint)' : '#FFFFFF'"
               :stroke="c.ok ? 'var(--blue)' : '#E2E8F0'" :stroke-width="c.ok ? 1.4 : 1.1"/>
-        <text x="12" y="24" class="heavy p29-mono" :class="{ accent: c.ok }">{{ c.pos }}</text>
-        <text x="52" y="24" class="heavy" :class="{ accent: c.ok }" style="font-size:15px">{{ c.ref }}</text>
-        <text x="150" y="24" class="heavy p29-num" :class="{ accent: c.ok }">{{ c.score }}</text>
-        <text x="234" y="24" style="font-size:14.5px">{{ c.summary }}</text>
-        <rect x="578" y="6" width="86" height="24" rx="12"
+        <text x="12" y="23" class="heavy p29-mono" :class="{ accent: c.ok }">{{ c.pos }}</text>
+        <text x="52" y="23" class="heavy" :class="{ accent: c.ok }" style="font-size:15px">{{ c.ref }}</text>
+        <text x="150" y="23" class="heavy p29-num" :class="{ accent: c.ok }">{{ c.score }}</text>
+        <text x="234" y="23" style="font-size:14.5px">{{ c.summary }}</text>
+        <rect x="578" y="5" width="86" height="24" rx="12"
               :fill="c.ok ? '#141923' : '#F1F5F9'" :stroke="c.ok ? '#141923' : '#CBD5E1'" stroke-width="1"/>
-        <text x="621" y="22" text-anchor="middle" class="heavy"
+        <text x="621" y="21" text-anchor="middle" class="heavy"
               :style="{ fontSize: '13.5px', fill: c.ok ? '#FFFFFF' : '#485568' }">{{ c.tag }}</text>
       </g>
     </g>
@@ -219,18 +224,21 @@ const v01Candidates = [
 
       <!-- Right Bottom: Identity Distinction & Evidence Boundary -->
       <rect x="616" y="458" width="600" height="166" rx="11" fill="var(--tint)" stroke="var(--blue)" stroke-width="1.5"/>
-      <text x="636" y="487" class="accent heavy" style="font-size:18px">
+      <text x="636" y="484" class="accent heavy" style="font-size:17.5px">
         甲 · 普通图书、未到期且无人预约 → “我的借阅”选“申请续借”
       </text>
-      <line x1="636" y1="500" x2="1196" y2="500" stroke="#CBD5E1" stroke-width="1.2"/>
-      <text x="636" y="527" style="font-size:16px">
-        • <tspan class="heavy">区分两套编号：</tspan><tspan class="accent heavy">#3</tspan> 为 B 库内片段位置，<tspan class="accent heavy">表一第 2 行</tspan> 为业务原文出处。
+      <line x1="636" y1="495" x2="1196" y2="495" stroke="#CBD5E1" stroke-width="1.2"/>
+      <text x="636" y="520" style="font-size:14.5px">
+        • <tspan class="heavy">编号与引用：</tspan><tspan class="accent heavy">#3</tspan> 为库内位置、<tspan class="accent heavy">表一第 2 行</tspan> 为业务出处（引用标签 ≠ 自动正确）。
       </text>
-      <text x="636" y="558" style="font-size:16px">
-        • <tspan class="heavy">区分引用与正确：</tspan>显示引用标签不自动证明回答正确，须展开核对条件与入口。
+      <text x="636" y="549" style="font-size:14.5px">
+        • <tspan class="heavy">核验范围：</tspan>展开 #3 核对申请入口与三项条件；答复另含日期核验指引，
       </text>
-      <text x="636" y="589" style="font-size:15.5px">
-        • <tspan class="heavy">权限边界：</tspan>仅依静态指南说明入口，无账户读写（#4 为已预约相反条款）。
+      <text x="652" y="572" class="hint" style="font-size:14px">
+        依据第二节 #5（见前态台账，V01 未展开 #5，P33 另作双依据展开核验）。
+      </text>
+      <text x="636" y="602" style="font-size:14.5px">
+        • <tspan class="heavy">权限边界：</tspan>仅依指南说明入口，无账户读写或操作完成（#4 为相反条款）。
       </text>
     </g>
 
@@ -238,11 +246,11 @@ const v01Candidates = [
     <text v-if="step === 0" x="64" y="660" class="heavy" style="font-size:21.5px">
       基于空白 Chatflow 独立搭建最小链（单绑 B 库），回答端同步接收原问与检索片段。
     </text>
-    <text v-else-if="step === 1" x="64" y="660" class="heavy" style="font-size:21.5px">
-      核实 V01 两层参数（库内 K=3、节点 K=4、阈值均关）及原问与 3 段全文均送达回答模型。
+    <text v-else-if="step === 1" x="64" y="660" class="heavy" style="font-size:21px">
+      核实 V01 两层参数（库内 K=3、节点 K=4、阈值均关）；台账确认原问与 3 段全文送达模型。
     </text>
-    <text v-else x="64" y="660" class="accent heavy" style="font-size:21.5px">
-      同次问答与展开原文逐项吻合；#3 指库内位置、表一第 2 行指业务出处，且无账户读写。
+    <text v-else x="64" y="660" class="accent heavy" style="font-size:20px">
+      申请入口及三项条件与展开 #3 原文吻合；日期核验指引据第二节 #5（P33 另作双依据核验），无账户读写。
     </text>
     <text x="64" y="692" class="source" style="font-size:15.5px">
       证据来源：本机 Dify 1.18.0 工作室预览 V01（p29-graph / query / run / clause.jpg 与 runs.json 脱敏记录）。

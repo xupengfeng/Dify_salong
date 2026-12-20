@@ -18,7 +18,7 @@ const configs = [
   <svg class="lesson-figure" viewBox="0 0 1280 720" role="img" aria-label="B 库两道原题在三种排序配置下的原始配置与召回截图、相反条款对照及目标排名矩阵">
     <title>检索排序策略对照实验</title>
     <desc v-if="step === 0">首态展示固定同一 B 库的三种排序配置与两道原题（n = 2），统一 Top K = 3、关闭分数阈值，并注明两题存在措辞差异。</desc>
-    <desc v-else-if="step === 1">第二态放大已预约题的模型重排实测截图（p17-rerank-reserved.jpg），将首位甲（无人预约）与第二位适用条款乙（已被预约）及对应原文转录逐项配对。</desc>
+    <desc v-else-if="step === 1">第二态放大已预约题的模型重排实测截图（p17-rerank-reserved.jpg），对照本次排序居首的相反条件条款甲与排第 2 的适用条款乙及对应原文转录，不对居首原因作未经验证的因果归因。</desc>
     <desc v-else>第三态呈现完整的两题三配置目标排名矩阵、Hit@1 = 1/2 与 Hit@3 = 2/2 指标口径及小样本边界，明确展示分不跨配置比较量纲。</desc>
     <defs>
       <marker :id="tipLine" markerWidth="10" markerHeight="9" refX="9" refY="4.5" markerUnits="userSpaceOnUse" orient="auto">
@@ -134,7 +134,7 @@ const configs = [
         普通图书 · <tspan style="fill:#B42318" class="heavy">未到期且无人预约</tspan> → 在“我的借阅”中选择“申请续借”。
       </text>
       <text x="578" y="352" class="hint" style="font-size:16.5px">
-        与题干“应到哪里续借”语义贴近而居首位，但业务条件与“已被预约”相反。
+        甲包含续借入口相关表述，本次排序居首，但预约条件与原问相反。
       </text>
 
       <!-- Right Bottom Card: Rank #2 乙 (applicable target) -->

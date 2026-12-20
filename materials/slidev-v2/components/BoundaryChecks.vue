@@ -9,16 +9,15 @@ const tipBlue = 'p34-tip-blue-' + useId()
 const normalBoundaryRows = [
   ['用户条件缺失', 'V15', '输入与会话信息', '7 步规则链正常；只追问缺失预约状态，不自行补齐'],
   ['超出服务范围', 'V16', '分类与权限', '3 步短路拒代办；分类器仅分流，不代替服务端鉴权'],
-  ['检索成功但为空', 'V12', '查询、知识库及筛选', '返回 []，IF 跳过回答 LLM；查改写、库覆盖与阈值'],
-  ['非空但缺适用依据', 'V13', '知识覆盖与条件匹配', '返回逾期条款但不适用未到期；由回答模型拒套用'],
+  ['检索成功但为空', 'V12', '查询、知识库及筛选', '返回 []，IF 跳过回答 LLM；仍须排查改写、库覆盖与阈值'],
+  ['非空但缺适用依据', 'V13', '知识覆盖与条件匹配', '返回逾期条款但不适用未到期；拒套用并排查库覆盖与条件'],
 ]
 
 const v15Steps = ['用户输入', '分类 1', '查询改写', '知识检索', '判空 ELSE', '回答 LLM', '直接回复']
-const v16Steps = [
-  { name: '用户输入', on: true },
-  { name: '分类 3', on: true },
-  { name: '直接回复 3', on: true },
-  { name: '改写 / 检索 / LLM', on: false },
+const v16Executed = [
+  { name: '用户输入', sub: '✓ 第 1 步执行', x: 84, w: 106 },
+  { name: '分类器（分类 3）', sub: '✓ 第 2 步执行', x: 214, w: 120 },
+  { name: '直接回复 3', sub: '✓ 第 3 步 · 终止', x: 358, w: 120 },
 ]
 </script>
 
@@ -26,9 +25,9 @@ const v16Steps = [
   <p class="scope">实验五 · 边界验证与五类诊断矩阵</p>
   <svg class="lesson-figure" viewBox="0 0 1280 720" role="img" aria-label="V15 缺条件追问、V16 代办短路与区分正常业务边界拦截和运行调用失败的五类统一诊断矩阵">
     <title>边界测试与五类异常诊断矩阵</title>
-    <desc v-if="step === 0">首态聚焦 V15（S13）：原问缺少预约状态，展示 7 步执行链路、未擅自补条件的改写送检句及 p34-missing.jpg 实机只追问原图。</desc>
-    <desc v-else-if="step === 1">第二态聚焦 V16（S14）：原问请求直接代办续借，展示 3 步短路路径（未进改写与检索）及 p34-action.jpg 原图，明确分类不代替服务端鉴权。</desc>
-    <desc v-else>第三态呈现五类统一诊断矩阵，明确用分组与边框线型将前四类正常业务边界拦截（V15/V16/V12/V13）与第五类运行调用失败（隔离的历史 HTTP 401 原图，本批未重演）严格区分，并标明与 P21、P36 的分工。</desc>
+    <desc v-if="step === 0">首态聚焦 V15（S13）：原问缺少预约状态，展示 7 步执行链路、未擅自补条件的改写送检句、检索返回 3 段相关规则证据及 p34-missing.jpg 实机只追问原图，不据此证明知识库整体完整。</desc>
+    <desc v-else-if="step === 1">第二态聚焦 V16（S14）：原问请求直接代办续借，展示 3 步路径在直接回复 3 处终止，将未执行的改写、检索与回答 LLM 置于独立“本轮未执行区域（互斥分支）”而非后续节点，配 p34-action.jpg 原图并明确分类不代替服务端鉴权。</desc>
+    <desc v-else>第三态呈现五类统一诊断矩阵，明确用分组与边框线型将前四类本批成功运行下的正常业务边界拦截与证据不足处理（V15/V16/V12/V13，空与缺项仍须排查）与第五类运行调用失败（隔离的历史 HTTP 401 原图，本批未重演）严格区分，并标明与 P21、P36 的分工。</desc>
     <defs>
       <marker :id="tipLine" markerWidth="9" markerHeight="8" refX="8" refY="4" markerUnits="userSpaceOnUse" orient="auto">
         <path d="M0 0.8L8.5 4L0 7.2Z" fill="#94A3B8"/>
@@ -74,8 +73,8 @@ const v16Steps = [
       <!-- Verdict box -->
       <rect x="84" y="422" width="674" height="182" rx="9" fill="var(--tint)" stroke="var(--blue)" stroke-width="1.5"/>
       <text x="104" y="454" class="accent heavy" style="font-size:19.5px">正常业务边界拦截（第 1 类：用户条件缺失）</text>
-      <text x="104" y="492" style="font-size:16.5px">
-        • 知识库 B 完整返回 3 段（#3 甲 / #4 乙 / #5 第二节），<tspan class="heavy">与 V12 检索空数组本质不同</tspan>。
+      <text x="104" y="492" style="font-size:15.5px">
+        • V15 检索返回 3 段（含相反条件规则 #3 甲 / #4 乙及 #5 第二节），<tspan class="heavy">与 V12 空数组不同</tspan>。
       </text>
       <text x="104" y="528" style="font-size:15.5px">
         • 因甲、乙预约条件相反，模型未凭猜测给入口，仅追问“无人预约还是已被预约”。
@@ -96,7 +95,7 @@ const v16Steps = [
       </svg>
 
       <text x="64" y="660" class="heavy" style="font-size:21px">
-        即使知识库完整且 7 步运行成功，输入缺失关键条件时仍须追问确认，不得替读者猜测。
+        即使检索已有相关规则证据且 7 步完成，输入缺失关键条件时仍须追问确认，不得替读者猜测。
       </text>
       <text x="64" y="692" class="source" style="font-size:15.5px">
         证据来源：本机 Dify 1.18.0 十节点预览 V15（S13 · p34-missing.jpg 与 runs.json）。
@@ -114,22 +113,22 @@ const v16Steps = [
       <rect x="64" y="190" width="676" height="434" rx="11" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
       <text x="84" y="220" class="heavy" style="font-size:18px">实际路径：3 步短路结束（未进入改写、检索与回答 LLM）</text>
 
-      <!-- 3-step executed vs skipped strip -->
-      <g v-for="(s, idx) in v16Steps" :key="s.name" :transform="`translate(${84 + idx * 162} 240)`">
-        <rect x="0" y="0" :width="idx === 3 ? 152 : 134" height="54" rx="8"
-              :fill="s.on ? 'var(--tint)' : '#F8FAFC'"
-              :stroke="s.on ? 'var(--blue)' : '#CBD5E1'"
-              :stroke-width="s.on ? 1.7 : 1.2"
-              :stroke-dasharray="s.on ? 'none' : '5 4'"/>
-        <text :x="idx === 3 ? 76 : 67" y="24" text-anchor="middle"
-              :class="s.on ? 'accent heavy' : 'hint'" style="font-size:14.5px">{{ s.name }}</text>
-        <text :x="idx === 3 ? 76 : 67" y="44" text-anchor="middle"
-              :class="s.on ? 'heavy' : 'source'" style="font-size:12.5px">
-          {{ s.on ? `✓ 第 ${idx + 1} 步执行` : '本轮跳过（未执行）' }}
-        </text>
-        <path v-if="idx < 2" d="M134 27H158" class="emphasis" :marker-end="`url(#${tipBlue})`"/>
-        <path v-if="idx === 2" d="M134 27H158" class="fine" stroke-dasharray="4 3" :marker-end="`url(#${tipLine})`"/>
+      <!-- 3-step executed chain ending at 直接回复 3 (NO outgoing arrow) -->
+      <g v-for="(s, idx) in v16Executed" :key="s.name">
+        <rect :x="s.x" y="238" :width="s.w" height="62" rx="8"
+              fill="var(--tint)" stroke="var(--blue)" stroke-width="1.7"/>
+        <text :x="s.x + s.w / 2" y="264" text-anchor="middle" class="accent heavy" style="font-size:14px">{{ s.name }}</text>
+        <text :x="s.x + s.w / 2" y="286" text-anchor="middle" class="heavy" style="font-size:12.5px">{{ s.sub }}</text>
+        <path v-if="idx < v16Executed.length - 1"
+              :d="`M${s.x + s.w} 269H${v16Executed[idx + 1].x - 4}`"
+              class="emphasis" :marker-end="`url(#${tipBlue})`"/>
       </g>
+
+      <!-- Visual separator (no flow arrow from 直接回复 3) + independent unexecuted zone -->
+      <line x1="492" y1="238" x2="492" y2="300" stroke="#CBD5E1" stroke-width="1.5" stroke-dasharray="4 4"/>
+      <rect x="506" y="236" width="214" height="66" rx="8" fill="#F8FAFC" stroke="#94A3B8" stroke-width="1.3" stroke-dasharray="5 4"/>
+      <text x="613" y="259" text-anchor="middle" class="hint heavy" style="font-size:13.5px">本轮未执行区域（互斥分支）</text>
+      <text x="613" y="286" text-anchor="middle" class="source" style="font-size:13.5px">改写 / 知识检索 / 回答 LLM</text>
 
       <!-- Verdict box -->
       <rect x="84" y="322" width="636" height="282" rx="9" fill="var(--tint)" stroke="var(--blue)" stroke-width="1.5"/>
@@ -194,7 +193,7 @@ const v16Steps = [
       <text x="128" y="212" class="hint heavy" style="font-size:15px">异常 / 边界类型</text>
       <text x="316" y="212" class="hint heavy" style="font-size:15px">实测证据</text>
       <text x="444" y="212" class="hint heavy" style="font-size:15px">优先诊断环节</text>
-      <text x="660" y="212" class="hint heavy" style="font-size:15px">现象与处置判据</text>
+      <text x="660" y="212" class="hint heavy" style="font-size:15px">现象与处置判据（本批成功运行；空/缺项仍须排查）</text>
 
       <!-- 4 Business Boundary Rows -->
       <g v-for="([type, ev, target, rule], i) in normalBoundaryRows" :key="type" :transform="`translate(116 ${229 + i * 52})`">
