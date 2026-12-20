@@ -23,6 +23,7 @@ const barOriginX = 780
 const scale = 300
 const ticks = [0, 0.5, 1.0]
 const rowY = i => 414 + i * 68
+const barRowY = i => 394 + i * 58
 </script>
 
 <template>
@@ -172,10 +173,11 @@ const rowY = i => 414 + i * 68
         <text x="696" y="392" style="font-size:18.5px">• 接收库内返回列表，按节点 Top K 与分数阈值筛选。</text>
         <text x="696" y="424" class="hint" style="font-size:17.5px">• 多库合并并启用重排时，才依配置触发二次重排。</text>
 
-        <rect x="676" y="462" width="518" height="122" rx="10" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1.4" stroke-dasharray="5 4"/>
-        <text x="696" y="498" class="heavy" style="font-size:19.5px">排查与观察边界（K04）</text>
-        <text x="696" y="532" class="hint" style="font-size:18px">• 召回测试面板仅用于独立调试，不进入运行链路。</text>
-        <text x="696" y="564" class="hint" style="font-size:18px">• 下游回答模型实际收到内容以应用检索节点输出为准。</text>
+        <rect x="676" y="454" width="518" height="142" rx="10" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1.4" stroke-dasharray="5 4"/>
+        <text x="696" y="486" class="heavy" style="font-size:19.5px">排查与观察边界（K04 · 逐项核验链）</text>
+        <text x="696" y="518" class="hint" style="font-size:17.5px">• 召回测试面板仅用于独立调试，不进入运行链路。</text>
+        <text x="696" y="549" style="font-size:17px" class="heavy">• 核验链：节点输出 → 变量绑定 → 模板引用 → 模型实际输入</text>
+        <text x="712" y="578" class="hint" style="font-size:16.5px">以节点输出核查候选，须继续核对绑定、引用与实际消息。</text>
       </g>
 
       <!-- STEPS 2–3: UNIFIED-SCALE BAR CHART FOR TOP K & SCORE THRESHOLD FILTERING -->
@@ -202,19 +204,19 @@ const rowY = i => 414 + i * 68
         </text>
 
         <!-- Shared 0.00 -> 1.00 numeric scale baseline & vertical grid ticks -->
-        <line :x1="barOriginX" y1="362" :x2="barOriginX" y2="552" stroke="#66758A" stroke-width="1.8"/>
-        <line :x1="barOriginX" y1="552" :x2="barOriginX + scale" y2="552" stroke="#66758A" stroke-width="1.6"/>
+        <line :x1="barOriginX" y1="358" :x2="barOriginX" y2="540" stroke="#66758A" stroke-width="1.8"/>
+        <line :x1="barOriginX" y1="540" :x2="barOriginX + scale" y2="540" stroke="#66758A" stroke-width="1.6"/>
         <g v-for="t in ticks" :key="t">
-          <line :x1="barOriginX + t * scale" y1="362" :x2="barOriginX + t * scale" y2="552"
+          <line :x1="barOriginX + t * scale" y1="358" :x2="barOriginX + t * scale" y2="540"
                 stroke="#E2E8F0" stroke-width="1.2" :stroke-dasharray="t === 0 ? 'none' : '4 4'"/>
-          <text :x="barOriginX + t * scale" y="572" text-anchor="middle" class="rank-tick">{{ t.toFixed(1) }}</text>
+          <text :x="barOriginX + t * scale" y="560" text-anchor="middle" class="rank-tick">{{ t.toFixed(1) }}</text>
         </g>
 
         <!-- Candidate horizontal bars (strictly proportional to score; dark ink = retained, light gray = filtered out; NEVER blue for high score) -->
-        <g v-for="(id, i) in ranked" :key="'bar-' + id" :transform="`translate(0 ${rowY(i)})`">
+        <g v-for="(id, i) in ranked" :key="'bar-' + id" :transform="`translate(0 ${barRowY(i)})`">
           <!-- Candidate label + applicable badge -->
           <text x="676" y="5" class="heavy" style="font-size:23px">{{ id }}</text>
-          <text x="712" y="4" class="source" style="font-size:15.5px">{{ id === '乙' ? '适用' : '' }}</text>
+          <text x="712" y="4" class="source" style="font-size:16px">{{ id === '乙' ? '适用' : '' }}</text>
 
           <!-- Score bar -->
           <rect :x="barOriginX" y="-17" :width="scale * scores[id]" height="24" rx="4"
@@ -224,7 +226,7 @@ const rowY = i => 414 + i * 68
                 :stroke-dasharray="step === 3 && id === '乙' ? '5 3' : 'none'"/>
           <!-- Direct score value left-aligned inside bar so decimals stay aligned and clear of the 0.85 threshold line -->
           <text :x="barOriginX + 10" y="1" text-anchor="start"
-                :style="{ fontSize: '15px', fill: output.includes(id) ? '#FFFFFF' : '#485568' }" class="heavy">
+                :style="{ fontSize: '15.5px', fill: output.includes(id) ? '#FFFFFF' : '#485568' }" class="heavy">
             {{ scores[id].toFixed(2) }}
           </text>
 
@@ -237,25 +239,27 @@ const rowY = i => 414 + i * 68
 
         <!-- Step 2: Horizontal Top K = 2 cutoff guide between row 2 (乙) and row 3 (丙) -->
         <g v-if="step === 2">
-          <line x1="676" y1="518" x2="1194" y2="518" stroke="var(--blue)" stroke-width="2" stroke-dasharray="6 5"/>
-          <rect x="946" y="505" width="128" height="24" rx="12" fill="var(--tint)" stroke="var(--blue)" stroke-width="1.2"/>
-          <text x="1010" y="522" text-anchor="middle" class="accent heavy" style="font-size:14.5px">Top K = 2 截断</text>
+          <line x1="676" y1="477" x2="1194" y2="477" stroke="var(--blue)" stroke-width="2" stroke-dasharray="6 5"/>
+          <rect x="944" y="464" width="132" height="26" rx="13" fill="var(--tint)" stroke="var(--blue)" stroke-width="1.2"/>
+          <text x="1010" y="482" text-anchor="middle" class="accent heavy" style="font-size:15px">Top K = 2 截断</text>
         </g>
 
         <!-- Step 3: Exact vertical threshold line at 0.85 on the shared 0–1 scale -->
         <g v-if="threshold !== null">
-          <line :x1="barOriginX + scale * threshold" y1="358" :x2="barOriginX + scale * threshold" y2="554"
+          <line :x1="barOriginX + scale * threshold" y1="356" :x2="barOriginX + scale * threshold" y2="542"
                 stroke="var(--blue)" stroke-width="2.6" stroke-dasharray="6 5"/>
-          <text :x="barOriginX + scale * threshold" y="572" text-anchor="middle" class="accent heavy" style="font-size:15px">
+          <text :x="barOriginX + scale * threshold" y="560" text-anchor="middle" class="accent heavy" style="font-size:15.5px">
             0.85
           </text>
         </g>
 
-        <!-- Node output summary bar -->
-        <rect x="676" y="580" width="518" height="26" rx="6" :fill="step === 3 ? 'var(--tint)' : '#F8FAFC'"/>
-        <text x="690" y="599" class="heavy" :class="{ accent: step === 3 }" style="font-size:17.5px">
-          节点输出 {{ output.length }} 条：{{ output.join('、') }}
-          <tspan v-if="step === 3" style="font-weight:400">（仅余不适用于已预约读者的甲）</tspan>
+        <!-- Node output summary bar (G3-R04 explicit boundary between node output and actual LLM input) -->
+        <rect x="676" y="574" width="518" height="30" rx="6" :fill="step === 3 ? 'var(--tint)' : '#F8FAFC'"/>
+        <text v-if="step === 2" x="690" y="595" class="heavy" style="font-size:17.5px">
+          节点输出 {{ output.length }} 条：{{ output.join('、') }}（待经变量绑定与模板传入模型）
+        </text>
+        <text v-else x="690" y="595" class="accent heavy" style="font-size:16.5px">
+          节点仅输出甲；如按配置传入回答模型，候选依据只剩甲
         </text>
       </g>
     </g>
@@ -283,5 +287,5 @@ const rowY = i => 414 + i * 68
 
 <style scoped>
 .lecture .lesson-figure .rank-num { font: 700 22px var(--digits); font-variant-numeric: tabular-nums; }
-.lecture .lesson-figure .rank-tick { font: 600 14.5px var(--digits); font-variant-numeric: tabular-nums; fill: #586578; }
+.lecture .lesson-figure .rank-tick { font: 600 15.5px var(--digits); font-variant-numeric: tabular-nums; fill: #586578; }
 </style>

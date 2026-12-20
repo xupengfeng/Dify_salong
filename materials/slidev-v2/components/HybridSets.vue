@@ -103,7 +103,7 @@ const unionOutline = `M0 ${-h.toFixed(2)} A${radius} ${radius} 0 1 0 0 ${h.toFix
             </g>
           </g>
           <text y="170" class="hint heavy" style="font-size:17.5px">
-            两路合计返回 4 项 —— 其中“乙”在两路各出现一次，实际对应几段独立原文？
+            两路合计返回 4 项候选 —— 请先辨认重复项，判断实际对应几段独立原文？
           </text>
         </g>
 
@@ -152,13 +152,13 @@ const unionOutline = `M0 ${-h.toFixed(2)} A${radius} ${radius} 0 1 0 0 ${h.toFix
     <!-- ==================== BOTTOM CONCLUSION & T02 PERSISTENT QUALIFIER ==================== -->
     <g class="heavy" style="font-size:22.5px">
       <text v-if="step === 0" x="64" y="658">
-        两路共返回 4 项候选，对应 3 个不同片段；重复项按片段标识归并（暂不排序）。
+        两路合计返回 4 项候选（未排序、无分值）；请先判断其中实际对应几段独立原文。
       </text>
       <text v-else-if="step === 1" x="64" y="658" class="accent">
-        两路均命中乙（表一第 {{ rules.乙.row }} 行），归并保留一份；两路同中不保证名次或业务适用。
+        两路均命中乙（表一第 {{ rules.乙.row }} 行），按标识归并留一份（4 项实为 3 段）；同中不保名次或适用。
       </text>
       <text v-else x="64" y="658">
-        去重后形成 { 甲, 乙, 丙 } 候选集合送入后续排序与筛选；适用性仍须核对原文条件。
+        4 项去重合并为 3 个独立片段 { 甲, 乙, 丙 } 送入后续排序与筛选；适用性仍须核对原文条件。
       </text>
     </g>
     <text x="64" y="692" class="source" style="font-size:17.5px">

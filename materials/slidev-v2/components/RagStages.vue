@@ -136,86 +136,97 @@ const approaches = [
       <text x="1086" y="373" text-anchor="middle" class="source" style="font-size:15.5px">离线准备 / 在线执行时序边界</text>
 
       <!-- Online Runtime Container -->
-      <rect x="64" y="388" width="1152" height="238" rx="12" fill="#FFFFFF" stroke="#66758A" stroke-width="1.8"/>
-      <rect x="82" y="402" width="154" height="28" rx="14" fill="var(--tint)" stroke="var(--blue)" stroke-width="1.4"/>
-      <text x="159" y="422" text-anchor="middle" class="accent heavy" style="font-size:16.5px">提问后 · 在线问答</text>
-      <text x="250" y="422" class="hint" style="font-size:17.5px">每次提问只查询已有索引，不重建知识库</text>
+      <rect x="64" y="386" width="1152" height="240" rx="12" fill="#FFFFFF" stroke="#66758A" stroke-width="1.8"/>
+      <rect x="82" y="398" width="152" height="26" rx="13" fill="var(--tint)" stroke="var(--blue)" stroke-width="1.4"/>
+      <text x="158" y="417" text-anchor="middle" class="accent heavy" style="font-size:16px">提问后 · 在线问答</text>
+      <text x="244" y="417" class="hint" style="font-size:16.5px">每次提问只查询已有索引，不重建知识库</text>
 
       <!-- Station 1: User Original Question -->
-      <rect x="82" y="452" width="218" height="90" rx="10"
+      <rect x="82" y="460" width="212" height="86" rx="10"
             :fill="step === 2 ? 'var(--tint)' : '#F8FAFC'"
             :stroke="step === 2 ? 'var(--blue)' : '#66758A'"
             :stroke-width="step === 2 ? 2.2 : 1.6"/>
-      <text x="191" y="490" text-anchor="middle" class="heavy" :class="{ accent: step === 2 }" style="font-size:22px">读者原问</text>
-      <text x="191" y="522" text-anchor="middle" class="hint" style="font-size:16.5px">普通图书 · 未到期 · 已被预约</text>
+      <text x="188" y="496" text-anchor="middle" class="heavy" :class="{ accent: step === 2 }" style="font-size:21.5px">读者原问</text>
+      <text x="188" y="527" text-anchor="middle" class="hint" style="font-size:16px">普通图书 · 未到期 · 已被预约</text>
 
       <!-- Arrow: Question -> Retrieval -->
-      <path d="M300 492H382" :class="step === 1 ? 'emphasis' : 'line'" :marker-end="`url(#${step === 1 ? focus : arrow})`"/>
-      <text x="342" y="479" text-anchor="middle" :class="step === 1 ? 'accent heavy' : 'hint'" style="font-size:17.5px">检索句</text>
+      <path d="M294 503H378" :class="step === 1 ? 'emphasis' : 'line'" :marker-end="`url(#${step === 1 ? focus : arrow})`"/>
+      <text x="336" y="490" text-anchor="middle" :class="step === 1 ? 'accent heavy' : 'hint'" style="font-size:17px">检索句</text>
 
       <!-- Station 2: Retrieval -->
-      <rect x="386" y="452" width="164" height="90" rx="10"
+      <rect x="382" y="460" width="164" height="86" rx="10"
             :fill="step === 1 ? 'var(--tint)' : '#F8FAFC'"
             :stroke="step === 1 ? 'var(--blue)' : '#66758A'"
             :stroke-width="step === 1 ? 2.2 : 1.6"/>
-      <text x="468" y="490" text-anchor="middle" class="heavy" :class="{ accent: step === 1 }" style="font-size:22px">知识检索</text>
-      <text x="468" y="522" text-anchor="middle" class="hint" style="font-size:16.5px">召回与筛选候选</text>
+      <text x="464" y="496" text-anchor="middle" class="heavy" :class="{ accent: step === 1 }" style="font-size:21.5px">知识检索</text>
+      <text x="464" y="527" text-anchor="middle" class="hint" style="font-size:16px">召回与筛选候选</text>
 
-      <!-- Orthogonal Cross-Boundary Path: External Index -> Retrieval -->
-      <path d="M778 334V360Q778 368 770 368H476Q468 368 468 376V448"
+      <!-- G3-R01: Clean dual cross-boundary routes (Request solid UP + Return dashed DOWN) with ZERO text intersection -->
+      <!-- Track A: Request (solid) Retrieval -> External Index -->
+      <path d="M518 460V448Q518 440 526 440H686Q694 440 694 432V338"
             :class="step === 1 ? 'emphasis' : 'line'"
             :marker-end="`url(#${step === 1 ? focus : arrow})`"/>
-      <rect x="556" y="355" width="140" height="26" rx="13" fill="#FFFFFF"
+      <rect x="556" y="355" width="128" height="26" rx="13" fill="#FFFFFF"
             :stroke="step === 1 ? 'var(--blue)' : '#CBD5E1'" stroke-width="1.2"/>
-      <text x="626" y="373" text-anchor="middle" style="font-size:16px"
-            :class="step === 1 ? 'accent heavy' : 'hint'">查询已有索引</text>
+      <text x="620" y="373" text-anchor="middle" style="font-size:15.5px"
+            :class="step === 1 ? 'accent heavy' : 'hint'">↑ 查询已有索引</text>
 
-      <!-- Station 3: Answer Model (Actual Input Messages using P10 Context grammar) -->
-      <rect x="762" y="404" width="436" height="206" rx="12" fill="#F8FAFC" stroke="#66758A" stroke-width="1.8"/>
-      <image href="/art/p39-llm.png" x="778" y="412" width="42" height="36" preserveAspectRatio="xMidYMid meet"/>
-      <text x="828" y="438" class="heavy" style="font-size:20.5px">回答模型（实际输入消息）</text>
+      <!-- Track B: Return (dashed) External Index -> Retrieval -->
+      <path d="M732 334V462Q732 470 724 470H550"
+            stroke-dasharray="6 4"
+            :class="step === 1 ? 'emphasis' : 'line'"
+            :marker-end="`url(#${step === 1 ? focus : arrow})`"/>
+      <rect x="742" y="355" width="106" height="26" rx="13" fill="#FFFFFF"
+            :stroke="step === 1 ? 'var(--blue)' : '#CBD5E1'" stroke-width="1.2"/>
+      <text x="795" y="373" text-anchor="middle" style="font-size:15.5px"
+            :class="step === 1 ? 'accent heavy' : 'hint'">↓ 返回候选</text>
+
+      <!-- Station 3: Answer Model (Teaching Message Layout Diagram — G3-R01) -->
+      <rect x="772" y="402" width="426" height="208" rx="12" fill="#F8FAFC" stroke="#66758A" stroke-width="1.8"/>
+      <image href="/art/p39-llm.png" x="786" y="410" width="40" height="34" preserveAspectRatio="xMidYMid meet"/>
+      <text x="834" y="435" class="heavy" style="font-size:19.5px">回答模型（教学消息布局示意）</text>
 
       <!-- Inner Message 1: system + embedded dashed Context slot (consistent with P10) -->
-      <rect x="780" y="458" width="400" height="62" rx="8" fill="#FFFFFF"
+      <rect x="788" y="458" width="394" height="62" rx="8" fill="#FFFFFF"
             :stroke="step >= 1 ? 'var(--blue)' : '#66758A'" :stroke-width="step === 1 ? 2 : 1.5"/>
-      <rect x="790" y="475" width="76" height="28" rx="5" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1.1"/>
-      <text x="828" y="494" text-anchor="middle" class="rag-role">system</text>
-      <rect x="874" y="466" width="296" height="46" rx="6" fill="var(--tint)" stroke="var(--blue)" stroke-width="1.5" stroke-dasharray="5 4"/>
-      <text x="1022" y="495" text-anchor="middle" class="accent heavy" style="font-size:17px">+ Context 引用：乙（表一第 3 行）</text>
+      <rect x="798" y="475" width="74" height="28" rx="5" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1.1"/>
+      <text x="835" y="494" text-anchor="middle" class="rag-role">system</text>
+      <rect x="880" y="466" width="292" height="46" rx="6" fill="var(--tint)" stroke="var(--blue)" stroke-width="1.5" stroke-dasharray="5 4"/>
+      <text x="1026" y="495" text-anchor="middle" class="accent heavy" style="font-size:16.5px">+ Context 引用：乙（表一第 3 行）</text>
 
       <!-- Inner Message 2: user (original question business conditions) -->
-      <rect x="780" y="532" width="400" height="62" rx="8"
+      <rect x="788" y="532" width="394" height="62" rx="8"
             :fill="step === 2 ? 'var(--tint)' : '#FFFFFF'"
             :stroke="step === 2 ? 'var(--blue)' : '#CBD5E1'"
             :stroke-width="step === 2 ? 2.2 : 1.4"/>
-      <rect x="790" y="549" width="76" height="28" rx="5" fill="#FFFFFF"
+      <rect x="798" y="549" width="74" height="28" rx="5" fill="#FFFFFF"
             :stroke="step === 2 ? 'var(--blue)' : '#CBD5E1'" stroke-width="1.1"/>
-      <text x="828" y="568" text-anchor="middle" class="rag-role" :class="{ accent: step === 2 }">user</text>
-      <text x="878" y="569" style="font-size:17px" :class="step === 2 ? 'accent heavy' : 'hint'">
-        {{ step === 1 ? '待与原问业务条件汇合核对' : '原问：普通图书 · 未到期 · 已被预约' }}
+      <text x="835" y="568" text-anchor="middle" class="rag-role" :class="{ accent: step === 2 }">user</text>
+      <text x="884" y="569" style="font-size:16px" :class="step === 2 ? 'accent heavy' : 'hint'">
+        {{ step === 1 ? '分步揭示（实际调用一并含原问）' : '原问：普通图书 · 未到期 · 已被预约' }}
       </text>
 
-      <!-- Arrow: Retrieval -> system Context slot (rendered on top for crisp arrowhead) -->
-      <path d="M550 489H776" class="emphasis" :marker-end="`url(#${focus})`"/>
-      <text x="656" y="474" text-anchor="middle" class="accent heavy" style="font-size:17.5px">选入条款与出处</text>
-      <text x="656" y="512" text-anchor="middle" class="source" style="font-size:15.5px">经模板注入 Context 槽</text>
+      <!-- Arrow: Retrieval -> system Context slot -->
+      <path d="M546 510H784" class="emphasis" :marker-end="`url(#${focus})`"/>
+      <text x="658" y="498" text-anchor="middle" class="accent heavy" style="font-size:17px">选入条款与出处</text>
+      <text x="658" y="532" text-anchor="middle" class="source" style="font-size:15.5px">经模板注入 Context 槽</text>
 
       <!-- Step 2 Convergence Path: User Original Question -> user message -->
       <g v-if="step === 2">
-        <path d="M191 542V568Q191 576 199 576H776" class="emphasis" :marker-end="`url(#${focus})`"/>
-        <rect x="348" y="562" width="302" height="28" rx="14" fill="var(--tint)" stroke="var(--blue)" stroke-width="1.3"/>
-        <text x="499" y="582" text-anchor="middle" class="accent heavy" style="font-size:17.5px">原问携带业务条件 → 与条款汇合</text>
+        <path d="M188 546V570Q188 578 196 578H784" class="emphasis" :marker-end="`url(#${focus})`"/>
+        <rect x="348" y="564" width="302" height="28" rx="14" fill="var(--tint)" stroke="var(--blue)" stroke-width="1.3"/>
+        <text x="499" y="584" text-anchor="middle" class="accent heavy" style="font-size:17px">原问携带业务条件 → 与条款汇合</text>
       </g>
 
       <!-- Bottom Conclusion & Technical Scope Qualifier -->
       <text v-if="step === 1" x="64" y="660" class="heavy" style="font-size:22.5px">
-        检索召回外部候选并经模板注入回答消息；排错先查是否召回，再查模型是否收到。
+        检索查询已有索引并返回候选，经模板注入回答消息；排错先查是否召回，再查模型是否收到。
       </text>
       <text v-else x="64" y="660" class="accent heavy" style="font-size:22.5px">
         原问条件与规则在回答模型汇合：依据乙（表一第 {{ rules.乙.row }} 行），{{ rules.乙.action }}
       </text>
-      <text x="64" y="692" class="source" style="font-size:17.5px">
-        教学通用 RAG 路径示意（不代表全部 RAG 变体或 P24 实测节点）；Context 经模板注入现有消息，语法同 P10。
+      <text x="64" y="692" class="source" style="font-size:17px">
+        教学通用 RAG 路径与消息布局示意（实线请求、虚线返回；分步揭示不等于先发送缺原问消息）；Context 语法同 P10。
       </text>
     </g>
   </svg>

@@ -13,8 +13,8 @@ const rows = Object.values(rules).sort((a, b) => a.row - b.row)
 const rowY = rowNum => 232 + (rowNum - 1) * 49
 const stageBadges = [
   '状态 1/4 · 孤立取出第 3 行',
-  '状态 2/4 · 相邻重叠（Overlap）+1 行',
-  '状态 3/4 · 跨两行追溯指代源头',
+  '状态 2/4 · 相邻重叠（按行示意 · 非参数值）',
+  '状态 3/4 · 跨两行追溯指代源头（按行示意）',
   '状态 4/4 · 治理补全与分段转换（L1 清洗稿）',
 ]
 </script>
@@ -55,9 +55,10 @@ const stageBadges = [
       </g>
       <g v-else-if="step === 1">
         <path d="M150 284H138V377H150" stroke="var(--blue)" stroke-width="2.8" stroke-dasharray="6 4" fill="none"/>
-        <rect x="64" y="309" width="68" height="44" rx="6" fill="var(--tint)" stroke="var(--blue)" stroke-width="1.3"/>
-        <text x="98" y="328" text-anchor="middle" class="accent heavy" style="font-size:15px">Overlap</text>
-        <text x="98" y="346" text-anchor="middle" class="accent" style="font-size:14.5px">向上+1行</text>
+        <rect x="64" y="303" width="68" height="54" rx="6" fill="var(--tint)" stroke="var(--blue)" stroke-width="1.3"/>
+        <text x="98" y="321" text-anchor="middle" class="accent heavy" style="font-size:14.5px">Overlap</text>
+        <text x="98" y="337" text-anchor="middle" class="accent" style="font-size:13.5px">+1行类比</text>
+        <text x="98" y="352" text-anchor="middle" class="source" style="font-size:12.5px">非参数值</text>
       </g>
       <g v-else-if="step === 2">
         <path d="M150 235H138V377H150" stroke="var(--blue)" stroke-width="3" fill="none"/>
@@ -145,9 +146,9 @@ const stageBadges = [
       <text x="96" y="502" style="font-size:21.5px">
         分段边界直接决定单条检索结果所携带的上下文；单读第 3 行无法确认“普通图书”前提。
       </text>
-      <rect x="96" y="534" width="654" height="44" rx="8" fill="var(--tint)" stroke="var(--blue)" stroke-width="1.4"/>
-      <text x="116" y="563" class="accent heavy" style="font-size:20px">
-        检验：若仅向上设置相邻重叠（Overlap +1 行），能否补回服务对象？
+      <rect x="96" y="534" width="844" height="44" rx="8" fill="var(--tint)" stroke="var(--blue)" stroke-width="1.4"/>
+      <text x="116" y="563" class="accent heavy" style="font-size:19.5px">
+        检验：若仅向上设置相邻重叠（Overlap +1 行 · 按行示意，非参数值），能否补回服务对象？
       </text>
     </g>
 
@@ -155,8 +156,10 @@ const stageBadges = [
     <g v-else-if="step === 1">
       <rect x="64" y="406" width="1152" height="202" rx="12" fill="#FFFFFF" stroke="#CFD7E2" stroke-width="1.6"/>
 
-      <!-- Left visual: Chunk overlap window diagram -->
-      <text x="86" y="438" class="hint heavy" style="font-size:18.5px">相邻重叠（Overlap）窗口示意</text>
+      <!-- Left visual: Chunk overlap window diagram (G3-R02 explicit row-level analogy badge) -->
+      <text x="86" y="438" class="hint heavy" style="font-size:18.5px">相邻重叠（Overlap）窗口</text>
+      <rect x="314" y="418" width="208" height="26" rx="13" fill="var(--tint)" stroke="var(--blue)" stroke-width="1.2"/>
+      <text x="418" y="436" text-anchor="middle" class="accent heavy" style="font-size:15px">按行示意（非参数值）</text>
       <rect x="86" y="458" width="256" height="72" rx="8" fill="#F8FAFC" stroke="#66758A" stroke-width="1.6"/>
       <text x="176" y="491" text-anchor="middle" class="heavy" style="font-size:17.5px">前一段（含行 2）</text>
       <text x="176" y="516" text-anchor="middle" class="hint" style="font-size:15.5px">服务对象：同上</text>
@@ -253,8 +256,8 @@ const stageBadges = [
     </g>
 
     <!-- ==================== PERSISTENT BOTTOM TECHNICAL BOUNDARY FOOTER ==================== -->
-    <text v-if="step < 3" x="64" y="688" class="source" style="font-size:18px">
-      原文取自课堂虚构 L1 借阅指南（guide-original.md）；分段长度与重叠参数不自动保证语义完整。
+    <text v-if="step < 3" x="64" y="688" class="source" style="font-size:17px">
+      原文取自 L1 指南（guide-original.md）；“+1 行”为按行示意（非参数值），实际块长、重叠单位及分段规则按所用配置/版本核验。
     </text>
     <text v-else x="64" y="688" class="source" style="font-size:17.5px">
       改写片段取自现有 L1 清洗稿（guide-clean.md）；“分隔符优先划界”限定本课自定义分段，P27 中 A→A′ 同改清洗与分段不拆分归因。
