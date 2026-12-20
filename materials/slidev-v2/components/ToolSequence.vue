@@ -18,7 +18,7 @@ const lanes = [
   },
   {
     name: '应用运行环境',
-    sub: '解析时区 · 校验参数与权限',
+    sub: '时区标准化 · 校验参数与权限',
     art: '/art/p39-orchestrate.png',
     x: 644,
     w: 268,
@@ -42,7 +42,7 @@ const messages = [
     to: 0,
     dashed: false,
     y: 294,
-    text: '发送用户问题与工具能力描述（Schema 示意）',
+    text: '发送用户问题与工具能力描述（模型侧 Schema）',
     sub: '',
   },
   {
@@ -51,8 +51,8 @@ const messages = [
     to: 1,
     dashed: true,
     y: 344,
-    text: '返回工具调用请求（A301，明天 15:00–16:00）',
-    sub: '仅执行意图，日历服务尚未执行',
+    text: '返回语义调用请求（A301，明天 15:00–16:00）',
+    sub: '仅未校验执行意图，日历服务尚未执行',
   },
   {
     no: '③',
@@ -60,7 +60,7 @@ const messages = [
     to: 2,
     dashed: false,
     y: 406,
-    text: '解析“明天”与时区、校验参数与读权限后查询',
+    text: '按时区转具体日期、校验参数与读权限后查询',
     sub: '',
   },
   {
@@ -118,8 +118,8 @@ const layers = [
 
 const conclusions = [
   '四类概念按需组合而非四级串联；外部能力的实际执行由运行环境与业务服务端承担。',
-  '模型仅返回结构化调用意图，此时日历服务尚未被调用，不等同于业务已执行。',
-  '运行环境须按实际时区解析“明天”并校验参数与权限，服务端鉴权返回；出错则状态未知。',
+  '模型仅按模型侧契约返回未校验的语义调用意图，此时日历服务尚未被调用。',
+  '运行环境按实际时区将“明天”标准化为具体日期并校验参数与权限，服务端鉴权返回；出错则状态未知。',
   '工具结果回传模型后，模型方能据此生成说明占用状态的答复（仍属只读查询）。',
 ]
 
@@ -144,9 +144,9 @@ function isFocusedMsg(i) {
   <p class="scope">能力接入 · 设计示例（未接真实日历）</p>
   <svg class="lesson-figure" viewBox="0 0 1280 720" role="img" aria-label="工具能力描述契约与模型、应用运行环境、日历服务三参与方 Tool Calling 精确时序图">
     <title>外部能力接入与 Tool Calling 机制</title>
-    <desc v-if="step === 0">设计示例（未接真实日历）：左侧展示查询会议室空闲的工具能力描述与固定工具节点直连边界，右侧区分 API、Plugin、MCP 与 Tool Calling 四类按需组合职责（K05）。</desc>
-    <desc v-else-if="step === 1">三方时序第一段：运行环境发送问题与能力描述给模型，模型返回结构化调用请求（仅执行意图），此时日历服务尚未被调用。</desc>
-    <desc v-else-if="step === 2">三方时序第二段：运行环境解析日期时区并校验参数与读权限后请求日历服务，服务端鉴权并返回已占用（调用失败则状态未知）。</desc>
+    <desc v-if="step === 0">设计示例（未接真实日历）：左侧展示查询会议室空闲的模型侧输入契约（含可相对日期表达及运行环境标准化说明）与固定工具节点直连边界，右侧区分 API、Plugin、MCP 与 Tool Calling 四类按需组合职责（K05）。</desc>
+    <desc v-else-if="step === 1">三方时序第一段：运行环境发送问题与模型侧能力描述给模型，模型返回未校验的语义调用请求（仅执行意图），此时日历服务尚未被调用。</desc>
+    <desc v-else-if="step === 2">三方时序第二段：运行环境按实际时区将相对日期标准化为具体日期、校验参数与读权限后再请求日历服务，服务端鉴权并返回已占用（调用失败则状态未知）。</desc>
     <desc v-else-if="step === 3">三方时序第三段：运行环境将结构化工具结果回传模型，模型据此答复 A301 该时段已被占用。</desc>
     <desc v-else>全链路闭环：区分只读工具返回、模型文本答复与受控业务写入成功（写入另须本人确认、写授权与服务端可信回执）。</desc>
     <defs>
@@ -190,23 +190,26 @@ function isFocusedMsg(i) {
       <line x1="82" y1="254" x2="562" y2="254" stroke="#E2E8F0" stroke-width="1.4"/>
 
       <!-- Tool anchor card -->
-      <rect x="82" y="268" width="480" height="62" rx="9" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.4"/>
-      <image href="/art/p39-tools.png" x="96" y="278" width="46" height="42" preserveAspectRatio="xMidYMid meet"/>
-      <text x="156" y="297" class="accent heavy" style="font-size:21.5px">查询会议室空闲状态</text>
-      <text x="156" y="320" class="hint" style="font-size:16px">能力类型：外部只读查询（不含写入权限）</text>
+      <rect x="82" y="264" width="480" height="58" rx="9" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.4"/>
+      <image href="/art/p39-tools.png" x="96" y="272" width="46" height="42" preserveAspectRatio="xMidYMid meet"/>
+      <text x="156" y="291" class="accent heavy" style="font-size:21px">查询会议室空闲状态</text>
+      <text x="156" y="313" class="hint" style="font-size:15.5px">能力类型：外部只读查询（不含写入权限）</text>
 
-      <!-- Input parameters Schema -->
-      <text x="84" y="362" class="hint heavy" style="font-size:17.5px">输入参数（Schema 示意）</text>
-      <rect x="82" y="374" width="480" height="58" rx="8" fill="#FFFFFF" stroke="#CFD7E2" stroke-width="1.3"/>
-      <rect x="96" y="388" width="104" height="30" rx="6" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1.1"/>
-      <text x="148" y="408" text-anchor="middle" class="heavy" style="font-size:16.5px">房间编号</text>
-      <rect x="212" y="388" width="184" height="30" rx="6" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1.1"/>
-      <text x="304" y="408" text-anchor="middle" class="heavy" style="font-size:16.5px">具体日期（按时区）</text>
-      <rect x="408" y="388" width="140" height="30" rx="6" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1.1"/>
-      <text x="478" y="408" text-anchor="middle" class="heavy" style="font-size:16.5px">起止时段</text>
+      <!-- Input parameters Schema (distinguishing model-side semantic contract vs runtime-standardized server params) -->
+      <text x="84" y="348" class="hint heavy" style="font-size:17px">输入参数（模型侧 Schema 示意）</text>
+      <rect x="82" y="358" width="480" height="82" rx="8" fill="#FFFFFF" stroke="#CFD7E2" stroke-width="1.3"/>
+      <rect x="96" y="370" width="100" height="30" rx="6" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1.1"/>
+      <text x="146" y="390" text-anchor="middle" class="heavy" style="font-size:16px">房间编号</text>
+      <rect x="208" y="370" width="194" height="30" rx="6" fill="var(--tint)" stroke="var(--blue)" stroke-width="1.1"/>
+      <text x="305" y="390" text-anchor="middle" class="accent heavy" style="font-size:16px">日期表达（可相对）</text>
+      <rect x="414" y="370" width="134" height="30" rx="6" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1.1"/>
+      <text x="481" y="390" text-anchor="middle" class="heavy" style="font-size:16px">起止时段</text>
+      <text x="96" y="426" class="source" style="font-size:14.5px">
+        运行环境按时区将相对日期标准化为具体日期并校验后，再发往服务端
+      </text>
 
       <!-- Return value Schema -->
-      <text x="84" y="464" class="hint heavy" style="font-size:17.5px">返回结果（示意）</text>
+      <text x="84" y="466" class="hint heavy" style="font-size:17px">返回结果（示意）</text>
       <rect x="82" y="476" width="480" height="46" rx="8" fill="#FFFFFF" stroke="#CFD7E2" stroke-width="1.3"/>
       <text x="98" y="505" style="font-size:18.5px">
         <tspan class="heavy">占用状态</tspan><tspan class="hint">（如“已占用”）</tspan><tspan class="heavy"> 或 调用错误 / 未知</tspan>

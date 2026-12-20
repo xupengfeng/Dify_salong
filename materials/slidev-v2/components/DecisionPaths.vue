@@ -27,7 +27,7 @@ const conclusions = [
   <svg class="lesson-figure" viewBox="0 0 1280 720" role="img" aria-label="预设编排决策树与 Agent 受控反馈闭环的并列对比及四类停止移交条件">
     <title>预设编排与 Agent 动态决策机制</title>
     <desc v-if="step === 0">设计示例（未接真实日历或实测 Agent）：共同目标为 A301 已占用后同段另找 6 人间，左右以同等视觉权重并置预设路径与受控动态决策。</desc>
-    <desc v-else-if="step === 1">展开左侧 Workflow 预设决策树：确定性规则或模型分类在既定出口路由，固定查询 B302 并按空闲或已占用走互斥出口。</desc>
+    <desc v-else-if="step === 1">展开左侧 Workflow 预设决策树：确定性规则或模型分类在既定出口路由，固定查询 B302；查询成功且状态有效时按空闲或已占用走互斥出口，调用失败或无有效状态则走异常出口告知未知并按预设异常处理。</desc>
     <desc v-else-if="step === 2">展开右侧 Agent 受控反馈闭环：在授权只读工具与步数预算内循环决策、调工具并观察反馈，同时将向用户补问与工具调用明确区分。</desc>
     <desc v-else>集中呈现达成目标、预算耗尽、缺权限与持续失败四类停止与移交护栏，强调按任务选择最小必要方案。</desc>
     <defs>
@@ -81,48 +81,55 @@ const conclusions = [
         <text x="345" y="364" text-anchor="middle" class="heavy" style="font-size:22px">按预先定义的路径分支执行</text>
         <text x="345" y="408" text-anchor="middle" style="font-size:19px">预先指定备选房间 B302，</text>
         <text x="345" y="444" text-anchor="middle" style="font-size:19px">按确定性规则或分类结果走既定出口。</text>
-        <text x="345" y="482" text-anchor="middle" class="source" style="font-size:16px">路径可预测 · 易于审计与控制成本</text>
+        <text x="345" y="482" text-anchor="middle" class="source" style="font-size:16px">路径明确可审计 · 易于控制成本与边界</text>
       </g>
 
-      <!-- Steps 1–3: Exact Preset Decision Tree -->
+      <!-- Steps 1–3: Exact Preset Decision Tree (+ compact exception exit consistent with P19) -->
       <g v-else>
         <!-- Top preset router + fixed tool query node -->
-        <rect x="136" y="294" width="418" height="58" rx="9"
+        <rect x="86" y="286" width="518" height="52" rx="9"
               :fill="step === 1 ? 'var(--tint)' : '#F8FAFC'"
               :stroke="step === 1 ? 'var(--blue)' : '#66758A'"
               :stroke-width="step === 1 ? 2 : 1.5"/>
-        <text x="345" y="320" text-anchor="middle" class="heavy" :class="{ accent: step === 1 }" style="font-size:19.5px">
+        <text x="345" y="309" text-anchor="middle" class="heavy" :class="{ accent: step === 1 }" style="font-size:19px">
           预设路由 → 固定查 6 人间 B302
         </text>
-        <text x="345" y="343" text-anchor="middle" class="hint" style="font-size:15.5px">
-          确定性规则（IF/ELSE）或模型分类选既定出口
+        <text x="345" y="330" text-anchor="middle" class="hint" style="font-size:14px">
+          确定性规则或模型分类选既定出口（查询成功且状态有效走下两路）
         </text>
 
         <!-- Mutually exclusive branching lines -->
-        <path d="M345 352V382H206V438" :class="step === 1 ? 'emphasis' : 'line'"
+        <path d="M345 338V358H206V402" :class="step === 1 ? 'emphasis' : 'line'"
               :marker-end="`url(#${step === 1 ? tipBlue : tipLine})`"/>
-        <path d="M345 382H484V438" :class="step === 1 ? 'emphasis' : 'line'"
+        <path d="M345 358H484V402" :class="step === 1 ? 'emphasis' : 'line'"
               :marker-end="`url(#${step === 1 ? tipBlue : tipLine})`"/>
 
-        <!-- Condition badges on branches -->
-        <rect x="158" y="394" width="96" height="26" rx="13" fill="#FFFFFF"
+        <!-- Condition badges on branches (explicitly scoped to valid status) -->
+        <rect x="142" y="364" width="128" height="25" rx="12.5" fill="#FFFFFF"
               :stroke="step === 1 ? 'var(--blue)' : '#94A3B8'" stroke-width="1.3"/>
-        <text x="206" y="412" text-anchor="middle" style="font-size:15.5px"
-              :class="step === 1 ? 'accent heavy' : 'hint heavy'">条件：空闲</text>
+        <text x="206" y="381" text-anchor="middle" style="font-size:14.5px"
+              :class="step === 1 ? 'accent heavy' : 'hint heavy'">有效状态：空闲</text>
 
-        <rect x="430" y="394" width="108" height="26" rx="13" fill="#FFFFFF"
+        <rect x="414" y="364" width="140" height="25" rx="12.5" fill="#FFFFFF"
               :stroke="step === 1 ? 'var(--blue)' : '#94A3B8'" stroke-width="1.3"/>
-        <text x="484" y="412" text-anchor="middle" style="font-size:15.5px"
-              :class="step === 1 ? 'accent heavy' : 'hint heavy'">条件：已占用</text>
+        <text x="484" y="381" text-anchor="middle" style="font-size:14.5px"
+              :class="step === 1 ? 'accent heavy' : 'hint heavy'">有效状态：已占用</text>
 
         <!-- Mutually exclusive leaf outcomes -->
-        <rect x="92" y="442" width="228" height="66" rx="9" fill="#FFFFFF" stroke="#66758A" stroke-width="1.5"/>
-        <text x="206" y="471" text-anchor="middle" class="heavy" style="font-size:19.5px">推荐 B302</text>
-        <text x="206" y="497" text-anchor="middle" class="hint" style="font-size:15.5px">交用户确认（出口 A）</text>
+        <rect x="92" y="405" width="228" height="58" rx="9" fill="#FFFFFF" stroke="#66758A" stroke-width="1.5"/>
+        <text x="206" y="431" text-anchor="middle" class="heavy" style="font-size:19px">推荐 B302</text>
+        <text x="206" y="454" text-anchor="middle" class="hint" style="font-size:15px">交用户确认（出口 A）</text>
 
-        <rect x="370" y="442" width="228" height="66" rx="9" fill="#FFFFFF" stroke="#66758A" stroke-width="1.5"/>
-        <text x="484" y="471" text-anchor="middle" class="heavy" style="font-size:19.5px">告知备选已占用</text>
-        <text x="484" y="497" text-anchor="middle" class="hint" style="font-size:15.5px">按既定分支结束（出口 B）</text>
+        <rect x="370" y="405" width="228" height="58" rx="9" fill="#FFFFFF" stroke="#66758A" stroke-width="1.5"/>
+        <text x="484" y="431" text-anchor="middle" class="heavy" style="font-size:19px">告知备选已占用</text>
+        <text x="484" y="454" text-anchor="middle" class="hint" style="font-size:15px">按既定分支结束（出口 B）</text>
+
+        <!-- Compact 3rd exception exit strip (G4-R02, aligned with P19) -->
+        <rect x="84" y="473" width="522" height="50" rx="8" fill="#F8FAFC" stroke="#94A3B8" stroke-width="1.3" stroke-dasharray="5 4"/>
+        <rect x="94" y="486" width="88" height="24" rx="12" fill="#FFFFFF" stroke="#66758A" stroke-width="1.2"/>
+        <text x="138" y="503" text-anchor="middle" class="heavy" style="font-size:14px">异常出口 C</text>
+        <text x="194" y="494" class="heavy" style="font-size:14.5px">调用失败 / 无有效状态 → 告知未知、按预设异常处理</text>
+        <text x="194" y="515" class="source" style="font-size:14px">与 P19 一致：不推荐空闲，也不将失败映射为已占用</text>
       </g>
     </g>
 
@@ -223,8 +230,8 @@ const conclusions = [
       <text v-if="step === 0" x="86" y="604" style="font-size:18.5px">
         两条路线都能调用外部工具；区分点在“路径事先写定”还是“依运行期反馈再决定下一步”。
       </text>
-      <text v-else-if="step === 1" x="86" y="604" style="font-size:18.5px">
-        左侧 Workflow 可含条件分支、模型分类与固定工具调用，适合步骤清晰、结果须稳定复现的任务。
+      <text v-else-if="step === 1" x="86" y="604" style="font-size:17.5px">
+        左侧 Workflow 适合执行路径明确、流程可审计、需控制成本与边界的任务（含模型节点仍不保证输出确定性）。
       </text>
       <text v-else x="86" y="604" style="font-size:18.5px">
         右侧 Agent 循环受目标、只读工具集、权限与预算约束；向用户补问等待输入，不能画作外部工具执行。

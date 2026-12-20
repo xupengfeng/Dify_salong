@@ -20,9 +20,9 @@ const pathNodes = ['用户输入', '意图分类', '查询改写', '知识检索
 
 const conclusions = [
   '“运行成功”仅表示节点执行完结，业务结论仍须沿证据链与原文逐项核对。',
-  '实际检索句完整保留了三项业务条件（若此处丢失条件，优先排查会话历史与改写）。',
+  '三项关键业务条件均已保留，本项检查未发现条件丢失（不据此排除其他改写语义偏差）。',
   '检索节点输出已召回适用条款乙，但仍须核对变量绑定与模板引用是否真正写入模型消息。',
-  '条款乙与原问均已进入回答模型实际输入消息，说明上游检索与组装未丢失依据。',
+  '示例节选确认条款乙与原问已进入模型输入，未见上游丢失关键依据。',
   '最早可观察矛盾位于回答/输出阶段；单次追踪定位个案偏差，成组测试评价指定范围可靠性。',
 ]
 
@@ -34,9 +34,9 @@ const rowY = i => 332 + i * 62
   <svg class="lesson-figure" viewBox="0 0 1280 720" role="img" aria-label="同一次教学错答示例的五项分层运行追踪证据链与成组应用评价分工图">
     <title>运行追踪与回答可靠性评价</title>
     <desc v-if="step === 0">教学错答分析示例（非真实运行日志）：顶部固定原问、错误答复“可以申请续借”、表一第 3 行引用与运行成功状态；检查第 1 项执行路径，确认规则查询完成。</desc>
-    <desc v-else-if="step === 1">检查第 2 项实际检索句：书种、到期与已被预约三项条件均从原问完整保留。</desc>
+    <desc v-else-if="step === 1">检查第 2 项实际检索句：书种、到期与已被预约三项关键业务条件均已保留，本项检查未发现条件丢失（不据此排除其他改写语义偏差）。</desc>
     <desc v-else-if="step === 2">检查第 3 项检索节点输出：召回甲（无人预约）与适用条款乙（表一第 3 行已被预约），并衔接 P18 提示继续核验模型输入。</desc>
-    <desc v-else-if="step === 3">检查第 4 项模型实际输入：确认检索输出经变量绑定与模板引用写入 system 的 Context 槽，原问位于 user 槽。</desc>
+    <desc v-else-if="step === 3">检查第 4 项模型实际输入（示例节选，非完整载荷）：确认检索输出经变量绑定与模板引用写入 system 的 Context 槽，原问位于 user 槽。</desc>
     <desc v-else>检查第 5 项引用原文与答复：表一第 3 行明文规定无法续借而答复相反，定位最早可观察矛盾到回答输出阶段，并区分单次追踪与成组测试三维度评价（A03）。</desc>
     <defs>
       <marker :id="tipLine" markerWidth="10" markerHeight="9" refX="9" refY="4.5" markerUnits="userSpaceOnUse" orient="auto">
@@ -172,10 +172,10 @@ const rowY = i => 332 + i * 62
         </g>
 
         <text x="554" y="576" class="heavy" style="font-size:18px">
-          结论：三项关键条件完整保留，偏差未发生在查询改写阶段。
+          结论：三项关键业务条件均已保留，本项检查未发现条件丢失。
         </text>
-        <text x="554" y="604" class="source" style="font-size:16px">
-          若实际检索句丢失“已被预约”等关键条件，则应优先回查会话历史与改写提示。
+        <text x="554" y="604" class="source" style="font-size:15.5px">
+          局部条件检查不排除其他改写语义偏差；若丢失条件，应优先回查会话历史与改写提示。
         </text>
       </g>
 
@@ -243,8 +243,11 @@ const rowY = i => 332 + i * 62
         <text x="622" y="525" text-anchor="middle" class="trace-role">user</text>
         <text x="674" y="527" style="font-size:17px">原问：{{ question }}</text>
 
-        <text x="554" y="596" style="font-size:18px; fill:#11673E" class="heavy">
-          ✓ 核查确认：适用条款乙已确实进入模型输入，上游未丢失关键依据。
+        <text x="554" y="588" style="font-size:17.5px; fill:#11673E" class="heavy">
+          ✓ 核查确认：适用条款乙已确实进入模型输入，未见上游丢失关键依据。
+        </text>
+        <text x="554" y="613" class="source" style="font-size:14.5px">
+          说明：以上面板为回答模型输入的消息布局示例节选，非完整真实 API 载荷。
         </text>
       </g>
 

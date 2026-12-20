@@ -48,41 +48,41 @@ const checkpoints = [
 const outcomes = [
   {
     cond: '已确认成功',
-    subCond: '落库通过',
+    subCond: '取得可信回执',
     y: 460,
-    headline: '核验服务端可信回执后再告知成功',
+    headline: '取得服务端可信回执并核验后再告知成功',
     detail: '须核对房间、时段与预订编号；模型答复或旧查询结果均不构成预订成功凭据。',
   },
   {
     cond: '已确认冲突',
-    subCond: '并发占用',
+    subCond: '取得冲突返回',
     y: 532,
     headline: '旧空闲结果已因并发失效，不得自动改订',
     detail: '向用户说明冲突原因并给出备选方案，必须经用户重新确认后再发起新请求。',
   },
   {
     cond: '超时 · 结果未知',
-    subCond: '≠ 已确认失败',
+    subCond: '未获可信结果',
     y: 604,
-    headline: '先查权威预订记录 / 回执核对，未明不盲重发',
-    detail: '服务端可能已写入成功；核对后仍未知时不盲报成败、不直接重发，必要时转人工。',
+    headline: '调用方观察态（≠ 失败）：先查权威记录核对',
+    detail: '可能与服务端成功或失败并存；核对后仍未知时不盲报成败、不盲目重发，必要时转人工。',
   },
 ]
 
 const conclusions = [
-  '读权限仅查时点状态；提交写入前须本人确认与写授权，且以服务端可信回执为成功凭据。',
-  '查询与提交之间存在并发竞态窗口；提交冲突时须告知并重经用户确认，不得自动改订。',
-  '超时/结果未知不同于已确认失败；先查权威记录核对，未明时不盲报成败、不盲目重发。',
+  '读权限仅查时点状态；提交写入前须本人确认与写授权，且以应用端核验服务端可信回执为准。',
+  '查询与提交之间存在并发竞态窗口；收到冲突返回时须告知并重经用户确认，不得自动改订。',
+  '超时/结果未知属应用端未获可信结果的观察态（≠ 失败）；先查权威记录核对，未明不盲重发。',
 ]
 </script>
 
 <template>
   <p class="scope">独立迁移设计 · 未接真实日历</p>
-  <svg class="lesson-figure" viewBox="0 0 1280 720" role="img" aria-label="会议室预约双轨时间轴（授权条件轨与业务状态轨）、并发竞态窗口与服务端三类提交结果分支图">
+  <svg class="lesson-figure" viewBox="0 0 1280 720" role="img" aria-label="会议室预约双轨时间轴（授权条件轨与业务状态轨）、并发竞态窗口与应用端提交后结果核验三类观察分支图">
     <title>会议室预约的状态演进与权限控制</title>
-    <desc v-if="step === 0">独立迁移设计示例（未接真实日历）：双轨时间轴区分核对规则、只读查空闲、本人确认加写授权与提交请求四个连续检查点，并明确写入须以服务端可信回执核验成功。</desc>
-    <desc v-else-if="step === 1">高亮查询空闲与服务端提交之间的并发竞态窗口，展开已确认冲突分支：旧空闲结果不构成保证，冲突须告知并给备选、重经用户确认、不得自动改订。</desc>
-    <desc v-else>展开超时/结果未知分支（明确不同于已确认失败）：先查权威记录与回执核对，仍未知不盲报成败、不盲目重发，必要时转人工，并交代条件化幂等边界。</desc>
+    <desc v-if="step === 0">独立迁移设计示例（未接真实日历）：双轨时间轴区分核对规则、只读查空闲、本人确认加写授权与服务端最终校验落库；下部从应用端提交后结果核验引出本课三类重点结果，首先明确成功须取得并核验服务端可信回执。</desc>
+    <desc v-else-if="step === 1">高亮查询空闲与提交之间的并发竞态窗口，展开已确认冲突分支：取得服务端冲突返回后，旧空闲结果已失效，须告知并给备选、重经用户确认、不得自动改订。</desc>
+    <desc v-else>展开超时/结果未知分支（应用端未获可信结果的观察态，不同于已确认失败，且可能与服务端实际成功或失败并存）：先查权威记录核对，仍未知不盲报成败、不盲目重发，必要时转人工，并交代条件化幂等边界。</desc>
     <defs>
       <marker :id="tipLine" markerWidth="11" markerHeight="10" refX="9.5" refY="5" markerUnits="userSpaceOnUse" orient="auto">
         <path d="M0 0.8L10.5 5L0 9.2Z" fill="#66758A"/>
@@ -176,13 +176,14 @@ const conclusions = [
       </g>
     </g>
 
-    <!-- ==================== LOWER ZONE: SERVER COMMIT DECISION & 3 OUTCOME BRANCHES ==================== -->
+    <!-- ==================== LOWER ZONE: APPLICATION-SIDE POST-SUBMIT VERIFICATION & 3 OBSERVABLE OUTCOMES ==================== -->
     <g>
-      <!-- Left Origin Node: Server Commit Verdict (distinguishes request submission from durable write) -->
-      <rect x="64" y="484" width="186" height="96" rx="10" fill="#F8FAFC" stroke="#141923" stroke-width="1.8"/>
-      <text x="157" y="518" text-anchor="middle" class="heavy" style="font-size:19.5px">服务端提交判定</text>
-      <text x="157" y="544" text-anchor="middle" class="hint" style="font-size:15.5px">请求提交 ≠ 实际落库</text>
-      <text x="157" y="566" text-anchor="middle" class="source" style="font-size:14.5px">提交时检查并裁决结果</text>
+      <!-- Left Origin Node: Application-side post-submit result verification (G4-R04: separates server commit fact from caller observation) -->
+      <rect x="64" y="478" width="186" height="108" rx="10" fill="#F8FAFC" stroke="#141923" stroke-width="1.8"/>
+      <text x="157" y="505" text-anchor="middle" class="heavy" style="font-size:18px">提交后结果核验</text>
+      <text x="157" y="527" text-anchor="middle" class="accent heavy" style="font-size:15px">（应用端观察）</text>
+      <text x="157" y="551" text-anchor="middle" class="hint" style="font-size:14.5px">请求提交 ≠ 实际落库</text>
+      <text x="157" y="573" text-anchor="middle" class="source" style="font-size:13.5px">三类重点结果（非穷举）</text>
 
       <!-- Branching orthogonal paths to revealed outcome rows -->
       <g v-for="(out, i) in outcomes.slice(0, step + 1)" :key="out.cond">
