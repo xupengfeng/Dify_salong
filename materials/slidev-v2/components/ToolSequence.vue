@@ -14,21 +14,21 @@ const lanes = [
     sub: '生成调用意图 / 最终答复',
     art: '/art/p39-llm.png',
     x: 236,
-    w: 256,
+    w: 268,
   },
   {
     name: '应用运行环境',
     sub: '时区标准化 · 校验参数与权限',
     art: '/art/p39-orchestrate.png',
     x: 644,
-    w: 268,
+    w: 286,
   },
   {
     name: '日历服务（示意）',
     sub: '服务端鉴权 · 只读查询',
     art: '/art/p39-tools.png',
     x: 1052,
-    w: 256,
+    w: 268,
   },
 ]
 
@@ -204,8 +204,8 @@ function isFocusedMsg(i) {
       <text x="305" y="390" text-anchor="middle" class="accent heavy" style="font-size:16px">日期表达（可相对）</text>
       <rect x="414" y="370" width="134" height="30" rx="6" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1.1"/>
       <text x="481" y="390" text-anchor="middle" class="heavy" style="font-size:16px">起止时段</text>
-      <text x="96" y="426" class="source" style="font-size:14.5px">
-        运行环境按时区将相对日期标准化为具体日期并校验后，再发往服务端
+      <text x="96" y="427" class="source" style="font-size:15.5px">
+        运行环境按时区将相对日期转为具体日期并校验后发往服务端
       </text>
 
       <!-- Return value Schema -->
@@ -250,10 +250,10 @@ function isFocusedMsg(i) {
               :stroke="(step === 1 && i === 0) || (step === 2 && i >= 1) || (step === 3 && i === 0) ? 'var(--blue)' : '#66758A'"
               :stroke-width="(step === 1 && i === 0) || (step === 2 && i >= 1) || (step === 3 && i === 0) ? 2 : 1.5"/>
         <image :href="lane.art" :x="lane.x - lane.w / 2 + 10" y="206" width="38" height="36" preserveAspectRatio="xMidYMid meet"/>
-        <text :x="lane.x - lane.w / 2 + 56" y="222" class="heavy"
+        <text :x="lane.x - lane.w / 2 + 54" y="222" class="heavy"
               :class="{ accent: (step === 1 && i === 0) || (step === 2 && i >= 1) || (step === 3 && i === 0) }"
               style="font-size:19px">{{ lane.name }}</text>
-        <text :x="lane.x - lane.w / 2 + 56" y="244" class="source" style="font-size:14.5px">{{ lane.sub }}</text>
+        <text :x="lane.x - lane.w / 2 + 54" y="244" class="source" style="font-size:15.5px">{{ lane.sub }}</text>
 
         <!-- Vertical lifeline -->
         <line :x1="lane.x" y1="254" :x2="lane.x" y2="584" stroke="#94A3B8" stroke-width="2" stroke-dasharray="5 6"/>
@@ -276,9 +276,9 @@ function isFocusedMsg(i) {
 
       <!-- Step 1 explicit reminder on Lane 2 that Calendar Service has NOT been called yet -->
       <g v-if="step === 1">
-        <rect x="920" y="318" width="264" height="54" rx="9" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.4" stroke-dasharray="5 4"/>
-        <text x="1052" y="342" text-anchor="middle" class="heavy" style="font-size:16.5px">此时尚未调用日历服务</text>
-        <text x="1052" y="363" text-anchor="middle" class="source" style="font-size:14.5px">未执行的调用请求 ≠ 业务已执行</text>
+        <rect x="914" y="318" width="276" height="56" rx="9" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.4" stroke-dasharray="5 4"/>
+        <text x="1052" y="342" text-anchor="middle" class="heavy" style="font-size:17px">此时尚未调用日历服务</text>
+        <text x="1052" y="364" text-anchor="middle" class="source" style="font-size:15.5px">未执行的调用请求 ≠ 业务已执行</text>
       </g>
 
       <!-- Messages revealed progressively (2 per step, up to all 6) -->
@@ -297,10 +297,10 @@ function isFocusedMsg(i) {
 
         <!-- Sub-qualifier pill below line (key semantic distinctions for ② and ④) -->
         <g v-if="m.sub">
-          <rect :x="(lanes[m.from].x + lanes[m.to].x) / 2 - 178" :y="m.y + 7" width="356" height="24" rx="12"
+          <rect :x="(lanes[m.from].x + lanes[m.to].x) / 2 - 190" :y="m.y + 7" width="380" height="26" rx="13"
                 :fill="isFocusedMsg(i) ? 'var(--tint)' : '#F8FAFC'"
                 :stroke="isFocusedMsg(i) ? 'var(--blue)' : '#CBD5E1'" stroke-width="1.1"/>
-          <text :x="(lanes[m.from].x + lanes[m.to].x) / 2" :y="m.y + 24" text-anchor="middle" style="font-size:14.5px"
+          <text :x="(lanes[m.from].x + lanes[m.to].x) / 2" :y="m.y + 25" text-anchor="middle" style="font-size:15.5px"
                 :class="isFocusedMsg(i) ? 'accent heavy' : 'source'">
             {{ m.sub }}
           </text>

@@ -90,7 +90,7 @@ const approaches = [
       <image href="/art/p39-rag.png" x="688" y="224" width="50" height="46" preserveAspectRatio="xMidYMid meet"/>
       <text x="744" y="255" class="heavy" :class="{ accent: step === 1 }" style="font-size:20px">外部索引库</text>
       <text x="778" y="298" text-anchor="middle" class="hint" style="font-size:16.5px">向量 / 词项索引容器</text>
-      <text x="778" y="322" text-anchor="middle" class="source" style="font-size:15.5px">文档变更须同步更新索引</text>
+      <text x="778" y="322" text-anchor="middle" class="source" style="font-size:16px">文档变更须同步更新索引</text>
 
       <!-- Right Reference Clauses Card (shared identity 甲 / 乙) -->
       <rect x="894" y="214" width="306" height="120" rx="9" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.4" stroke-dasharray="5 4"/>
@@ -132,8 +132,8 @@ const approaches = [
     <g v-else>
       <!-- Architectural temporal boundary between Offline Preparation and Online Execution -->
       <line x1="64" y1="368" x2="1216" y2="368" stroke="#CBD5E1" stroke-width="1.6" stroke-dasharray="6 5"/>
-      <rect x="974" y="355" width="224" height="26" rx="13" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2"/>
-      <text x="1086" y="373" text-anchor="middle" class="source" style="font-size:15.5px">离线准备 / 在线执行时序边界</text>
+      <rect x="966" y="354" width="234" height="28" rx="14" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2"/>
+      <text x="1083" y="373" text-anchor="middle" class="source" style="font-size:16px">离线准备 / 在线执行时序边界</text>
 
       <!-- Online Runtime Container -->
       <rect x="64" y="386" width="1152" height="240" rx="12" fill="#FFFFFF" stroke="#66758A" stroke-width="1.8"/>
@@ -141,34 +141,34 @@ const approaches = [
       <text x="158" y="417" text-anchor="middle" class="accent heavy" style="font-size:16px">提问后 · 在线问答</text>
       <text x="244" y="417" class="hint" style="font-size:16.5px">每次提问只查询已有索引，不重建知识库</text>
 
-      <!-- Station 1: User Original Question -->
-      <rect x="82" y="460" width="212" height="86" rx="10"
+      <!-- Station 1: User Original Question (widened 212 -> 232 so subtitle has generous padding) -->
+      <rect x="82" y="460" width="232" height="86" rx="10"
             :fill="step === 2 ? 'var(--tint)' : '#F8FAFC'"
             :stroke="step === 2 ? 'var(--blue)' : '#66758A'"
             :stroke-width="step === 2 ? 2.2 : 1.6"/>
-      <text x="188" y="496" text-anchor="middle" class="heavy" :class="{ accent: step === 2 }" style="font-size:21.5px">读者原问</text>
-      <text x="188" y="527" text-anchor="middle" class="hint" style="font-size:16px">普通图书 · 未到期 · 已被预约</text>
+      <text x="198" y="496" text-anchor="middle" class="heavy" :class="{ accent: step === 2 }" style="font-size:21.5px">读者原问</text>
+      <text x="198" y="527" text-anchor="middle" class="hint" style="font-size:16px">普通图书 · 未到期 · 已被预约</text>
 
       <!-- Arrow: Question -> Retrieval -->
-      <path d="M294 503H378" :class="step === 1 ? 'emphasis' : 'line'" :marker-end="`url(#${step === 1 ? focus : arrow})`"/>
-      <text x="336" y="490" text-anchor="middle" :class="step === 1 ? 'accent heavy' : 'hint'" style="font-size:17px">检索句</text>
+      <path d="M314 503H380" :class="step === 1 ? 'emphasis' : 'line'" :marker-end="`url(#${step === 1 ? focus : arrow})`"/>
+      <text x="347" y="490" text-anchor="middle" :class="step === 1 ? 'accent heavy' : 'hint'" style="font-size:17px">检索句</text>
 
       <!-- Station 2: Retrieval -->
-      <rect x="382" y="460" width="164" height="86" rx="10"
+      <rect x="384" y="460" width="162" height="86" rx="10"
             :fill="step === 1 ? 'var(--tint)' : '#F8FAFC'"
             :stroke="step === 1 ? 'var(--blue)' : '#66758A'"
             :stroke-width="step === 1 ? 2.2 : 1.6"/>
-      <text x="464" y="496" text-anchor="middle" class="heavy" :class="{ accent: step === 1 }" style="font-size:21.5px">知识检索</text>
-      <text x="464" y="527" text-anchor="middle" class="hint" style="font-size:16px">召回与筛选候选</text>
+      <text x="465" y="496" text-anchor="middle" class="heavy" :class="{ accent: step === 1 }" style="font-size:21.5px">知识检索</text>
+      <text x="465" y="527" text-anchor="middle" class="hint" style="font-size:16px">召回与筛选候选</text>
 
       <!-- G3-R01: Clean dual cross-boundary routes (Request solid UP + Return dashed DOWN) with ZERO text intersection -->
       <!-- Track A: Request (solid) Retrieval -> External Index -->
       <path d="M518 460V448Q518 440 526 440H686Q694 440 694 432V338"
             :class="step === 1 ? 'emphasis' : 'line'"
             :marker-end="`url(#${step === 1 ? focus : arrow})`"/>
-      <rect x="556" y="355" width="128" height="26" rx="13" fill="#FFFFFF"
+      <rect x="550" y="354" width="136" height="28" rx="14" fill="#FFFFFF"
             :stroke="step === 1 ? 'var(--blue)' : '#CBD5E1'" stroke-width="1.2"/>
-      <text x="620" y="373" text-anchor="middle" style="font-size:15.5px"
+      <text x="618" y="373" text-anchor="middle" style="font-size:16px"
             :class="step === 1 ? 'accent heavy' : 'hint'">↑ 查询已有索引</text>
 
       <!-- Track B: Return (dashed) External Index -> Retrieval -->
@@ -176,9 +176,9 @@ const approaches = [
             stroke-dasharray="6 4"
             :class="step === 1 ? 'emphasis' : 'line'"
             :marker-end="`url(#${step === 1 ? focus : arrow})`"/>
-      <rect x="742" y="355" width="106" height="26" rx="13" fill="#FFFFFF"
+      <rect x="742" y="354" width="112" height="28" rx="14" fill="#FFFFFF"
             :stroke="step === 1 ? 'var(--blue)' : '#CBD5E1'" stroke-width="1.2"/>
-      <text x="795" y="373" text-anchor="middle" style="font-size:15.5px"
+      <text x="798" y="373" text-anchor="middle" style="font-size:16px"
             :class="step === 1 ? 'accent heavy' : 'hint'">↓ 返回候选</text>
 
       <!-- Station 3: Answer Model (Teaching Message Layout Diagram — G3-R01) -->
@@ -209,11 +209,11 @@ const approaches = [
       <!-- Arrow: Retrieval -> system Context slot -->
       <path d="M546 510H784" class="emphasis" :marker-end="`url(#${focus})`"/>
       <text x="658" y="498" text-anchor="middle" class="accent heavy" style="font-size:17px">选入条款与出处</text>
-      <text x="658" y="532" text-anchor="middle" class="source" style="font-size:15.5px">经模板注入 Context 槽</text>
+      <text x="658" y="532" text-anchor="middle" class="source" style="font-size:16px">经模板注入 Context 槽</text>
 
       <!-- Step 2 Convergence Path: User Original Question -> user message -->
       <g v-if="step === 2">
-        <path d="M188 546V570Q188 578 196 578H784" class="emphasis" :marker-end="`url(#${focus})`"/>
+        <path d="M198 546V570Q198 578 206 578H784" class="emphasis" :marker-end="`url(#${focus})`"/>
         <rect x="348" y="564" width="302" height="28" rx="14" fill="var(--tint)" stroke="var(--blue)" stroke-width="1.3"/>
         <text x="499" y="584" text-anchor="middle" class="accent heavy" style="font-size:17px">原问携带业务条件 → 与条款汇合</text>
       </g>
@@ -233,5 +233,5 @@ const approaches = [
 </template>
 
 <style scoped>
-.lecture .lesson-figure .rag-role { font: 650 15.5px Consolas, monospace; fill: #485568; }
+.lecture .lesson-figure .rag-role { font: 650 16px Consolas, monospace; fill: #485568; }
 </style>

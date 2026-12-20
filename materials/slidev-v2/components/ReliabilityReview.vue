@@ -26,19 +26,19 @@ const rows = [
         <p>{{ verify }}</p>
       </div>
     </div>
-    <p class="summary" v-if="step === 0">上游语料或检索句失真时，调优下游排序难以消除输入偏差；改动须绑定复测用例，多变量同改不作单归因。</p>
+    <p class="summary" v-if="step === 0">上游语料或检索句失真时，调优下游难以纠偏；改动须绑定复测用例，多变量同改不作单归因。</p>
     <p class="summary" v-else>严格区分<em>历史实测</em>、<em>后续实验复测</em>与<em>待执行</em>复测，保持各阶段验证边界清晰。</p>
   </div>
 </template>
 
 <style scoped>
-.review { margin-top:20px; }
-.review > div { display:grid; grid-template-columns: 248px 150px 352px 1fr; gap:16px; align-items:center; border-top:1.5px solid var(--rule); min-height:86px; padding:7px 10px; font-size:19.5px; line-height:1.4; }
-.review .head { border:0; min-height:38px; color:var(--muted); font-size:18.5px; padding-bottom:4px; }
+.review { margin-top:18px; }
+.review > div { display:grid; grid-template-columns: 242px 150px 376px 1fr; gap:14px; align-items:center; border-top:1.5px solid var(--rule); min-height:86px; padding:7px 10px; font-size:20px; line-height:1.4; }
+.review .head { border:0; min-height:38px; color:var(--muted); font-size:19.5px; padding-bottom:4px; }
 .review .examined b { color:var(--blue); }
 .review .examined { background:var(--tint); }
-.rev-exp { font-size:18px; color:var(--muted); }
-.rev-badge { display:inline-block; padding:3px 10px; border-radius:4px; font-size:17px; font-weight:650; white-space:nowrap; border:1.5px solid var(--line); color:var(--ink); background:var(--paper); }
+.rev-exp { font-size:19px; color:var(--muted); }
+.rev-badge { display:inline-block; padding:3px 10px; border-radius:4px; font-size:18px; font-weight:650; white-space:nowrap; border:1.5px solid var(--line); color:var(--ink); background:var(--paper); }
 .rev-retest { border-color:var(--blue); color:var(--blue); }
 .rev-pending { border-style:dashed; color:var(--muted); }
 </style>

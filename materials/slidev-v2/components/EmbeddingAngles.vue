@@ -119,8 +119,8 @@ const isVectorMuted = id => step.value === 2 && id === '甲'
         </text>
         <!-- Angle degree annotation in steps 1 & 2 (neutral pill backing to prevent crossing clutter) -->
         <g v-if="step >= 1">
-          <rect :x="v.arcLabelX - 38" :y="v.arcLabelY - 15" width="76" height="22" rx="11" fill="#FFFFFF" opacity="0.94"/>
-          <text :x="v.arcLabelX" :y="v.arcLabelY + 2" text-anchor="middle" style="font-size:15.5px" class="heavy">
+          <rect :x="v.arcLabelX - 42" :y="v.arcLabelY - 16" width="84" height="24" rx="12" fill="#FFFFFF" opacity="0.94"/>
+          <text :x="v.arcLabelX" :y="v.arcLabelY + 2" text-anchor="middle" style="font-size:16.5px" class="heavy">
             {{ v.angleText }}
           </text>
         </g>
@@ -147,8 +147,8 @@ const isVectorMuted = id => step.value === 2 && id === '甲'
       <text x="662" y="364" class="source" style="font-size:17.5px">说明：二维坐标轴不对应“预约”或“到期”等具体属性。</text>
 
       <rect x="636" y="406" width="580" height="148" rx="12" fill="var(--tint)" stroke="var(--blue)" stroke-width="1.8"/>
-      <rect x="662" y="426" width="112" height="28" rx="14" fill="#FFFFFF" stroke="var(--blue)" stroke-width="1.3"/>
-      <text x="718" y="446" text-anchor="middle" class="accent heavy" style="font-size:16.5px">先做几何判断</text>
+      <rect x="662" y="426" width="128" height="28" rx="14" fill="#FFFFFF" stroke="var(--blue)" stroke-width="1.3"/>
+      <text x="726" y="446" text-anchor="middle" class="accent heavy" style="font-size:16.5px">先做几何判断</text>
       <text x="662" y="492" class="heavy" style="font-size:26px">甲 (4, 3) 与 乙 (3, 4) 中，</text>
       <text x="662" y="530" class="accent heavy" style="font-size:26px">哪支向量与 q 的夹角更小？</text>
 

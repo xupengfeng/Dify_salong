@@ -7,9 +7,10 @@ const sample = [0.3, -0.2, 0.5]
 </script>
 
 <template>
-  <svg viewBox="0 0 1280 720" class="lesson-figure" role="img" aria-label="同一业务问题的三类输出">
+  <p class="scope">输出形态示意 · 非实测</p>
+  <svg viewBox="0 0 1280 720" class="lesson-figure" role="img" aria-label="同一业务问题的三类输出形态示意">
     <title>向量、候选顺序和答复</title>
-    <desc>给出一句借阅问题，对照一组数字、两条候选的顺序和一段自然语言。模型按任务需要选用。</desc>
+    <desc>输出形态示意（非实测）：给出一句借阅问题，对照一组示意向量分量、两条候选的相关性次序和一段自然语言答复。模型按任务需要选用。</desc>
     <text x="64" y="204" style="font-size: 31px" class="heavy">普通图书还没到期，也<tspan :class="{ accent: step >= 2 }">没人预约</tspan>，我在哪里续借？</text>
 
     <g transform="translate(65 0)">

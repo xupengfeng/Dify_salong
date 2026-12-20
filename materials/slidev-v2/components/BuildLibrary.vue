@@ -44,9 +44,9 @@ const { $clicks: step } = useSlideContext()
 </template>
 
 <style scoped>
-.settings { display: grid; grid-template-columns: 506px 1fr; gap: 58px; margin-top: 24px; }
+.settings { display: grid; grid-template-columns: 528px 1fr; gap: 36px; margin-top: 24px; }
 .settings .lab-list { gap: 16px; }
-.settings .lab-list dd { font-size: 23px; line-height: 1.44; }
+.settings .lab-list dd { font-size: 22px; line-height: 1.44; }
 .settings .code { font-size: 20px; }
 .settings .sub { margin-bottom: 8px; }
 .segments { margin: 18px auto 12px; }

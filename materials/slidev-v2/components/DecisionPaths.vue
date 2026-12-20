@@ -94,8 +94,8 @@ const conclusions = [
         <text x="345" y="309" text-anchor="middle" class="heavy" :class="{ accent: step === 1 }" style="font-size:19px">
           预设路由 → 固定查 6 人间 B302
         </text>
-        <text x="345" y="330" text-anchor="middle" class="hint" style="font-size:14px">
-          确定性规则或模型分类选既定出口（查询成功且状态有效走下两路）
+        <text x="345" y="330" text-anchor="middle" class="hint" style="font-size:15.5px">
+          确定性规则或分类选既定出口（成功且状态有效走下两路）
         </text>
 
         <!-- Mutually exclusive branching lines -->
@@ -105,31 +105,31 @@ const conclusions = [
               :marker-end="`url(#${step === 1 ? tipBlue : tipLine})`"/>
 
         <!-- Condition badges on branches (explicitly scoped to valid status) -->
-        <rect x="142" y="364" width="128" height="25" rx="12.5" fill="#FFFFFF"
+        <rect x="136" y="363" width="140" height="27" rx="13.5" fill="#FFFFFF"
               :stroke="step === 1 ? 'var(--blue)' : '#94A3B8'" stroke-width="1.3"/>
-        <text x="206" y="381" text-anchor="middle" style="font-size:14.5px"
+        <text x="206" y="382" text-anchor="middle" style="font-size:15.5px"
               :class="step === 1 ? 'accent heavy' : 'hint heavy'">有效状态：空闲</text>
 
-        <rect x="414" y="364" width="140" height="25" rx="12.5" fill="#FFFFFF"
+        <rect x="408" y="363" width="152" height="27" rx="13.5" fill="#FFFFFF"
               :stroke="step === 1 ? 'var(--blue)' : '#94A3B8'" stroke-width="1.3"/>
-        <text x="484" y="381" text-anchor="middle" style="font-size:14.5px"
+        <text x="484" y="382" text-anchor="middle" style="font-size:15.5px"
               :class="step === 1 ? 'accent heavy' : 'hint heavy'">有效状态：已占用</text>
 
         <!-- Mutually exclusive leaf outcomes -->
-        <rect x="92" y="405" width="228" height="58" rx="9" fill="#FFFFFF" stroke="#66758A" stroke-width="1.5"/>
-        <text x="206" y="431" text-anchor="middle" class="heavy" style="font-size:19px">推荐 B302</text>
-        <text x="206" y="454" text-anchor="middle" class="hint" style="font-size:15px">交用户确认（出口 A）</text>
+        <rect x="92" y="404" width="228" height="58" rx="9" fill="#FFFFFF" stroke="#66758A" stroke-width="1.5"/>
+        <text x="206" y="430" text-anchor="middle" class="heavy" style="font-size:19.5px">推荐 B302</text>
+        <text x="206" y="454" text-anchor="middle" class="hint" style="font-size:16px">交用户确认（出口 A）</text>
 
-        <rect x="370" y="405" width="228" height="58" rx="9" fill="#FFFFFF" stroke="#66758A" stroke-width="1.5"/>
-        <text x="484" y="431" text-anchor="middle" class="heavy" style="font-size:19px">告知备选已占用</text>
-        <text x="484" y="454" text-anchor="middle" class="hint" style="font-size:15px">按既定分支结束（出口 B）</text>
+        <rect x="370" y="404" width="228" height="58" rx="9" fill="#FFFFFF" stroke="#66758A" stroke-width="1.5"/>
+        <text x="484" y="430" text-anchor="middle" class="heavy" style="font-size:19.5px">告知备选已占用</text>
+        <text x="484" y="454" text-anchor="middle" class="hint" style="font-size:16px">按既定分支结束（出口 B）</text>
 
         <!-- Compact 3rd exception exit strip (G4-R02, aligned with P19) -->
-        <rect x="84" y="473" width="522" height="50" rx="8" fill="#F8FAFC" stroke="#94A3B8" stroke-width="1.3" stroke-dasharray="5 4"/>
-        <rect x="94" y="486" width="88" height="24" rx="12" fill="#FFFFFF" stroke="#66758A" stroke-width="1.2"/>
-        <text x="138" y="503" text-anchor="middle" class="heavy" style="font-size:14px">异常出口 C</text>
-        <text x="194" y="494" class="heavy" style="font-size:14.5px">调用失败 / 无有效状态 → 告知未知、按预设异常处理</text>
-        <text x="194" y="515" class="source" style="font-size:14px">与 P19 一致：不推荐空闲，也不将失败映射为已占用</text>
+        <rect x="82" y="471" width="526" height="54" rx="8" fill="#F8FAFC" stroke="#94A3B8" stroke-width="1.3" stroke-dasharray="5 4"/>
+        <rect x="90" y="485" width="96" height="26" rx="13" fill="#FFFFFF" stroke="#66758A" stroke-width="1.2"/>
+        <text x="138" y="503" text-anchor="middle" class="heavy" style="font-size:15px">异常出口 C</text>
+        <text x="196" y="494" class="heavy" style="font-size:15.5px">调用失败 / 无有效状态 → 告知未知、走预设异常</text>
+        <text x="196" y="517" class="source" style="font-size:15px">同 P19：不推荐空闲，也不将失败映射为已占用</text>
       </g>
     </g>
 
@@ -165,59 +165,59 @@ const conclusions = [
       <!-- Steps 2–3: Exact Controlled Feedback Loop (R12-inspired: Human clarification SEPARATE from Tool loop) -->
       <g v-else>
         <!-- Left satellite node: User Clarification (explicitly NOT a tool execution) -->
-        <rect x="672" y="320" width="124" height="84" rx="9" fill="#F8FAFC" stroke="#66758A" stroke-width="1.5" stroke-dasharray="5 4"/>
-        <text x="734" y="352" text-anchor="middle" class="heavy" style="font-size:18px">用户补问</text>
-        <text x="734" y="376" text-anchor="middle" class="source" style="font-size:14.5px">等待用户输入</text>
-        <text x="734" y="395" text-anchor="middle" class="source" style="font-size:13.5px">（非工具调用）</text>
+        <rect x="668" y="316" width="134" height="90" rx="9" fill="#F8FAFC" stroke="#66758A" stroke-width="1.5" stroke-dasharray="5 4"/>
+        <text x="735" y="348" text-anchor="middle" class="heavy" style="font-size:18.5px">用户补问</text>
+        <text x="735" y="374" text-anchor="middle" class="source" style="font-size:15.5px">等待用户输入</text>
+        <text x="735" y="396" text-anchor="middle" class="source" style="font-size:15px">（非工具调用）</text>
 
         <!-- Bidirectional dashed human interaction line -->
-        <path d="M800 362H860" stroke-dasharray="5 4"
+        <path d="M806 361H858" stroke-dasharray="5 4"
               :class="step === 2 ? 'emphasis' : 'line'"
               :marker-start="`url(#${step === 2 ? tipStartBlue : tipStart})`"
               :marker-end="`url(#${step === 2 ? tipBlue : tipLine})`"/>
-        <text x="830" y="348" text-anchor="middle" class="hint" style="font-size:14.5px">澄清</text>
-        <text x="830" y="384" text-anchor="middle" class="hint" style="font-size:14.5px">答复</text>
+        <text x="832" y="347" text-anchor="middle" class="hint" style="font-size:15.5px">澄清</text>
+        <text x="832" y="384" text-anchor="middle" class="hint" style="font-size:15.5px">答复</text>
 
         <!-- Center decision hub: LLM Decision -->
-        <rect x="864" y="316" width="144" height="92" rx="10"
+        <rect x="862" y="314" width="144" height="94" rx="10"
               :fill="step === 2 ? 'var(--tint)' : '#FFFFFF'"
               :stroke="step === 2 ? 'var(--blue)' : '#141923'"
               :stroke-width="step === 2 ? 2.2 : 1.7"/>
-        <text x="936" y="354" text-anchor="middle" class="heavy" :class="{ accent: step === 2 }" style="font-size:20px">决策（LLM）</text>
-        <text x="936" y="380" text-anchor="middle" class="hint" style="font-size:15px">依当前证据</text>
-        <text x="936" y="399" text-anchor="middle" class="hint" style="font-size:15px">选下一步行动</text>
+        <text x="934" y="352" text-anchor="middle" class="heavy" :class="{ accent: step === 2 }" style="font-size:20px">决策（LLM）</text>
+        <text x="934" y="379" text-anchor="middle" class="hint" style="font-size:16px">依当前证据</text>
+        <text x="934" y="400" text-anchor="middle" class="hint" style="font-size:16px">选下一步行动</text>
 
         <!-- Right tool execution node (authorized read-only tool set) -->
-        <rect x="1078" y="320" width="122" height="84" rx="9"
+        <rect x="1072" y="316" width="132" height="90" rx="9"
               :fill="step === 2 ? '#FFFFFF' : '#F8FAFC'"
               :stroke="step === 2 ? 'var(--blue)' : '#66758A'" stroke-width="1.6"/>
-        <text x="1139" y="352" text-anchor="middle" class="heavy" style="font-size:18px">授权工具</text>
-        <text x="1139" y="376" text-anchor="middle" class="hint" style="font-size:14.5px">查其他 6 人间</text>
-        <text x="1139" y="395" text-anchor="middle" class="source" style="font-size:13.5px">仅限只读权限</text>
+        <text x="1138" y="348" text-anchor="middle" class="heavy" style="font-size:18.5px">授权工具</text>
+        <text x="1138" y="374" text-anchor="middle" class="hint" style="font-size:15.5px">查其他 6 人间</text>
+        <text x="1138" y="396" text-anchor="middle" class="source" style="font-size:15px">仅限只读权限</text>
 
         <!-- Upper loop arrow: Decision -> Tool (Action, solid) -->
-        <path d="M1008 340H1074" :class="step === 2 ? 'emphasis' : 'line'"
+        <path d="M1006 340H1068" :class="step === 2 ? 'emphasis' : 'line'"
               :marker-end="`url(#${step === 2 ? tipBlue : tipLine})`"/>
-        <text x="1041" y="326" text-anchor="middle" style="font-size:14.5px"
+        <text x="1037" y="326" text-anchor="middle" style="font-size:15.5px"
               :class="step === 2 ? 'accent heavy' : 'hint'">调工具</text>
 
         <!-- Lower loop arrow: Tool -> Decision (Observation/Feedback, dashed) -->
-        <path d="M1078 386H1012" stroke-dasharray="6 4"
+        <path d="M1072 386H1010" stroke-dasharray="6 4"
               :class="step === 2 ? 'emphasis' : 'line'"
               :marker-end="`url(#${step === 2 ? tipBlue : tipLine})`"/>
-        <text x="1045" y="410" text-anchor="middle" style="font-size:14.5px"
+        <text x="1041" y="412" text-anchor="middle" style="font-size:15.5px"
               :class="step === 2 ? 'accent heavy' : 'hint'">观察反馈</text>
 
         <!-- Stop / Handoff exit downward from Decision -->
-        <path d="M936 408V458" :class="step === 3 ? 'emphasis' : 'line'"
+        <path d="M934 408V458" :class="step === 3 ? 'emphasis' : 'line'"
               :marker-end="`url(#${step === 3 ? tipBlue : tipLine})`"/>
-        <text x="950" y="440" style="font-size:15px" :class="step === 3 ? 'accent heavy' : 'hint'">满足停止 / 移交条件</text>
+        <text x="948" y="440" style="font-size:16px" :class="step === 3 ? 'accent heavy' : 'hint'">满足停止 / 移交条件</text>
 
-        <rect x="810" y="462" width="252" height="48" rx="9"
+        <rect x="808" y="462" width="252" height="48" rx="9"
               :fill="step === 3 ? 'var(--tint)' : '#FFFFFF'"
               :stroke="step === 3 ? 'var(--blue)' : '#66758A'"
               :stroke-width="step === 3 ? 2 : 1.5"/>
-        <text x="936" y="492" text-anchor="middle" class="heavy" :class="{ accent: step === 3 }" style="font-size:18px">
+        <text x="934" y="492" text-anchor="middle" class="heavy" :class="{ accent: step === 3 }" style="font-size:18px">
           返回候选 / 停止 / 转人工
         </text>
       </g>
@@ -239,12 +239,12 @@ const conclusions = [
     </g>
 
     <g v-else>
-      <rect x="64" y="540" width="1152" height="90" rx="10" fill="var(--tint)" stroke="var(--blue)" stroke-width="1.6"/>
-      <text x="84" y="566" class="accent heavy" style="font-size:16.5px">四类停止与移交条件（受控闭环必须具备的退出护栏）</text>
-      <g v-for="([title, desc], i) in guardrails" :key="title" :transform="`translate(${84 + i * 282} 576)`">
-        <rect x="0" y="0" width="268" height="44" rx="7" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2"/>
-        <text x="12" y="19" class="heavy" style="font-size:15.5px">{{ title }}</text>
-        <text x="12" y="38" class="hint" style="font-size:14.5px">{{ desc }}</text>
+      <rect x="64" y="538" width="1152" height="94" rx="10" fill="var(--tint)" stroke="var(--blue)" stroke-width="1.6"/>
+      <text x="84" y="564" class="accent heavy" style="font-size:17px">四类停止与移交条件（受控闭环必须具备的退出护栏）</text>
+      <g v-for="([title, desc], i) in guardrails" :key="title" :transform="`translate(${84 + i * 282} 574)`">
+        <rect x="0" y="0" width="268" height="48" rx="7" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2"/>
+        <text x="12" y="20" class="heavy" style="font-size:16.5px">{{ title }}</text>
+        <text x="12" y="41" class="hint" style="font-size:15.5px">{{ desc }}</text>
       </g>
     </g>
 

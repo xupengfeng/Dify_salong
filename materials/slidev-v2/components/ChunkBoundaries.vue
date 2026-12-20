@@ -47,61 +47,61 @@ const stageBadges = [
       <text x="64" y="176" class="heavy" style="font-size:20.5px">L1 原表：第一节 · 普通图书续借条件（表一）</text>
       <text x="1216" y="176" text-anchor="end" class="source" style="font-size:17.5px">{{ stageBadges[step] }}</text>
 
-      <!-- Left dynamic chunk / overlap / trace bracket (x=64..152) -->
+      <!-- Left dynamic chunk / overlap / trace bracket (x=64..158) -->
       <g v-if="step === 0">
-        <path d="M150 333H138V377H150" stroke="var(--blue)" stroke-width="3" fill="none"/>
-        <rect x="64" y="339" width="68" height="32" rx="6" fill="var(--tint)" stroke="var(--blue)" stroke-width="1.3"/>
-        <text x="98" y="361" text-anchor="middle" class="accent heavy" style="font-size:15.5px">孤立段</text>
+        <path d="M156 333H144V377H156" stroke="var(--blue)" stroke-width="3" fill="none"/>
+        <rect x="64" y="339" width="74" height="32" rx="6" fill="var(--tint)" stroke="var(--blue)" stroke-width="1.3"/>
+        <text x="101" y="361" text-anchor="middle" class="accent heavy" style="font-size:16px">孤立段</text>
       </g>
       <g v-else-if="step === 1">
-        <path d="M150 284H138V377H150" stroke="var(--blue)" stroke-width="2.8" stroke-dasharray="6 4" fill="none"/>
-        <rect x="64" y="303" width="68" height="54" rx="6" fill="var(--tint)" stroke="var(--blue)" stroke-width="1.3"/>
-        <text x="98" y="321" text-anchor="middle" class="accent heavy" style="font-size:14.5px">Overlap</text>
-        <text x="98" y="337" text-anchor="middle" class="accent" style="font-size:13.5px">+1行类比</text>
-        <text x="98" y="352" text-anchor="middle" class="source" style="font-size:12.5px">非参数值</text>
+        <path d="M156 284H144V377H156" stroke="var(--blue)" stroke-width="2.8" stroke-dasharray="6 4" fill="none"/>
+        <rect x="64" y="294" width="76" height="68" rx="6" fill="var(--tint)" stroke="var(--blue)" stroke-width="1.3"/>
+        <text x="102" y="315" text-anchor="middle" class="accent heavy" style="font-size:15px">Overlap</text>
+        <text x="102" y="336" text-anchor="middle" class="accent" style="font-size:15px">+1行类比</text>
+        <text x="102" y="355" text-anchor="middle" class="source" style="font-size:14.5px">非参数值</text>
       </g>
       <g v-else-if="step === 2">
-        <path d="M150 235H138V377H150" stroke="var(--blue)" stroke-width="3" fill="none"/>
-        <rect x="64" y="284" width="68" height="44" rx="6" fill="var(--tint)" stroke="var(--blue)" stroke-width="1.3"/>
-        <text x="98" y="303" text-anchor="middle" class="accent heavy" style="font-size:15px">跨两行</text>
-        <text x="98" y="321" text-anchor="middle" class="accent" style="font-size:14.5px">才闭合</text>
+        <path d="M156 235H144V377H156" stroke="var(--blue)" stroke-width="3" fill="none"/>
+        <rect x="64" y="282" width="76" height="48" rx="6" fill="var(--tint)" stroke="var(--blue)" stroke-width="1.3"/>
+        <text x="102" y="303" text-anchor="middle" class="accent heavy" style="font-size:15.5px">跨两行</text>
+        <text x="102" y="323" text-anchor="middle" class="accent" style="font-size:15px">才闭合</text>
       </g>
       <g v-else>
         <!-- Step 3: row-to-fragment correspondence badges -->
-        <rect x="64" y="291" width="84" height="30" rx="15" fill="#F8FAFC" stroke="#66758A" stroke-width="1.3"/>
-        <text x="106" y="311" text-anchor="middle" class="heavy" style="font-size:15.5px">行2 → 甲</text>
-        <rect x="64" y="340" width="84" height="30" rx="15" fill="var(--tint)" stroke="var(--blue)" stroke-width="1.4"/>
-        <text x="106" y="360" text-anchor="middle" class="accent heavy" style="font-size:15.5px">行3 → 乙</text>
+        <rect x="64" y="291" width="88" height="30" rx="15" fill="#F8FAFC" stroke="#66758A" stroke-width="1.3"/>
+        <text x="108" y="311" text-anchor="middle" class="heavy" style="font-size:16px">行2 → 甲</text>
+        <rect x="64" y="340" width="88" height="30" rx="15" fill="var(--tint)" stroke="var(--blue)" stroke-width="1.4"/>
+        <text x="108" y="360" text-anchor="middle" class="accent heavy" style="font-size:16px">行3 → 乙</text>
       </g>
 
-      <!-- Table outer container (x=156..1216, width=1060) -->
-      <rect x="156" y="190" width="1060" height="190" rx="8" fill="#FFFFFF" stroke="#CFD7E2" stroke-width="1.6"/>
+      <!-- Table outer container (x=162..1216, width=1054) -->
+      <rect x="162" y="190" width="1054" height="190" rx="8" fill="#FFFFFF" stroke="#CFD7E2" stroke-width="1.6"/>
       <!-- Table header bar -->
-      <path d="M157 198Q157 191 164 191H1208Q1215 191 1215 198V232H157Z" fill="#F3F5F8"/>
-      <line x1="156" y1="232" x2="1216" y2="232" stroke="#66758A" stroke-width="1.8"/>
+      <path d="M163 198Q163 191 170 191H1208Q1215 191 1215 198V232H163Z" fill="#F3F5F8"/>
+      <line x1="162" y1="232" x2="1216" y2="232" stroke="#66758A" stroke-width="1.8"/>
 
       <!-- Column headers -->
-      <text x="194" y="219" text-anchor="middle" class="hint heavy" style="font-size:18.5px">行号</text>
-      <text x="252" y="219" class="hint heavy" style="font-size:18.5px">服务对象</text>
+      <text x="198" y="219" text-anchor="middle" class="hint heavy" style="font-size:18.5px">行号</text>
+      <text x="254" y="219" class="hint heavy" style="font-size:18.5px">服务对象</text>
       <text x="458" y="219" class="hint heavy" style="font-size:18.5px">当前状态</text>
       <text x="802" y="219" class="hint heavy" style="font-size:18.5px">办理方式</text>
 
       <!-- Table rows (exact L1 guide-original.md alignment) -->
       <g v-for="entry in rows" :key="entry.row">
-        <line v-if="entry.row > 1" x1="156" :y1="rowY(entry.row)" x2="1216" :y2="rowY(entry.row)" stroke="#E2E8F0" stroke-width="1.3"/>
+        <line v-if="entry.row > 1" x1="162" :y1="rowY(entry.row)" x2="1216" :y2="rowY(entry.row)" stroke="#E2E8F0" stroke-width="1.3"/>
 
         <!-- Row highlight backgrounds -->
-        <rect v-if="step === 0 && entry.row === 3" x="157" :y="rowY(3) + 1" width="1058" height="47" fill="var(--tint)"/>
-        <rect v-else-if="step === 1 && entry.row >= 2" x="157" :y="rowY(entry.row) + 1" width="1058" height="47"
+        <rect v-if="step === 0 && entry.row === 3" x="163" :y="rowY(3) + 1" width="1052" height="47" fill="var(--tint)"/>
+        <rect v-else-if="step === 1 && entry.row >= 2" x="163" :y="rowY(entry.row) + 1" width="1052" height="47"
               :fill="entry.row === 2 ? '#F8FAFC' : 'var(--tint)'"/>
-        <rect v-else-if="step === 2 && entry.row === 1" x="157" :y="rowY(1) + 1" width="1058" height="47" fill="var(--tint)"/>
-        <rect v-else-if="step === 3 && entry.row === 3" x="157" :y="rowY(3) + 1" width="1058" height="47" fill="#F8FAFC"/>
+        <rect v-else-if="step === 2 && entry.row === 1" x="163" :y="rowY(1) + 1" width="1052" height="47" fill="var(--tint)"/>
+        <rect v-else-if="step === 3 && entry.row === 3" x="163" :y="rowY(3) + 1" width="1052" height="47" fill="#F8FAFC"/>
 
         <!-- Visible row content vs omitted rows -->
         <template v-if="step >= 3 - entry.row">
-          <text x="194" :y="rowY(entry.row) + 32" text-anchor="middle" style="font-size:20.5px"
+          <text x="198" :y="rowY(entry.row) + 32" text-anchor="middle" style="font-size:20.5px"
                 :class="step === 3 && entry.row === 3 ? 'accent heavy' : 'heavy'">{{ entry.row }}</text>
-          <text x="252" :y="rowY(entry.row) + 32" style="font-size:21px"
+          <text x="254" :y="rowY(entry.row) + 32" style="font-size:21px"
                 :class="entry.row === 1 && step >= 2 ? 'accent heavy' : entry.row > 1 ? 'heavy' : ''">
             {{ entry.row === 1 ? entry.subject : '同上' }}
           </text>
@@ -113,15 +113,15 @@ const stageBadges = [
           </g>
           <g v-else-if="step === 1 && entry.row === 2">
             <rect x="304" :y="rowY(2) + 11" width="96" height="27" rx="13.5" fill="#FFFFFF" stroke="var(--blue)" stroke-width="1.3"/>
-            <text x="352" :y="rowY(2) + 30" text-anchor="middle" class="accent heavy" style="font-size:15px">仍未闭合</text>
+            <text x="352" :y="rowY(2) + 30" text-anchor="middle" class="accent heavy" style="font-size:15.5px">仍未闭合</text>
           </g>
 
           <text x="458" :y="rowY(entry.row) + 32" style="font-size:20.5px">{{ entry.state }}</text>
           <text x="802" :y="rowY(entry.row) + 32" style="font-size:20.5px">{{ entry.action }}</text>
         </template>
         <template v-else>
-          <text x="194" :y="rowY(entry.row) + 32" text-anchor="middle" class="source" style="font-size:19px">—</text>
-          <text x="252" :y="rowY(entry.row) + 32" class="source" style="font-size:19px">
+          <text x="198" :y="rowY(entry.row) + 32" text-anchor="middle" class="source" style="font-size:19px">—</text>
+          <text x="254" :y="rowY(entry.row) + 32" class="source" style="font-size:19px">
             …（{{ step === 0 ? '未落入该孤立片段' : '仍未落入相邻重叠范围' }}）
           </text>
         </template>
@@ -158,18 +158,18 @@ const stageBadges = [
 
       <!-- Left visual: Chunk overlap window diagram (G3-R02 explicit row-level analogy badge) -->
       <text x="86" y="438" class="hint heavy" style="font-size:18.5px">相邻重叠（Overlap）窗口</text>
-      <rect x="314" y="418" width="208" height="26" rx="13" fill="var(--tint)" stroke="var(--blue)" stroke-width="1.2"/>
-      <text x="418" y="436" text-anchor="middle" class="accent heavy" style="font-size:15px">按行示意（非参数值）</text>
+      <rect x="314" y="418" width="212" height="26" rx="13" fill="var(--tint)" stroke="var(--blue)" stroke-width="1.2"/>
+      <text x="420" y="436" text-anchor="middle" class="accent heavy" style="font-size:15.5px">按行示意（非参数值）</text>
       <rect x="86" y="458" width="256" height="72" rx="8" fill="#F8FAFC" stroke="#66758A" stroke-width="1.6"/>
       <text x="176" y="491" text-anchor="middle" class="heavy" style="font-size:17.5px">前一段（含行 2）</text>
-      <text x="176" y="516" text-anchor="middle" class="hint" style="font-size:15.5px">服务对象：同上</text>
+      <text x="176" y="516" text-anchor="middle" class="hint" style="font-size:16px">服务对象：同上</text>
 
       <rect x="266" y="458" width="256" height="72" rx="8" fill="none" stroke="var(--blue)" stroke-width="2" stroke-dasharray="6 4"/>
       <rect x="266" y="459" width="76" height="70" fill="var(--tint)" opacity="0.85"/>
-      <text x="304" y="490" text-anchor="middle" class="accent heavy" style="font-size:15.5px">重叠区</text>
-      <text x="304" y="512" text-anchor="middle" class="accent" style="font-size:14.5px">行 2</text>
+      <text x="304" y="490" text-anchor="middle" class="accent heavy" style="font-size:16px">重叠区</text>
+      <text x="304" y="513" text-anchor="middle" class="accent" style="font-size:15.5px">行 2</text>
       <text x="432" y="491" text-anchor="middle" class="accent heavy" style="font-size:17.5px">当前段（行 3）</text>
-      <text x="432" y="516" text-anchor="middle" class="accent" style="font-size:15.5px">服务对象：同上</text>
+      <text x="432" y="516" text-anchor="middle" class="accent" style="font-size:16px">服务对象：同上</text>
 
       <text x="86" y="564" class="source" style="font-size:17px">相邻重叠带回第 2 行，但仍未触及第 1 行“普通图书”。</text>
 

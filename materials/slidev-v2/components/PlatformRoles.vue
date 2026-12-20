@@ -43,7 +43,7 @@ const { $clicks: step } = useSlideContext()
 <style scoped>
 .platform-roles {
   position: absolute; inset: 168px 64px 92px;
-  display: grid; grid-template-columns: 472px 1fr; gap: 64px; align-items: center;
+  display: grid; grid-template-columns: 420px 1fr; gap: 48px; align-items: center;
 }
 .central-role { padding-bottom: 12px; }
 .role-lead { font-size: 27px; color: var(--muted); margin-bottom: 16px; }

@@ -93,47 +93,47 @@ const barRowY = i => 394 + i * 58
         成对打分排序（教学示例分）
       </text>
 
-      <!-- Unordered candidate identity cards (x=84..282) -->
+      <!-- Unordered candidate identity cards (x=84..300) -->
       <g v-for="(id, i) in pool" :key="'pool-' + id" :transform="`translate(84 ${rowY(i) - 28})`">
-        <rect x="0" y="0" width="204" height="50" rx="8" fill="#F8FAFC"
+        <rect x="0" y="0" width="216" height="50" rx="8" fill="#F8FAFC"
               :stroke="id === '乙' ? '#141923' : '#CBD5E1'" :stroke-width="id === '乙' ? 1.8 : 1.3"/>
-        <text x="18" y="33" class="heavy" style="font-size:23px">{{ id }}</text>
-        <text x="52" y="32" style="font-size:18px" :class="{ heavy: id === '乙' }">{{ rules[id].brief }}</text>
+        <text x="16" y="33" class="heavy" style="font-size:23px">{{ id }}</text>
+        <text x="48" y="32" style="font-size:18px" :class="{ heavy: id === '乙' }">{{ rules[id].brief }}</text>
         <!-- Explicit text badge marking business-applicable clause 乙 WITHOUT relying on blue color -->
-        <rect v-if="id === '乙'" x="132" y="13" width="62" height="24" rx="12" fill="#141923"/>
-        <text v-if="id === '乙'" x="163" y="30" text-anchor="middle" style="font-size:13.5px; fill:#FFFFFF" class="heavy">本题适用</text>
+        <rect v-if="id === '乙'" x="132" y="12" width="76" height="26" rx="13" fill="#141923"/>
+        <text v-if="id === '乙'" x="170" y="30" text-anchor="middle" style="font-size:15px; fill:#FFFFFF" class="heavy">本题适用</text>
       </g>
 
       <!-- Step 0: Reminder inside left box that scores are not computed yet -->
       <g v-if="step === 0">
-        <rect x="312" y="386" width="286" height="178" rx="10" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.4" stroke-dasharray="5 4"/>
-        <text x="455" y="432" text-anchor="middle" class="heavy" style="font-size:19.5px">尚未排序</text>
-        <text x="455" y="468" text-anchor="middle" class="hint" style="font-size:17.5px">重排仅给已有候选重新排序</text>
-        <text x="455" y="500" text-anchor="middle" class="hint" style="font-size:17.5px">若某条款未在召回阶段进入候选，</text>
-        <text x="455" y="532" text-anchor="middle" class="heavy" style="font-size:18px">重排无法将其补回。</text>
+        <rect x="318" y="386" width="286" height="178" rx="10" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.4" stroke-dasharray="5 4"/>
+        <text x="461" y="432" text-anchor="middle" class="heavy" style="font-size:19.5px">尚未排序</text>
+        <text x="461" y="468" text-anchor="middle" class="hint" style="font-size:17.5px">重排仅给已有候选重新排序</text>
+        <text x="461" y="500" text-anchor="middle" class="hint" style="font-size:17.5px">若某条款未在召回阶段进入候选，</text>
+        <text x="461" y="532" text-anchor="middle" class="heavy" style="font-size:18px">重排无法将其补回。</text>
       </g>
 
       <!-- Steps 1–3: Bump-chart rank transition lines + ranked scores -->
       <g v-else>
         <g v-for="(id, i) in ranked" :key="'rank-' + id">
           <!-- Smooth bump curve from pool slot to ranked slot -->
-          <path :d="`M288 ${rowY(pool.indexOf(id)) - 3} C334 ${rowY(pool.indexOf(id)) - 3}, 346 ${rowY(i) - 3}, 394 ${rowY(i) - 3}`"
+          <path :d="`M300 ${rowY(pool.indexOf(id)) - 3} C342 ${rowY(pool.indexOf(id)) - 3}, 354 ${rowY(i) - 3}, 396 ${rowY(i) - 3}`"
                 :stroke="step === 1 && id === '乙' ? 'var(--blue)' : '#66758A'"
                 :stroke-width="step === 1 && id === '乙' ? 3 : 2" fill="none"/>
 
-          <!-- Ranked item card (x=398..612) -->
-          <rect x="398" :y="rowY(i) - 28" width="214" height="50" rx="8"
+          <!-- Ranked item card (x=400..614) -->
+          <rect x="400" :y="rowY(i) - 28" width="214" height="50" rx="8"
                 :fill="step === 1 && id === '乙' ? 'var(--tint)' : '#FFFFFF'"
                 :stroke="step === 1 && id === '乙' ? 'var(--blue)' : '#CBD5E1'"
                 :stroke-width="step === 1 && id === '乙' ? 2 : 1.4"/>
-          <text x="414" :y="rowY(i) + 4" class="hint" style="font-size:17px">第 {{ i + 1 }} 名</text>
-          <text x="486" :y="rowY(i) + 5" class="heavy" :class="{ accent: step === 1 && id === '乙' }" style="font-size:23px">{{ id }}</text>
-          <text x="598" :y="rowY(i) + 5" text-anchor="end" class="rank-num"
+          <text x="416" :y="rowY(i) + 4" class="hint" style="font-size:17px">第 {{ i + 1 }} 名</text>
+          <text x="488" :y="rowY(i) + 5" class="heavy" :class="{ accent: step === 1 && id === '乙' }" style="font-size:23px">{{ id }}</text>
+          <text x="600" :y="rowY(i) + 5" text-anchor="end" class="rank-num"
                 :class="{ accent: step === 1 && id === '乙' }">{{ scores[id].toFixed(2) }}</text>
         </g>
 
         <text x="84" y="596" class="source" style="font-size:16.5px">
-          相关性高分（甲 0.94）≠ 业务适用（乙 · 已被预约）；两项分属不同任务。
+          相关性高分（甲 0.94）≠ 业务适用（乙 · 已被预约），分属不同任务。
         </text>
       </g>
     </g>
@@ -226,7 +226,7 @@ const barRowY = i => 394 + i * 58
                 :stroke-dasharray="step === 3 && id === '乙' ? '5 3' : 'none'"/>
           <!-- Direct score value left-aligned inside bar so decimals stay aligned and clear of the 0.85 threshold line -->
           <text :x="barOriginX + 10" y="1" text-anchor="start"
-                :style="{ fontSize: '15.5px', fill: output.includes(id) ? '#FFFFFF' : '#485568' }" class="heavy">
+                :style="{ fontSize: '16px', fill: output.includes(id) ? '#FFFFFF' : '#485568' }" class="heavy">
             {{ scores[id].toFixed(2) }}
           </text>
 
@@ -240,15 +240,15 @@ const barRowY = i => 394 + i * 58
         <!-- Step 2: Horizontal Top K = 2 cutoff guide between row 2 (乙) and row 3 (丙) -->
         <g v-if="step === 2">
           <line x1="676" y1="477" x2="1194" y2="477" stroke="var(--blue)" stroke-width="2" stroke-dasharray="6 5"/>
-          <rect x="944" y="464" width="132" height="26" rx="13" fill="var(--tint)" stroke="var(--blue)" stroke-width="1.2"/>
-          <text x="1010" y="482" text-anchor="middle" class="accent heavy" style="font-size:15px">Top K = 2 截断</text>
+          <rect x="938" y="463" width="144" height="28" rx="14" fill="var(--tint)" stroke="var(--blue)" stroke-width="1.2"/>
+          <text x="1010" y="482" text-anchor="middle" class="accent heavy" style="font-size:16px">Top K = 2 截断</text>
         </g>
 
         <!-- Step 3: Exact vertical threshold line at 0.85 on the shared 0–1 scale -->
         <g v-if="threshold !== null">
           <line :x1="barOriginX + scale * threshold" y1="356" :x2="barOriginX + scale * threshold" y2="542"
                 stroke="var(--blue)" stroke-width="2.6" stroke-dasharray="6 5"/>
-          <text :x="barOriginX + scale * threshold" y="560" text-anchor="middle" class="accent heavy" style="font-size:15.5px">
+          <text :x="barOriginX + scale * threshold" y="560" text-anchor="middle" class="accent heavy" style="font-size:16px">
             0.85
           </text>
         </g>

@@ -79,12 +79,12 @@ function nodeSub(n) {
       <path d="M276 -6H308" stroke="#66758A" stroke-width="2" stroke-dasharray="6 4" fill="none" :marker-end="`url(#${tip}1)`"/>
       <text x="318" class="source" style="font-size:17.5px">核心数据流（虚线 · 变量读取）</text>
 
-      <rect x="594" y="-20" width="84" height="24" rx="5" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1.2"/>
-      <text x="636" y="-3" text-anchor="middle" class="plan-var" style="font-size:15px; fill:#141923">var.field</text>
-      <text x="688" class="source" style="font-size:17.5px">关键数据对象</text>
+      <rect x="594" y="-21" width="98" height="26" rx="5" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1.2"/>
+      <text x="643" y="-3" text-anchor="middle" class="plan-var" style="font-size:16px; fill:#141923">var.field</text>
+      <text x="702" class="source" style="font-size:17.5px">关键数据对象</text>
 
-      <rect x="818" y="-20" width="44" height="24" rx="12" fill="#F8FAFC" stroke="#66758A" stroke-width="1.5"/>
-      <text x="872" class="source" style="font-size:17.5px">输入 / 直接回复端点</text>
+      <rect x="832" y="-20" width="44" height="24" rx="12" fill="#F8FAFC" stroke="#66758A" stroke-width="1.5"/>
+      <text x="886" class="source" style="font-size:17.5px">输入 / 直接回复端点</text>
     </g>
 
     <!-- ==================== UPPER LANE: DEDICATED 3-TRACK DATA BUS ==================== -->
@@ -189,8 +189,8 @@ function nodeSub(n) {
       <text x="712" y="468" text-anchor="middle" class="hint" style="font-size:16px">
         判空 <tspan class="plan-var">result</tspan>
       </text>
-      <rect x="838" y="452" width="96" height="26" rx="13" fill="var(--tint)" stroke="var(--blue)" stroke-width="1.2"/>
-      <text x="886" y="470" text-anchor="middle" class="accent heavy" style="font-size:15.5px">非空 ELSE</text>
+      <rect x="834" y="452" width="104" height="26" rx="13" fill="var(--tint)" stroke="var(--blue)" stroke-width="1.2"/>
+      <text x="886" y="470" text-anchor="middle" class="accent heavy" style="font-size:16px">非空 ELSE</text>
     </g>
 
     <!-- All steps: LLM.text badge cleanly below n5 -> n6 -->

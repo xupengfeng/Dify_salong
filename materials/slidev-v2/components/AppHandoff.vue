@@ -45,7 +45,7 @@ const { $clicks: step } = useSlideContext()
 </template>
 
 <style scoped>
-.handoff { display:grid; grid-template-columns:1fr 536px; gap:74px; margin-top:54px; }
+.handoff { display:grid; grid-template-columns:1fr 596px; gap:40px; margin-top:54px; }
 .handoff > div { border-top:2px solid var(--line); padding-top:22px; }
 .handoff p + p, .handoff .evidence { margin-top:20px; }
 .handoff .evidence { margin-bottom:16px; }

@@ -54,7 +54,7 @@ const unionOutline = `M0 ${-h.toFixed(2)} A${radius} ${radius} 0 1 0 0 ${h.toFix
       <text x="492" y="242" text-anchor="end" class="hint heavy" style="font-size:17.5px">候选：{ 甲, 乙 }</text>
       <text x="82" y="284" style="font-size:19.5px">比较查询与片段的语义向量相似度。</text>
       <text x="82" y="317" class="hint" style="font-size:17.5px">捕捉近义表达（如“排队等书”↔“已预约”）。</text>
-      <text x="82" y="344" class="source" style="font-size:15.5px">语义相近仍可能同时召回反义条件条款甲。</text>
+      <text x="82" y="344" class="source" style="font-size:16px">语义相近仍可能同时召回反义条件条款甲。</text>
 
       <!-- Channel 2: Full-Text Retrieval (explicitly concept of term matching + ranking, NOT strict exact match) -->
       <rect x="64" y="370" width="446" height="148" rx="10" fill="#FFFFFF" stroke="#66758A" stroke-width="1.6"/>
@@ -63,7 +63,7 @@ const unionOutline = `M0 ${-h.toFixed(2)} A${radius} ${radius} 0 1 0 0 ${h.toFix
       <text x="492" y="406" text-anchor="end" class="hint heavy" style="font-size:17.5px">候选：{ 乙, 丙 }</text>
       <text x="82" y="448" style="font-size:19.5px">基于分词词项匹配与词项相关排序机制。</text>
       <text x="82" y="481" class="hint" style="font-size:17.5px">匹配“普通图书”“预约”等词（非严格等值）。</text>
-      <text x="82" y="508" class="source" style="font-size:15.5px">逾期条款丙因含“普通图书”也可能被词项召回。</text>
+      <text x="82" y="508" class="source" style="font-size:16px">逾期条款丙因含“普通图书”也可能被词项召回。</text>
 
       <!-- Shared Clause Identity Legend (L1 table 1 rows 1–3, tracking 丙 newly introduced here) -->
       <rect x="64" y="534" width="446" height="84" rx="9" fill="#F8FAFC" stroke="#CFD7E2" stroke-width="1.4"/>
@@ -83,8 +83,8 @@ const unionOutline = `M0 ${-h.toFixed(2)} A${radius} ${radius} 0 1 0 0 ${h.toFix
       <text x="554" y="239" class="heavy" :class="{ accent: step === 2 }" style="font-size:20.5px">
         {{ step === 0 ? '① 分路返回候选集合（共 4 项）' : step === 1 ? '② 识别两路交集（同一片段标识）' : '③ 按片段标识去重并集（3 个独立片段）' }}
       </text>
-      <rect x="1030" y="218" width="166" height="27" rx="13.5" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.2"/>
-      <text x="1113" y="237" text-anchor="middle" class="hint" style="font-size:15.5px">集合合并 · 未排序无分</text>
+      <rect x="1012" y="218" width="184" height="28" rx="14" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.2"/>
+      <text x="1104" y="237" text-anchor="middle" class="hint" style="font-size:16px">集合合并 · 未排序无分</text>
 
       <!-- Set graphic center (cx=874, cy=420) -->
       <g transform="translate(874 420)" text-anchor="middle">
@@ -99,7 +99,7 @@ const unionOutline = `M0 ${-h.toFixed(2)} A${radius} ${radius} 0 1 0 0 ${h.toFix
             <g v-for="(id, j) in route.items" :key="id" :transform="`translate(${j ? 54 : -54} -8)`">
               <text class="heavy" style="font-size:34px">{{ id }}</text>
               <text y="32" style="font-size:18px">{{ rules[id].brief }}</text>
-              <text y="55" class="source" style="font-size:15px">表一第 {{ rules[id].row }} 行</text>
+              <text y="55" class="source" style="font-size:16px">表一第 {{ rules[id].row }} 行</text>
             </g>
           </g>
           <text y="170" class="hint heavy" style="font-size:17.5px">
@@ -124,7 +124,7 @@ const unionOutline = `M0 ${-h.toFixed(2)} A${radius} ${radius} 0 1 0 0 ${h.toFix
           <g v-for="(id, i) in union" :key="'s1-' + id" :transform="`translate(${(i - 1) * 134} -8)`">
             <text class="heavy" :class="{ accent: common.includes(id) }" style="font-size:34px">{{ id }}</text>
             <text y="32" :class="{ 'accent heavy': common.includes(id) }" style="font-size:17.5px">{{ rules[id].brief }}</text>
-            <text y="54" :class="common.includes(id) ? 'accent' : 'source'" style="font-size:14.5px">表一第 {{ rules[id].row }} 行</text>
+            <text y="55" :class="common.includes(id) ? 'accent' : 'source'" style="font-size:16px">表一第 {{ rules[id].row }} 行</text>
           </g>
 
           <!-- Intersection identity callout -->
@@ -140,11 +140,11 @@ const unionOutline = `M0 ${-h.toFixed(2)} A${radius} ${radius} 0 1 0 0 ${h.toFix
           <g v-for="(id, i) in union" :key="'s2-' + id" :transform="`translate(${(i - 1) * 134} -8)`">
             <text class="heavy" style="font-size:34px">{{ id }}</text>
             <text y="32" style="font-size:17.5px">{{ rules[id].brief }}</text>
-            <text y="54" class="source" style="font-size:14.5px">表一第 {{ rules[id].row }} 行</text>
+            <text y="55" class="source" style="font-size:16px">表一第 {{ rules[id].row }} 行</text>
           </g>
 
-          <rect x="-296" y="150" width="592" height="32" rx="16" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1.3"/>
-          <text y="171" class="hint heavy" style="font-size:15.5px">按片段标识去重（非按分数或字面去重）；混合检索不等同于简单求并集</text>
+          <rect x="-298" y="150" width="596" height="32" rx="16" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1.3"/>
+          <text y="171" class="hint heavy" style="font-size:16px">按片段标识去重（非按分数或字面去重）；混合检索不等同于简单求并集</text>
         </g>
       </g>
     </g>
