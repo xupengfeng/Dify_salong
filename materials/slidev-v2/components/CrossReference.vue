@@ -83,7 +83,7 @@ const tipGreen = 'p33-tip-green-' + useId()
       <text x="1020" y="286" class="hint" style="font-size:16px">✓ 普通图书</text>
       <text x="1020" y="311" class="hint" style="font-size:16px">✓ 尚未到期</text>
       <text x="1020" y="336" class="hint" style="font-size:16px">✓ 无人预约</text>
-      <text x="1020" y="362" class="heavy" style="font-size:15.5px">→ 我的借阅 · 续借</text>
+      <text x="1020" y="362" class="heavy" style="font-size:15.5px">→ 我的借阅 · 申请续借</text>
 
       <text x="580" y="384" class="source" style="font-size:15px">
         仅支撑第一项“申请续借”入口；不包含提交后如何核对到期日。
