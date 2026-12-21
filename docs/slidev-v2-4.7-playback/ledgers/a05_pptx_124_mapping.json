@@ -1,0 +1,1862 @@
+[
+  {
+    "physicalSlide": 1,
+    "logicalPage": "P01",
+    "step": 0,
+    "maxClicks": 0,
+    "pngFile": "p01-0.png",
+    "pngSize": [
+      1920,
+      1080
+    ],
+    "noteSource": "slides.md P01 全段（无 [click]）",
+    "noteChars": 227,
+    "notePreview": "[当前位置：P01（共 1 态 · 完整画面）] **0–1 分钟 · 开场** 今天先认识 Dify 在 AI 应用开发中承担的工作。接下来拆开模型输入、工作流、检索和工具调用的",
+    "hyperlinksAdded": 0
+  },
+  {
+    "physicalSlide": 2,
+    "logicalPage": "P02",
+    "step": 0,
+    "maxClicks": 2,
+    "pngFile": "p02-0.png",
+    "pngSize": [
+      1920,
+      1080
+    ],
+    "noteSource": "slides.md P02 段 0（首态，首个 [click] 之前）",
+    "noteChars": 116,
+    "notePreview": "[当前位置：P02 · 第 1/3 态（首态）] **1–3 分钟 · P02 引导提问与过渡** 先请大家扫读左侧会议原文：小林与小周两项任务均已定案，仅小林有明确期限。先抛一个",
+    "hyperlinksAdded": 0
+  },
+  {
+    "physicalSlide": 3,
+    "logicalPage": "P02",
+    "step": 1,
+    "maxClicks": 2,
+    "pngFile": "p02-1.png",
+    "pngSize": [
+      1920,
+      1080
+    ],
+    "noteSource": "slides.md P02 段 1（第 1 个 [click] 之后）",
+    "noteChars": 128,
+    "notePreview": "[当前位置：P02 · 第 2/3 态（第 1/2 次揭示）] **1–3 分钟 · P02 引导提问与过渡** 核对右侧本机试运行整理结果（未使用 JSON Schema，仅按文",
+    "hyperlinksAdded": 0
+  },
+  {
+    "physicalSlide": 4,
+    "logicalPage": "P02",
+    "step": 2,
+    "maxClicks": 2,
+    "pngFile": "p02-2.png",
+    "pngSize": [
+      1920,
+      1080
+    ],
+    "noteSource": "slides.md P02 段 2（第 2 个 [click] 之后）",
+    "noteChars": 143,
+    "notePreview": "[当前位置：P02 · 第 3/3 态（第 2/2 次揭示）] **1–3 分钟 · P02 引导提问与过渡** 再看“签到”：因尚属讨论未决项，被排除在清单之外。将规则、字段和缺",
+    "hyperlinksAdded": 0
+  },
+  {
+    "physicalSlide": 5,
+    "logicalPage": "P03",
+    "step": 0,
+    "maxClicks": 1,
+    "pngFile": "p03-0.png",
+    "pngSize": [
+      1920,
+      1080
+    ],
+    "noteSource": "slides.md P03 段 0（首态，首个 [click] 之前）",
+    "noteChars": 138,
+    "notePreview": "[当前位置：P03 · 第 1/2 态（首态）] **3–5 分钟 · P03 工程分工与选型过渡** 借刚才“检查投影设备”的例子区分右侧四类角色：终端产品管交互、模型服务管推理",
+    "hyperlinksAdded": 0
+  },
+  {
+    "physicalSlide": 6,
+    "logicalPage": "P03",
+    "step": 1,
+    "maxClicks": 1,
+    "pngFile": "p03-1.png",
+    "pngSize": [
+      1920,
+      1080
+    ],
+    "noteSource": "slides.md P03 段 1（第 1 个 [click] 之后）",
+    "noteChars": 163,
+    "notePreview": "[当前位置：P03 · 第 2/2 态（第 1/1 次揭示）] **3–5 分钟 · P03 工程分工与选型过渡** 再切回左侧 Dify 定位：它把模型、知识和工具收拢到可视化编",
+    "hyperlinksAdded": 0
+  },
+  {
+    "physicalSlide": 7,
+    "logicalPage": "P04",
+    "step": 0,
+    "maxClicks": 2,
+    "pngFile": "p04-0.png",
+    "pngSize": [
+      1920,
+      1080
+    ],
+    "noteSource": "slides.md P04 段 0（首态，首个 [click] 之前）",
+    "noteChars": 154,
+    "notePreview": "[当前位置：P04 · 第 1/3 态（首态）] **5–8 分钟 · P04 分层阅读与技术限定** 先从顶部的 Web App 与应用 API 两条入口往下看：编排层以 Wor",
+    "hyperlinksAdded": 0
+  },
+  {
+    "physicalSlide": 8,
+    "logicalPage": "P04",
+    "step": 1,
+    "maxClicks": 2,
+    "pngFile": "p04-1.png",
+    "pngSize": [
+      1920,
+      1080
+    ],
+    "noteSource": "slides.md P04 段 1（第 1 个 [click] 之后）",
+    "noteChars": 211,
+    "notePreview": "[当前位置：P04 · 第 2/3 态（第 1/2 次揭示）] **5–8 分钟 · P04 分层阅读与技术限定** 中间三项按需调用：模型接入覆盖 LLM、向量与重排；知识库负责",
+    "hyperlinksAdded": 0
+  },
+  {
+    "physicalSlide": 9,
+    "logicalPage": "P04",
+    "step": 2,
+    "maxClicks": 2,
+    "pngFile": "p04-2.png",
+    "pngSize": [
+      1920,
+      1080
+    ],
+    "noteSource": "slides.md P04 段 2（第 2 个 [click] 之后）",
+    "noteChars": 137,
+    "notePreview": "[当前位置：P04 · 第 3/3 态（第 2/2 次揭示）] **5–8 分钟 · P04 分层阅读与技术限定** 右侧括号是常被忽略的重点：权限、模型凭据、预览调试、发布版本与",
+    "hyperlinksAdded": 0
+  },
+  {
+    "physicalSlide": 10,
+    "logicalPage": "P05",
+    "step": 0,
+    "maxClicks": 2,
+    "pngFile": "p05-0.png",
+    "pngSize": [
+      1920,
+      1080
+    ],
+    "noteSource": "slides.md P05 段 0（首态，首个 [click] 之前）",
+    "noteChars": 127,
+    "notePreview": "[当前位置：P05 · 第 1/3 态（首态）] **8–11 分钟 · P05 双维选型引导** 先对比两道典型需求：整理会议待办一次给齐输入；读者追问“那被预约了呢？”依赖前轮",
+    "hyperlinksAdded": 0
+  },
+  {
+    "physicalSlide": 11,
+    "logicalPage": "P05",
+    "step": 1,
+    "maxClicks": 2,
+    "pngFile": "p05-1.png",
+    "pngSize": [
+      1920,
+      1080
+    ],
+    "noteSource": "slides.md P05 段 1（第 1 个 [click] 之后）",
+    "noteChars": 110,
+    "notePreview": "[当前位置：P05 · 第 2/3 态（第 1/2 次揭示）] **8–11 分钟 · P05 双维选型引导** 揭晓前两项：单次确定流程选 Workflow；多轮且每轮重跑预设编",
+    "hyperlinksAdded": 0
+  },
+  {
+    "physicalSlide": 12,
+    "logicalPage": "P05",
+    "step": 2,
+    "maxClicks": 2,
+    "pngFile": "p05-2.png",
+    "pngSize": [
+      1920,
+      1080
+    ],
+    "noteSource": "slides.md P05 段 2（第 2 个 [click] 之后）",
+    "noteChars": 195,
+    "notePreview": "[当前位置：P05 · 第 3/3 态（第 2/2 次揭示）] **8–11 分钟 · P05 双维选型引导** 展开 1.18.0 经典工作室全部五类起点。重点辨析三个易混入口：",
+    "hyperlinksAdded": 0
+  },
+  {
+    "physicalSlide": 13,
+    "logicalPage": "P06",
+    "step": 0,
+    "maxClicks": 2,
+    "pngFile": "p06-0.png",
+    "pngSize": [
+      1920,
+      1080
+    ],
+    "noteSource": "slides.md P06 段 0（首态，首个 [click] 之前）",
+    "noteChars": 237,
+    "notePreview": "[当前位置：P06 · 第 1/3 态（首态）] **11–13 分钟 · P06 分层核验与逻辑授权域** 左侧是本机工作区模型配置的实机截图局部。强调工程排查习惯：工作区有配置",
+    "hyperlinksAdded": 0
+  },
+  {
+    "physicalSlide": 14,
+    "logicalPage": "P06",
+    "step": 1,
+    "maxClicks": 2,
+    "pngFile": "p06-1.png",
+    "pngSize": [
+      1920,
+      1080
+    ],
+    "noteSource": "slides.md P06 段 1（第 1 个 [click] 之后）",
+    "noteChars": 155,
+    "notePreview": "[当前位置：P06 · 第 2/3 态（第 1/2 次揭示）] **11–13 分钟 · P06 分层核验与逻辑授权域** 揭晓应用 API：由校园门户持应用密钥调用已发布应用（如",
+    "hyperlinksAdded": 0
+  },
+  {
+    "physicalSlide": 15,
+    "logicalPage": "P06",
+    "step": 2,
+    "maxClicks": 2,
+    "pngFile": "p06-2.png",
+    "pngSize": [
+      1920,
+      1080
+    ],
+    "noteSource": "slides.md P06 段 2（第 2 个 [click] 之后）",
+    "noteChars": 199,
+    "notePreview": "[当前位置：P06 · 第 3/3 态（第 2/2 次揭示）] **11–13 分钟 · P06 分层核验与逻辑授权域** 展开另两类出口：Dify 持工作区模型凭据调模型 API",
+    "hyperlinksAdded": 0
+  },
+  {
+    "physicalSlide": 16,
+    "logicalPage": "P07",
+    "step": 0,
+    "maxClicks": 2,
+    "pngFile": "p07-0.png",
+    "pngSize": [
+      1920,
+      1080
+    ],
+    "noteSource": "slides.md P07 段 0（首态，首个 [click] 之前）",
+    "noteChars": 211,
+    "notePreview": "[当前位置：P07 · 第 1/3 态（首态）] **13–15 分钟 · P07 生命周期与逆向排错过渡** 快速走一遍五阶段：需求先定验收样例 → 搭建规则与流程 → 草稿预览",
+    "hyperlinksAdded": 0
+  },
+  {
+    "physicalSlide": 17,
+    "logicalPage": "P07",
+    "step": 1,
+    "maxClicks": 2,
+    "pngFile": "p07-1.png",
+    "pngSize": [
+      1920,
+      1080
+    ],
+    "noteSource": "slides.md P07 段 1（第 1 个 [click] 之后）",
+    "noteChars": 99,
+    "notePreview": "[当前位置：P07 · 第 2/3 态（第 1/2 次揭示）] **13–15 分钟 · P07 生命周期与逆向排错过渡** 逆向回查同次请求的原文：小周时间未定，说明流程跑通与业",
+    "hyperlinksAdded": 0
+  },
+  {
+    "physicalSlide": 18,
+    "logicalPage": "P07",
+    "step": 2,
+    "maxClicks": 2,
+    "pngFile": "p07-2.png",
+    "pngSize": [
+      1920,
+      1080
+    ],
+    "noteSource": "slides.md P07 段 2（第 2 个 [click] 之后）",
+    "noteChars": 144,
+    "notePreview": "[当前位置：P07 · 第 3/3 态（第 2/2 次揭示）] **13–15 分钟 · P07 生命周期与逆向排错过渡** 明确修正路径：查变量绑定 → 查提示与规则 → 修订后",
+    "hyperlinksAdded": 0
+  },
+  {
+    "physicalSlide": 19,
+    "logicalPage": "P08",
+    "step": 0,
+    "maxClicks": 4,
+    "pngFile": "p08-0.png",
+    "pngSize": [
+      1920,
+      1080
+    ],
+    "noteSource": "slides.md P08 段 0（首态，首个 [click] 之前）",
+    "noteChars": 109,
+    "notePreview": "[当前位置：P08 · 第 1/5 态（首态）] **15–18 分钟 · P08 编码对照与概率机制解说** 从日志里常见的 Token 用量切入：请大家先直观估计，“无人预约”",
+    "hyperlinksAdded": 0
+  },
+  {
+    "physicalSlide": 20,
+    "logicalPage": "P08",
+    "step": 1,
+    "maxClicks": 4,
+    "pngFile": "p08-1.png",
+    "pngSize": [
+      1920,
+      1080
+    ],
+    "noteSource": "slides.md P08 段 1（第 1 个 [click] 之后）",
+    "noteChars": 252,
+    "notePreview": "[当前位置：P08 · 第 2/5 态（第 1/4 次揭示）] **15–18 分钟 · P08 编码对照与概率机制解说** 公布 `tiktoken 0.12.0` 仅对短语本身",
+    "hyperlinksAdded": 0
+  },
+  {
+    "physicalSlide": 21,
+    "logicalPage": "P08",
+    "step": 2,
+    "maxClicks": 4,
+    "pngFile": "p08-2.png",
+    "pngSize": [
+      1920,
+      1080
+    ],
+    "noteSource": "slides.md P08 段 2（第 2 个 [click] 之后）",
+    "noteChars": 237,
+    "notePreview": "[当前位置：P08 · 第 3/5 态（第 2/4 次揭示）] **15–18 分钟 · P08 编码对照与概率机制解说** 转向自回归五步机制：前缀送入模型后得到词表原始分 lo",
+    "hyperlinksAdded": 0
+  },
+  {
+    "physicalSlide": 22,
+    "logicalPage": "P08",
+    "step": 3,
+    "maxClicks": 4,
+    "pngFile": "p08-3.png",
+    "pngSize": [
+      1920,
+      1080
+    ],
+    "noteSource": "slides.md P08 段 3（第 3 个 [click] 之后）",
+    "noteChars": 151,
+    "notePreview": "[当前位置：P08 · 第 4/5 态（第 3/4 次揭示）] **15–18 分钟 · P08 编码对照与概率机制解说** 选出“未”接回前缀，联合概率按链式分解写作 P(x_1",
+    "hyperlinksAdded": 0
+  },
+  {
+    "physicalSlide": 23,
+    "logicalPage": "P08",
+    "step": 4,
+    "maxClicks": 4,
+    "pngFile": "p08-4.png",
+    "pngSize": [
+      1920,
+      1080
+    ],
+    "noteSource": "slides.md P08 段 4（第 4 个 [click] 之后）",
+    "noteChars": 192,
+    "notePreview": "[当前位置：P08 · 第 5/5 态（第 4/4 次揭示）] **15–18 分钟 · P08 编码对照与概率机制解说** 继而选出“明确”贴合原文。顺势点透核心认知：若从原始前",
+    "hyperlinksAdded": 0
+  },
+  {
+    "physicalSlide": 24,
+    "logicalPage": "P09",
+    "step": 0,
+    "maxClicks": 2,
+    "pngFile": "p09-0.png",
+    "pngSize": [
+      1920,
+      1080
+    ],
+    "noteSource": "slides.md P09 段 0（首态，首个 [click] 之前）",
+    "noteChars": 165,
+    "notePreview": "[当前位置：P09 · 第 1/3 态（首态）] **18–20 分钟 · P09 四要素抽象与结构化边界** 如果只写一句“请整理会议纪要”，输出极易飘移。结合左侧本机实机系统消",
+    "hyperlinksAdded": 0
+  },
+  {
+    "physicalSlide": 25,
+    "logicalPage": "P09",
+    "step": 1,
+    "maxClicks": 2,
+    "pngFile": "p09-1.png",
+    "pngSize": [
+      1920,
+      1080
+    ],
+    "noteSource": "slides.md P09 段 1（第 1 个 [click] 之后）",
+    "noteChars": 98,
+    "notePreview": "[当前位置：P09 · 第 2/3 态（第 1/2 次揭示）] **18–20 分钟 · P09 四要素抽象与结构化边界** 先落判定规则：设备检查已定案，签到未决，故先排除签到，",
+    "hyperlinksAdded": 0
+  },
+  {
+    "physicalSlide": 26,
+    "logicalPage": "P09",
+    "step": 2,
+    "maxClicks": 2,
+    "pngFile": "p09-2.png",
+    "pngSize": [
+      1920,
+      1080
+    ],
+    "noteSource": "slides.md P09 段 2（第 2 个 [click] 之后）",
+    "noteChars": 197,
+    "notePreview": "[当前位置：P09 · 第 3/3 态（第 2/2 次揭示）] **18–20 分钟 · P09 四要素抽象与结构化边界** 再落缺项处理与输出约束：缺失期限统一填“未明确”。借左",
+    "hyperlinksAdded": 0
+  },
+  {
+    "physicalSlide": 27,
+    "logicalPage": "P10",
+    "step": 0,
+    "maxClicks": 3,
+    "pngFile": "p10-0.png",
+    "pngSize": [
+      1920,
+      1080
+    ],
+    "noteSource": "slides.md P10 段 0（首态，首个 [click] 之前）",
+    "noteChars": 280,
+    "notePreview": "[当前位置：P10 · 第 1/4 态（首态）] **20–22 分钟 · P10 三概念辨析与情景示意** 先帮听众拆解工程交流中最常混用的三个“上下文”：Context Win",
+    "hyperlinksAdded": 0
+  },
+  {
+    "physicalSlide": 28,
+    "logicalPage": "P10",
+    "step": 1,
+    "maxClicks": 3,
+    "pngFile": "p10-1.png",
+    "pngSize": [
+      1920,
+      1080
+    ],
+    "noteSource": "slides.md P10 段 1（第 1 个 [click] 之后）",
+    "noteChars": 149,
+    "notePreview": "[当前位置：P10 · 第 2/4 态（第 1/3 次揭示）] **20–22 分钟 · P10 三概念辨析与情景示意** 用会议记录教学情景示意区分“资料可用”与“本轮选入”：假",
+    "hyperlinksAdded": 0
+  },
+  {
+    "physicalSlide": 29,
+    "logicalPage": "P10",
+    "step": 2,
+    "maxClicks": 3,
+    "pngFile": "p10-2.png",
+    "pngSize": [
+      1920,
+      1080
+    ],
+    "noteSource": "slides.md P10 段 2（第 2 个 [click] 之后）",
+    "noteChars": 123,
+    "notePreview": "[当前位置：P10 · 第 3/4 态（第 2/3 次揭示）] **20–22 分钟 · P10 三概念辨析与情景示意** 揭晓：假设记录 B 未被选入本轮实际上下文，只能依 A ",
+    "hyperlinksAdded": 0
+  },
+  {
+    "physicalSlide": 30,
+    "logicalPage": "P10",
+    "step": 3,
+    "maxClicks": 3,
+    "pngFile": "p10-3.png",
+    "pngSize": [
+      1920,
+      1080
+    ],
+    "noteSource": "slides.md P10 段 3（第 3 个 [click] 之后）",
+    "noteChars": 205,
+    "notePreview": "[当前位置：P10 · 第 4/4 态（第 3/3 次揭示）] **20–22 分钟 · P10 三概念辨析与情景示意** 切换到借阅助手的配置示意节选（依据配置说明消息布局，不冒",
+    "hyperlinksAdded": 0
+  },
+  {
+    "physicalSlide": 31,
+    "logicalPage": "P11",
+    "step": 0,
+    "maxClicks": 2,
+    "pngFile": "p11-0.png",
+    "pngSize": [
+      1920,
+      1080
+    ],
+    "noteSource": "slides.md P11 段 0（首态，首个 [click] 之前）",
+    "noteChars": 137,
+    "notePreview": "[当前位置：P11 · 第 1/3 态（首态）] **22–24 分钟 · P11 输出形态反推模型角色** 先遮住模型名，只看同一借阅问题对应的三种输出形态——数值向量、候选次序",
+    "hyperlinksAdded": 0
+  },
+  {
+    "physicalSlide": 32,
+    "logicalPage": "P11",
+    "step": 1,
+    "maxClicks": 2,
+    "pngFile": "p11-1.png",
+    "pngSize": [
+      1920,
+      1080
+    ],
+    "noteSource": "slides.md P11 段 1（第 1 个 [click] 之后）",
+    "noteChars": 183,
+    "notePreview": "[当前位置：P11 · 第 2/3 态（第 1/2 次揭示）] **22–24 分钟 · P11 输出形态反推模型角色** 揭晓三类模型分工：Embedding 编码语义向量（文档",
+    "hyperlinksAdded": 0
+  },
+  {
+    "physicalSlide": 33,
+    "logicalPage": "P11",
+    "step": 2,
+    "maxClicks": 2,
+    "pngFile": "p11-2.png",
+    "pngSize": [
+      1920,
+      1080
+    ],
+    "noteSource": "slides.md P11 段 2（第 2 个 [click] 之后）",
+    "noteChars": 132,
+    "notePreview": "[当前位置：P11 · 第 3/3 态（第 2/2 次揭示）] **22–24 分钟 · P11 输出形态反推模型角色** 过渡追问：相关性排第一的条款满足“无人预约”，若读者说“",
+    "hyperlinksAdded": 0
+  },
+  {
+    "physicalSlide": 34,
+    "logicalPage": "P12",
+    "step": 0,
+    "maxClicks": 3,
+    "pngFile": "p12-0.png",
+    "pngSize": [
+      1920,
+      1080
+    ],
+    "noteSource": "slides.md P12 段 0（首态，首个 [click] 之前）",
+    "noteChars": 236,
+    "notePreview": "[当前位置：P12 · 第 1/4 态（首态）] **24–27 分钟 · P12 两套机制与实机排错范式** 把工作流拆成两条线索讲解：控制流决定路径（本机三节点实测串行，通用编",
+    "hyperlinksAdded": 0
+  },
+  {
+    "physicalSlide": 35,
+    "logicalPage": "P12",
+    "step": 1,
+    "maxClicks": 3,
+    "pngFile": "p12-1.png",
+    "pngSize": [
+      1920,
+      1080
+    ],
+    "noteSource": "slides.md P12 段 1（第 1 个 [click] 之后）",
+    "noteChars": 194,
+    "notePreview": "[当前位置：P12 · 第 2/4 态（第 1/3 次揭示）] **24–27 分钟 · P12 两套机制与实机排错范式** 放大三节点局部核对具体绑定：LLM 读 `meetin",
+    "hyperlinksAdded": 0
+  },
+  {
+    "physicalSlide": 36,
+    "logicalPage": "P12",
+    "step": 2,
+    "maxClicks": 3,
+    "pngFile": "p12-2.png",
+    "pngSize": [
+      1920,
+      1080
+    ],
+    "noteSource": "slides.md P12 段 2（第 2 个 [click] 之后）",
+    "noteChars": 104,
+    "notePreview": "[当前位置：P12 · 第 3/4 态（第 2/3 次揭示）] **24–27 分钟 · P12 两套机制与实机排错范式** 抛出排查练习：三个节点全部绿灯，返回给用户的却是一整段",
+    "hyperlinksAdded": 0
+  },
+  {
+    "physicalSlide": 37,
+    "logicalPage": "P12",
+    "step": 3,
+    "maxClicks": 3,
+    "pngFile": "p12-3.png",
+    "pngSize": [
+      1920,
+      1080
+    ],
+    "noteSource": "slides.md P12 段 3（第 3 个 [click] 之后）",
+    "noteChars": 140,
+    "notePreview": "[当前位置：P12 · 第 4/4 态（第 3/3 次揭示）] **24–27 分钟 · P12 两套机制与实机排错范式** 给出逆向排查法：先查输出节点绑定是否误指 `meeti",
+    "hyperlinksAdded": 0
+  },
+  {
+    "physicalSlide": 38,
+    "logicalPage": "P13",
+    "step": 0,
+    "maxClicks": 3,
+    "pngFile": "p13-0.png",
+    "pngSize": [
+      1920,
+      1080
+    ],
+    "noteSource": "slides.md P13 段 0（首态，首个 [click] 之前）",
+    "noteChars": 104,
+    "notePreview": "[当前位置：P13 · 第 1/4 态（首态）] **27–29 分钟 · P13 条件演进与三类会话机制** 切入典型追问“那被预约了呢？”：假设新会话里只有这一句，提问助手能否",
+    "hyperlinksAdded": 0
+  },
+  {
+    "physicalSlide": 39,
+    "logicalPage": "P13",
+    "step": 1,
+    "maxClicks": 3,
+    "pngFile": "p13-1.png",
+    "pngSize": [
+      1920,
+      1080
+    ],
+    "noteSource": "slides.md P13 段 1（第 1 个 [click] 之后）",
+    "noteChars": 104,
+    "notePreview": "[当前位置：P13 · 第 2/4 态（第 1/3 次揭示）] **27–29 分钟 · P13 条件演进与三类会话机制** 明确边界：应用未接入个人账户，缺失的书种与到期状态不能",
+    "hyperlinksAdded": 0
+  },
+  {
+    "physicalSlide": 40,
+    "logicalPage": "P13",
+    "step": 2,
+    "maxClicks": 3,
+    "pngFile": "p13-2.png",
+    "pngSize": [
+      1920,
+      1080
+    ],
+    "noteSource": "slides.md P13 段 2（第 2 个 [click] 之后）",
+    "noteChars": 99,
+    "notePreview": "[当前位置：P13 · 第 3/4 态（第 2/3 次揭示）] **27–29 分钟 · P13 条件演进与三类会话机制** 补回同会话首轮原问，请听众判断哪两项条件沿用首轮、哪一",
+    "hyperlinksAdded": 0
+  },
+  {
+    "physicalSlide": 41,
+    "logicalPage": "P13",
+    "step": 3,
+    "maxClicks": 3,
+    "pngFile": "p13-3.png",
+    "pngSize": [
+      1920,
+      1080
+    ],
+    "noteSource": "slides.md P13 段 3（第 3 个 [click] 之后）",
+    "noteChars": 362,
+    "notePreview": "[当前位置：P13 · 第 4/4 态（第 3/3 次揭示）] **27–29 分钟 · P13 条件演进与三类会话机制** 揭晓更新结果并收拢三种会话机制：本轮输入优先覆盖冲突条",
+    "hyperlinksAdded": 0
+  },
+  {
+    "physicalSlide": 42,
+    "logicalPage": "P14",
+    "step": 0,
+    "maxClicks": 2,
+    "pngFile": "p14-0.png",
+    "pngSize": [
+      1920,
+      1080
+    ],
+    "noteSource": "slides.md P14 段 0（首态，首个 [click] 之前）",
+    "noteChars": 372,
+    "notePreview": "[当前位置：P14 · 第 1/3 态（首态）] **29–31 分钟 · P14 四类知识路线与离线入库** 承接上一页的已预约场景，先带听众用“改变对象＋适用条件”的尺子比较四",
+    "hyperlinksAdded": 0
+  },
+  {
+    "physicalSlide": 43,
+    "logicalPage": "P14",
+    "step": 1,
+    "maxClicks": 2,
+    "pngFile": "p14-1.png",
+    "pngSize": [
+      1920,
+      1080
+    ],
+    "noteSource": "slides.md P14 段 1（第 1 个 [click] 之后）",
+    "noteChars": 229,
+    "notePreview": "[当前位置：P14 · 第 2/3 态（第 1/2 次揭示）] **29–31 分钟 · P14 四类知识路线与离线入库** 展示在线问答第一段：知识检索向上查询已有索引（实线）并",
+    "hyperlinksAdded": 0
+  },
+  {
+    "physicalSlide": 44,
+    "logicalPage": "P14",
+    "step": 2,
+    "maxClicks": 2,
+    "pngFile": "p14-2.png",
+    "pngSize": [
+      1920,
+      1080
+    ],
+    "noteSource": "slides.md P14 段 2（第 2 个 [click] 之后）",
+    "noteChars": 203,
+    "notePreview": "[当前位置：P14 · 第 3/3 态（第 2/2 次揭示）] **29–31 分钟 · P14 四类知识路线与离线入库** 强调下方汇合蓝线：原问携带的业务条件同样进入回答模型，",
+    "hyperlinksAdded": 0
+  },
+  {
+    "physicalSlide": 45,
+    "logicalPage": "P15",
+    "step": 0,
+    "maxClicks": 3,
+    "pngFile": "p15-0.png",
+    "pngSize": [
+      1920,
+      1080
+    ],
+    "noteSource": "slides.md P15 段 0（首态，首个 [click] 之前）",
+    "noteChars": 104,
+    "notePreview": "[当前位置：P15 · 第 1/4 态（首态）] **31–33 分钟 · P15 孤立原文与两层预处理** 只展示表一第 3 行并提问：单看这一行，能否判断适用什么书种？引出分段",
+    "hyperlinksAdded": 0
+  },
+  {
+    "physicalSlide": 46,
+    "logicalPage": "P15",
+    "step": 1,
+    "maxClicks": 3,
+    "pngFile": "p15-1.png",
+    "pngSize": [
+      1920,
+      1080
+    ],
+    "noteSource": "slides.md P15 段 1（第 1 个 [click] 之后）",
+    "noteChars": 212,
+    "notePreview": "[当前位置：P15 · 第 2/4 态（第 1/3 次揭示）] **31–33 分钟 · P15 孤立原文与两层预处理** 向上重叠一行到第 2 行，服务对象仍是“同上”。务必交代",
+    "hyperlinksAdded": 0
+  },
+  {
+    "physicalSlide": 47,
+    "logicalPage": "P15",
+    "step": 2,
+    "maxClicks": 3,
+    "pngFile": "p15-2.png",
+    "pngSize": [
+      1920,
+      1080
+    ],
+    "noteSource": "slides.md P15 段 2（第 2 个 [click] 之后）",
+    "noteChars": 105,
+    "notePreview": "[当前位置：P15 · 第 3/4 态（第 2/3 次揭示）] **31–33 分钟 · P15 孤立原文与两层预处理** 追溯到第 1 行才出现“普通图书”，由此点明块长权衡：过",
+    "hyperlinksAdded": 0
+  },
+  {
+    "physicalSlide": 48,
+    "logicalPage": "P15",
+    "step": 3,
+    "maxClicks": 3,
+    "pngFile": "p15-3.png",
+    "pngSize": [
+      1920,
+      1080
+    ],
+    "noteSource": "slides.md P15 段 3（第 3 个 [click] 之后）",
+    "noteChars": 331,
+    "notePreview": "[当前位置：P15 · 第 4/4 态（第 3/3 次揭示）] **31–33 分钟 · P15 孤立原文与两层预处理** 归纳三层独立动作：文档治理（解析、清洗、指代补全与留存节",
+    "hyperlinksAdded": 0
+  },
+  {
+    "physicalSlide": 49,
+    "logicalPage": "P16",
+    "step": 0,
+    "maxClicks": 2,
+    "pngFile": "p16-0.png",
+    "pngSize": [
+      1920,
+      1080
+    ],
+    "noteSource": "slides.md P16 段 0（首态，首个 [click] 之前）",
+    "noteChars": 235,
+    "notePreview": "[当前位置：P16 · 第 1/3 态（首态）] **33–35 分钟 · P16 几何直觉与业务适用边界** 先交代背景（画面全程保留 T02“二维教学示例 · 非实测向量”标识",
+    "hyperlinksAdded": 0
+  },
+  {
+    "physicalSlide": 50,
+    "logicalPage": "P16",
+    "step": 1,
+    "maxClicks": 2,
+    "pngFile": "p16-1.png",
+    "pngSize": [
+      1920,
+      1080
+    ],
+    "noteSource": "slides.md P16 段 1（第 1 个 [click] 之后）",
+    "noteChars": 175,
+    "notePreview": "[当前位置：P16 · 第 2/3 态（第 1/2 次揭示）] **33–35 分钟 · P16 几何直觉与业务适用边界** 用余弦相似度量化方向接近度：q 模长为 1，甲、乙模长",
+    "hyperlinksAdded": 0
+  },
+  {
+    "physicalSlide": 51,
+    "logicalPage": "P16",
+    "step": 2,
+    "maxClicks": 2,
+    "pngFile": "p16-2.png",
+    "pngSize": [
+      1920,
+      1080
+    ],
+    "noteSource": "slides.md P16 段 2（第 2 个 [click] 之后）",
+    "noteChars": 213,
+    "notePreview": "[当前位置：P16 · 第 3/3 态（第 2/2 次揭示）] **33–35 分钟 · P16 几何直觉与业务适用边界** 撤去对甲的视觉强调、转而核对业务条件：甲对应无人预约，",
+    "hyperlinksAdded": 0
+  },
+  {
+    "physicalSlide": 52,
+    "logicalPage": "P17",
+    "step": 0,
+    "maxClicks": 2,
+    "pngFile": "p17-0.png",
+    "pngSize": [
+      1920,
+      1080
+    ],
+    "noteSource": "slides.md P17 段 0（首态，首个 [click] 之前）",
+    "noteChars": 366,
+    "notePreview": "[当前位置：P17 · 第 1/3 态（首态）] **35–37 分钟 · P17 双路互补与候选去重** 保持同一问题对比两路召回逻辑：向量检索捕捉语义相近（如“排队等书”对应“",
+    "hyperlinksAdded": 0
+  },
+  {
+    "physicalSlide": 53,
+    "logicalPage": "P17",
+    "step": 1,
+    "maxClicks": 2,
+    "pngFile": "p17-1.png",
+    "pngSize": [
+      1920,
+      1080
+    ],
+    "noteSource": "slides.md P17 段 1（第 1 个 [click] 之后）",
+    "noteChars": 135,
+    "notePreview": "[当前位置：P17 · 第 2/3 态（第 1/2 次揭示）] **35–37 分钟 · P17 双路互补与候选去重** 高亮交集乙：两路均命中表一第 3 行，按片段标识归并留一份",
+    "hyperlinksAdded": 0
+  },
+  {
+    "physicalSlide": 54,
+    "logicalPage": "P17",
+    "step": 2,
+    "maxClicks": 2,
+    "pngFile": "p17-2.png",
+    "pngSize": [
+      1920,
+      1080
+    ],
+    "noteSource": "slides.md P17 段 2（第 2 个 [click] 之后）",
+    "noteChars": 224,
+    "notePreview": "[当前位置：P17 · 第 3/3 态（第 2/2 次揭示）] **35–37 分钟 · P17 双路互补与候选去重** 展示按文档/片段标识去重后的并集 {甲, 乙, 丙}（共 ",
+    "hyperlinksAdded": 0
+  },
+  {
+    "physicalSlide": 55,
+    "logicalPage": "P18",
+    "step": 0,
+    "maxClicks": 3,
+    "pngFile": "p18-0.png",
+    "pngSize": [
+      1920,
+      1080
+    ],
+    "noteSource": "slides.md P18 段 0（首态，首个 [click] 之前）",
+    "noteChars": 249,
+    "notePreview": "[当前位置：P18 · 第 1/4 态（首态）] **37–39 分钟 · P18 双层运行时处理与独立观察入口** 先带听众读顶部结构条（K04）：运行时分两层——知识库内检索与",
+    "hyperlinksAdded": 0
+  },
+  {
+    "physicalSlide": 56,
+    "logicalPage": "P18",
+    "step": 1,
+    "maxClicks": 3,
+    "pngFile": "p18-1.png",
+    "pngSize": [
+      1920,
+      1080
+    ],
+    "noteSource": "slides.md P18 段 1（第 1 个 [click] 之后）",
+    "noteChars": 272,
+    "notePreview": "[当前位置：P18 · 第 2/4 态（第 1/3 次揭示）] **37–39 分钟 · P18 双层运行时处理与独立观察入口** 解答并拆解库内两种排序方式：重排只给已有候选打分",
+    "hyperlinksAdded": 0
+  },
+  {
+    "physicalSlide": 57,
+    "logicalPage": "P18",
+    "step": 2,
+    "maxClicks": 3,
+    "pngFile": "p18-2.png",
+    "pngSize": [
+      1920,
+      1080
+    ],
+    "noteSource": "slides.md P18 段 2（第 2 个 [click] 之后）",
+    "noteChars": 304,
+    "notePreview": "[当前位置：P18 · 第 3/4 态（第 2/3 次揭示）] **37–39 分钟 · P18 双层运行时处理与独立观察入口** 转入第二层应用知识检索节点：单库高质量索引路径下",
+    "hyperlinksAdded": 0
+  },
+  {
+    "physicalSlide": 58,
+    "logicalPage": "P18",
+    "step": 3,
+    "maxClicks": 3,
+    "pngFile": "p18-3.png",
+    "pngSize": [
+      1920,
+      1080
+    ],
+    "noteSource": "slides.md P18 段 3（第 3 个 [click] 之后）",
+    "noteChars": 204,
+    "notePreview": "[当前位置：P18 · 第 4/4 态（第 3/3 次揭示）] **37–39 分钟 · P18 双层运行时处理与独立观察入口** 仍从同一份库返回列表重筛：0.85 阈值线落在同",
+    "hyperlinksAdded": 0
+  },
+  {
+    "physicalSlide": 59,
+    "logicalPage": "P19",
+    "step": 0,
+    "maxClicks": 4,
+    "pngFile": "p19-0.png",
+    "pngSize": [
+      1920,
+      1080
+    ],
+    "noteSource": "slides.md P19 段 0（首态，首个 [click] 之前）",
+    "noteChars": 391,
+    "notePreview": "[当前位置：P19 · 第 1/5 态（首态）] **39–41 分钟 · P19 能力接入分层与三方调用时序（设计示例）** 查实时会议室空闲或个人到期日须接入外部服务。本页用会",
+    "hyperlinksAdded": 0
+  },
+  {
+    "physicalSlide": 60,
+    "logicalPage": "P19",
+    "step": 1,
+    "maxClicks": 4,
+    "pngFile": "p19-1.png",
+    "pngSize": [
+      1920,
+      1080
+    ],
+    "noteSource": "slides.md P19 段 1（第 1 个 [click] 之后）",
+    "noteChars": 228,
+    "notePreview": "[当前位置：P19 · 第 2/5 态（第 1/4 次揭示）] **39–41 分钟 · P19 能力接入分层与三方调用时序（设计示例）** 切入三方精确时序图（实线表示请求/传递",
+    "hyperlinksAdded": 0
+  },
+  {
+    "physicalSlide": 61,
+    "logicalPage": "P19",
+    "step": 2,
+    "maxClicks": 4,
+    "pngFile": "p19-2.png",
+    "pngSize": [
+      1920,
+      1080
+    ],
+    "noteSource": "slides.md P19 段 2（第 2 个 [click] 之后）",
+    "noteChars": 175,
+    "notePreview": "[当前位置：P19 · 第 3/5 态（第 2/4 次揭示）] **39–41 分钟 · P19 能力接入分层与三方调用时序（设计示例）** 展示第二段：应用运行环境先按实际时区将",
+    "hyperlinksAdded": 0
+  },
+  {
+    "physicalSlide": 62,
+    "logicalPage": "P19",
+    "step": 3,
+    "maxClicks": 4,
+    "pngFile": "p19-3.png",
+    "pngSize": [
+      1920,
+      1080
+    ],
+    "noteSource": "slides.md P19 段 3（第 3 个 [click] 之后）",
+    "noteChars": 115,
+    "notePreview": "[当前位置：P19 · 第 4/5 态（第 3/4 次揭示）] **39–41 分钟 · P19 能力接入分层与三方调用时序（设计示例）** 第三段：运行环境将结构化工具返回值回传",
+    "hyperlinksAdded": 0
+  },
+  {
+    "physicalSlide": 63,
+    "logicalPage": "P19",
+    "step": 4,
+    "maxClicks": 4,
+    "pngFile": "p19-4.png",
+    "pngSize": [
+      1920,
+      1080
+    ],
+    "noteSource": "slides.md P19 段 4（第 4 个 [click] 之后）",
+    "noteChars": 175,
+    "notePreview": "[当前位置：P19 · 第 5/5 态（第 4/4 次揭示）] **39–41 分钟 · P19 能力接入分层与三方调用时序（设计示例）** 全链路闭环并区分三类边界：只读工具返回",
+    "hyperlinksAdded": 0
+  },
+  {
+    "physicalSlide": 64,
+    "logicalPage": "P20",
+    "step": 0,
+    "maxClicks": 3,
+    "pngFile": "p20-0.png",
+    "pngSize": [
+      1920,
+      1080
+    ],
+    "noteSource": "slides.md P20 段 0（首态，首个 [click] 之前）",
+    "noteChars": 205,
+    "notePreview": "[当前位置：P20 · 第 1/4 态（首态）] **41–43 分钟 · P20 预设决策树与 Agent 受控反馈边界（设计示例）** 承接上一页：A301 已占用，用户同意同",
+    "hyperlinksAdded": 0
+  },
+  {
+    "physicalSlide": 65,
+    "logicalPage": "P20",
+    "step": 1,
+    "maxClicks": 3,
+    "pngFile": "p20-1.png",
+    "pngSize": [
+      1920,
+      1080
+    ],
+    "noteSource": "slides.md P20 段 1（第 1 个 [click] 之后）",
+    "noteChars": 297,
+    "notePreview": "[当前位置：P20 · 第 2/4 态（第 1/3 次揭示）] **41–43 分钟 · P20 预设决策树与 Agent 受控反馈边界（设计示例）** 展开左侧预设决策树（Wor",
+    "hyperlinksAdded": 0
+  },
+  {
+    "physicalSlide": 66,
+    "logicalPage": "P20",
+    "step": 2,
+    "maxClicks": 3,
+    "pngFile": "p20-2.png",
+    "pngSize": [
+      1920,
+      1080
+    ],
+    "noteSource": "slides.md P20 段 2（第 2 个 [click] 之后）",
+    "noteChars": 262,
+    "notePreview": "[当前位置：P20 · 第 3/4 态（第 2/3 次揭示）] **41–43 分钟 · P20 预设决策树与 Agent 受控反馈边界（设计示例）** 展开右侧受控反馈闭环（Ag",
+    "hyperlinksAdded": 0
+  },
+  {
+    "physicalSlide": 67,
+    "logicalPage": "P20",
+    "step": 3,
+    "maxClicks": 3,
+    "pngFile": "p20-3.png",
+    "pngSize": [
+      1920,
+      1080
+    ],
+    "noteSource": "slides.md P20 段 3（第 3 个 [click] 之后）",
+    "noteChars": 193,
+    "notePreview": "[当前位置：P20 · 第 4/4 态（第 3/3 次揭示）] **41–43 分钟 · P20 预设决策树与 Agent 受控反馈边界（设计示例）** 集中强调四类停止/移交护栏",
+    "hyperlinksAdded": 0
+  },
+  {
+    "physicalSlide": 68,
+    "logicalPage": "P21",
+    "step": 0,
+    "maxClicks": 4,
+    "pngFile": "p21-0.png",
+    "pngSize": [
+      1920,
+      1080
+    ],
+    "noteSource": "slides.md P21 段 0（首态，首个 [click] 之前）",
+    "noteChars": 255,
+    "notePreview": "[当前位置：P21 · 第 1/5 态（首态）] **43–45 分钟 · P21 错答证据链追踪与成组评价分工（教学分析示例）** 用一道明确标注的课堂错答分析示例收束第二章（非",
+    "hyperlinksAdded": 0
+  },
+  {
+    "physicalSlide": 69,
+    "logicalPage": "P21",
+    "step": 1,
+    "maxClicks": 4,
+    "pngFile": "p21-1.png",
+    "pngSize": [
+      1920,
+      1080
+    ],
+    "noteSource": "slides.md P21 段 1（第 1 个 [click] 之后）",
+    "noteChars": 178,
+    "notePreview": "[当前位置：P21 · 第 2/5 态（第 1/4 次揭示）] **43–45 分钟 · P21 错答证据链追踪与成组评价分工（教学分析示例）** 第二项查实际检索句：对照原问与送",
+    "hyperlinksAdded": 0
+  },
+  {
+    "physicalSlide": 70,
+    "logicalPage": "P21",
+    "step": 2,
+    "maxClicks": 4,
+    "pngFile": "p21-2.png",
+    "pngSize": [
+      1920,
+      1080
+    ],
+    "noteSource": "slides.md P21 段 2（第 2 个 [click] 之后）",
+    "noteChars": 172,
+    "notePreview": "[当前位置：P21 · 第 3/5 态（第 2/4 次揭示）] **43–45 分钟 · P21 错答证据链追踪与成组评价分工（教学分析示例）** 第三项查检索节点输出：甲（无人预",
+    "hyperlinksAdded": 0
+  },
+  {
+    "physicalSlide": 71,
+    "logicalPage": "P21",
+    "step": 3,
+    "maxClicks": 4,
+    "pngFile": "p21-3.png",
+    "pngSize": [
+      1920,
+      1080
+    ],
+    "noteSource": "slides.md P21 段 3（第 3 个 [click] 之后）",
+    "noteChars": 204,
+    "notePreview": "[当前位置：P21 · 第 4/5 态（第 3/4 次揭示）] **43–45 分钟 · P21 错答证据链追踪与成组评价分工（教学分析示例）** 第四项查模型实际输入（提示右侧消",
+    "hyperlinksAdded": 0
+  },
+  {
+    "physicalSlide": 72,
+    "logicalPage": "P21",
+    "step": 4,
+    "maxClicks": 4,
+    "pngFile": "p21-4.png",
+    "pngSize": [
+      1920,
+      1080
+    ],
+    "noteSource": "slides.md P21 段 4（第 4 个 [click] 之后）",
+    "noteChars": 310,
+    "notePreview": "[当前位置：P21 · 第 5/5 态（第 4/4 次揭示）] **43–45 分钟 · P21 错答证据链追踪与成组评价分工（教学分析示例）** 第五项将引用原文与输出答复并置配",
+    "hyperlinksAdded": 0
+  },
+  {
+    "physicalSlide": 73,
+    "logicalPage": "P22",
+    "step": 0,
+    "maxClicks": 1,
+    "pngFile": "p22-0.png",
+    "pngSize": [
+      1920,
+      1080
+    ],
+    "noteSource": "slides.md P22 段 0（首态，首个 [click] 之前）",
+    "noteChars": 125,
+    "notePreview": "[当前位置：P22 · 第 1/2 态（首态）] **P22 · 从数据与权限划定应用边界** 进入第三章案例设计：先用数据来源与权限把“能做什么、不能做什么”定死。第一类查规则可",
+    "hyperlinksAdded": 0
+  },
+  {
+    "physicalSlide": 74,
+    "logicalPage": "P22",
+    "step": 1,
+    "maxClicks": 1,
+    "pngFile": "p22-1.png",
+    "pngSize": [
+      1920,
+      1080
+    ],
+    "noteSource": "slides.md P22 段 1（第 1 个 [click] 之后）",
+    "noteChars": 140,
+    "notePreview": "[当前位置：P22 · 第 2/2 态（第 1/1 次揭示）] **P22 · 从数据与权限划定应用边界** 第三类代办续借进一步要求业务写权限、本人确认与系统回执。本课助手仅接入",
+    "hyperlinksAdded": 0
+  },
+  {
+    "physicalSlide": 75,
+    "logicalPage": "P23",
+    "step": 0,
+    "maxClicks": 2,
+    "pngFile": "p23-0.png",
+    "pngSize": [
+      1920,
+      1080
+    ],
+    "noteSource": "slides.md P23 段 0（首态，首个 [click] 之前）",
+    "noteChars": 133,
+    "notePreview": "[当前位置：P23 · 第 1/3 态（首态）] **P23 · 控制变量设计正反与缺条件验收用例** 在动手画流程之前，先写验收用例。固定“普通图书”与“未到期”两项前提，仅变化",
+    "hyperlinksAdded": 0
+  },
+  {
+    "physicalSlide": 76,
+    "logicalPage": "P23",
+    "step": 1,
+    "maxClicks": 2,
+    "pngFile": "p23-1.png",
+    "pngSize": [
+      1920,
+      1080
+    ],
+    "noteSource": "slides.md P23 段 1（第 1 个 [click] 之后）",
+    "noteChars": 107,
+    "notePreview": "[当前位置：P23 · 第 2/3 态（第 1/2 次揭示）] **P23 · 控制变量设计正反与缺条件验收用例** 第二行补全“无人预约”，验收同时核查资格结论与申请入口，并在同",
+    "hyperlinksAdded": 0
+  },
+  {
+    "physicalSlide": 77,
+    "logicalPage": "P23",
+    "step": 2,
+    "maxClicks": 2,
+    "pngFile": "p23-2.png",
+    "pngSize": [
+      1920,
+      1080
+    ],
+    "noteSource": "slides.md P23 段 2（第 2 个 [click] 之后）",
+    "noteChars": 161,
+    "notePreview": "[当前位置：P23 · 第 3/3 态（第 2/2 次揭示）] **P23 · 控制变量设计正反与缺条件验收用例** 第三行只将预约状态改为“已被其他读者预约”，结论随条件反转至表",
+    "hyperlinksAdded": 0
+  },
+  {
+    "physicalSlide": 78,
+    "logicalPage": "P24",
+    "step": 0,
+    "maxClicks": 3,
+    "pngFile": "p24-0.png",
+    "pngSize": [
+      1920,
+      1080
+    ],
+    "noteSource": "slides.md P24 段 0（首态，首个 [click] 之前）",
+    "noteChars": 201,
+    "notePreview": "[当前位置：P24 · 第 1/4 态（首态）] **P24 · 四至十节点递进架构与控制流/数据流** 由多轮追问需求确定采用 Chatflow。先交代图例：实线表示控制流，分支",
+    "hyperlinksAdded": 0
+  },
+  {
+    "physicalSlide": 79,
+    "logicalPage": "P24",
+    "step": 1,
+    "maxClicks": 3,
+    "pngFile": "p24-1.png",
+    "pngSize": [
+      1920,
+      1080
+    ],
+    "noteSource": "slides.md P24 段 1（第 1 个 [click] 之后）",
+    "noteChars": 140,
+    "notePreview": "[当前位置：P24 · 第 2/4 态（第 1/3 次揭示）] **P24 · 四至十节点递进架构与控制流/数据流** 扩至 7 节点（V02–V04）：引入意图分类器分出“规则查",
+    "hyperlinksAdded": 0
+  },
+  {
+    "physicalSlide": 80,
+    "logicalPage": "P24",
+    "step": 2,
+    "maxClicks": 3,
+    "pngFile": "p24-2.png",
+    "pngSize": [
+      1920,
+      1080
+    ],
+    "noteSource": "slides.md P24 段 2（第 2 个 [click] 之后）",
+    "noteChars": 186,
+    "notePreview": "[当前位置：P24 · 第 3/4 态（第 2/3 次揭示）] **P24 · 四至十节点递进架构与控制流/数据流** 扩至 8 节点（V05–V10）：在规则分支检索前加入带记忆",
+    "hyperlinksAdded": 0
+  },
+  {
+    "physicalSlide": 81,
+    "logicalPage": "P24",
+    "step": 3,
+    "maxClicks": 3,
+    "pngFile": "p24-3.png",
+    "pngSize": [
+      1920,
+      1080
+    ],
+    "noteSource": "slides.md P24 段 3（第 3 个 [click] 之后）",
+    "noteChars": 220,
+    "notePreview": "[当前位置：P24 · 第 4/4 态（第 3/3 次揭示）] **P24 · 四至十节点递进架构与控制流/数据流** 扩至 10 节点（V11–V13）：检索后加条件分支判空与空",
+    "hyperlinksAdded": 0
+  },
+  {
+    "physicalSlide": 82,
+    "logicalPage": "P25",
+    "step": 0,
+    "maxClicks": 1,
+    "pngFile": "p25-0.png",
+    "pngSize": [
+      1920,
+      1080
+    ],
+    "noteSource": "slides.md P25 段 0（首态，首个 [click] 之前）",
+    "noteChars": 180,
+    "notePreview": "[当前位置：P25 · 第 1/2 态（首态）] **P25 · 实操基准与权限前提（K06）** 整章实验以本页原问贯穿建库、召回与应用预览。重点提醒权限边界（T03）：左侧展示",
+    "hyperlinksAdded": 0
+  },
+  {
+    "physicalSlide": 83,
+    "logicalPage": "P25",
+    "step": 1,
+    "maxClicks": 1,
+    "pngFile": "p25-1.png",
+    "pngSize": [
+      1920,
+      1080
+    ],
+    "noteSource": "slides.md P25 段 1（第 1 个 [click] 之后）",
+    "noteChars": 164,
+    "notePreview": "[当前位置：P25 · 第 2/2 态（第 1/1 次揭示）] **P25 · 实操基准与权限前提（K06）** 交代分层验收标准：基础目标是从空白 Chatflow 独立搭建四节",
+    "hyperlinksAdded": 0
+  },
+  {
+    "physicalSlide": 84,
+    "logicalPage": "P26",
+    "step": 0,
+    "maxClicks": 1,
+    "pngFile": "p26-0.png",
+    "pngSize": [
+      1920,
+      1080
+    ],
+    "noteSource": "slides.md P26 段 0（首态，首个 [click] 之前）",
+    "noteChars": 205,
+    "notePreview": "[当前位置：P26 · 第 1/2 态（首态）] **P26 · 三层建库参数与片段验证** 按三层拆解知识库 B 的配置：分段规则用 `guide-clean.md` 通用分段与",
+    "hyperlinksAdded": 0
+  },
+  {
+    "physicalSlide": 85,
+    "logicalPage": "P26",
+    "step": 1,
+    "maxClicks": 1,
+    "pngFile": "p26-1.png",
+    "pngSize": [
+      1920,
+      1080
+    ],
+    "noteSource": "slides.md P26 段 1（第 1 个 [click] 之后）",
+    "noteChars": 158,
+    "notePreview": "[当前位置：P26 · 第 2/2 态（第 1/1 次揭示）] **P26 · 三层建库参数与片段验证** 核对实际片段 03 与 04：两段分别完整写明普通图书、未到期、预约状态",
+    "hyperlinksAdded": 0
+  },
+  {
+    "physicalSlide": 86,
+    "logicalPage": "P27",
+    "step": 0,
+    "maxClicks": 1,
+    "pngFile": "p27-0.png",
+    "pngSize": [
+      1920,
+      1080
+    ],
+    "noteSource": "slides.md P27 段 0（首态，首个 [click] 之前）",
+    "noteChars": 175,
+    "notePreview": "[当前位置：P27 · 第 1/2 态（首态）] **P27 · 同题三库对照与变量边界** 固定无人预约原题，先比同为向量检索的 A 库与 A′ 库：首位均命中表一第 2 行（展",
+    "hyperlinksAdded": 0
+  },
+  {
+    "physicalSlide": 87,
+    "logicalPage": "P27",
+    "step": 1,
+    "maxClicks": 1,
+    "pngFile": "p27-1.png",
+    "pngSize": [
+      1920,
+      1080
+    ],
+    "noteSource": "slides.md P27 段 1（第 1 个 [click] 之后）",
+    "noteChars": 162,
+    "notePreview": "[当前位置：P27 · 第 2/2 态（第 1/1 次揭示）] **P27 · 同题三库对照与变量边界** 再并入清洗稿混合检索的 B 库（首位同样命中 Chunk-03，展示分 ",
+    "hyperlinksAdded": 0
+  },
+  {
+    "physicalSlide": 88,
+    "logicalPage": "P28",
+    "step": 0,
+    "maxClicks": 2,
+    "pngFile": "p28-0.png",
+    "pngSize": [
+      1920,
+      1080
+    ],
+    "noteSource": "slides.md P28 段 0（首态，首个 [click] 之前）",
+    "noteChars": 180,
+    "notePreview": "[当前位置：P28 · 第 1/3 态（首态）] **P28 · 两题三配置排序实验与评价口径** 固定同一 B 库，在召回测试面板比较两组加权混合与 `bge-reranker-",
+    "hyperlinksAdded": 0
+  },
+  {
+    "physicalSlide": 89,
+    "logicalPage": "P28",
+    "step": 1,
+    "maxClicks": 2,
+    "pngFile": "p28-1.png",
+    "pngSize": [
+      1920,
+      1080
+    ],
+    "noteSource": "slides.md P28 段 1（第 1 个 [click] 之后）",
+    "noteChars": 162,
+    "notePreview": "[当前位置：P28 · 第 2/3 态（第 1/2 次揭示）] **P28 · 两题三配置排序实验与评价口径** 聚焦已预约题前两项：甲包含续借入口相关表述并在本次排序居首，但预约",
+    "hyperlinksAdded": 0
+  },
+  {
+    "physicalSlide": 90,
+    "logicalPage": "P28",
+    "step": 2,
+    "maxClicks": 2,
+    "pngFile": "p28-2.png",
+    "pngSize": [
+      1920,
+      1080
+    ],
+    "noteSource": "slides.md P28 段 2（第 2 个 [click] 之后）",
+    "noteChars": 239,
+    "notePreview": "[当前位置：P28 · 第 3/3 态（第 2/2 次揭示）] **P28 · 两题三配置排序实验与评价口径** 结合终屏完整前提栏界定评价口径：三配置下目标名次相同，每组 Hit",
+    "hyperlinksAdded": 0
+  },
+  {
+    "physicalSlide": 91,
+    "logicalPage": "P29",
+    "step": 0,
+    "maxClicks": 2,
+    "pngFile": "p29-0.png",
+    "pngSize": [
+      1920,
+      1080
+    ],
+    "noteSource": "slides.md P29 段 0（首态，首个 [click] 之前）",
+    "noteChars": 127,
+    "notePreview": "[当前位置：P29 · 第 1/3 态（首态）] **P29 · V01 四节点配置与真实变量链** V01 在本机 Dify 1.18.0 从空白应用独立建立（未导入历史包），在",
+    "hyperlinksAdded": 0
+  },
+  {
+    "physicalSlide": 92,
+    "logicalPage": "P29",
+    "step": 1,
+    "maxClicks": 2,
+    "pngFile": "p29-1.png",
+    "pngSize": [
+      1920,
+      1080
+    ],
+    "noteSource": "slides.md P29 段 1（第 1 个 [click] 之后）",
+    "noteChars": 305,
+    "notePreview": "[当前位置：P29 · 第 2/3 态（第 1/2 次揭示）] **P29 · V01 四节点配置与真实变量链** 核对两层检索参数与实测变量传递：`sys.query` 逐字送入",
+    "hyperlinksAdded": 0
+  },
+  {
+    "physicalSlide": 93,
+    "logicalPage": "P29",
+    "step": 2,
+    "maxClicks": 2,
+    "pngFile": "p29-2.png",
+    "pngSize": [
+      1920,
+      1080
+    ],
+    "noteSource": "slides.md P29 段 2（第 2 个 [click] 之后）",
+    "noteChars": 221,
+    "notePreview": "[当前位置：P29 · 第 3/3 态（第 2/2 次揭示）] **P29 · V01 四节点配置与真实变量链** 核对同次答复与展开引用：区分库内分段号 #3 与业务出处表一第 ",
+    "hyperlinksAdded": 0
+  },
+  {
+    "physicalSlide": 94,
+    "logicalPage": "P30",
+    "step": 0,
+    "maxClicks": 3,
+    "pngFile": "p30-0.png",
+    "pngSize": [
+      1920,
+      1080
+    ],
+    "noteSource": "slides.md P30 段 0（首态，首个 [click] 之前）",
+    "noteChars": 181,
+    "notePreview": "[当前位置：P30 · 第 1/4 态（首态）] **P30 · 分类模型调用与三路实测路径** 在最小版副本上加入问题分类器与两条直接回复出口（扩至 7 节点）。先点清两条易错点",
+    "hyperlinksAdded": 0
+  },
+  {
+    "physicalSlide": 95,
+    "logicalPage": "P30",
+    "step": 1,
+    "maxClicks": 3,
+    "pngFile": "p30-1.png",
+    "pngSize": [
+      1920,
+      1080
+    ],
+    "noteSource": "slides.md P30 段 1（第 1 个 [click] 之后）",
+    "noteChars": 122,
+    "notePreview": "[当前位置：P30 · 第 2/4 态（第 1/3 次揭示）] **P30 · 分类模型调用与三路实测路径** V02 请求直接代办：3 步经分类器走直接回复 3，未触发检索与回答",
+    "hyperlinksAdded": 0
+  },
+  {
+    "physicalSlide": 96,
+    "logicalPage": "P30",
+    "step": 2,
+    "maxClicks": 3,
+    "pngFile": "p30-2.png",
+    "pngSize": [
+      1920,
+      1080
+    ],
+    "noteSource": "slides.md P30 段 2（第 2 个 [click] 之后）",
+    "noteChars": 106,
+    "notePreview": "[当前位置：P30 · 第 3/4 态（第 2/3 次揭示）] **P30 · 分类模型调用与三路实测路径** V03 询问助手用法：3 步走直接回复 2，省去后续检索与回答 LL",
+    "hyperlinksAdded": 0
+  },
+  {
+    "physicalSlide": 97,
+    "logicalPage": "P30",
+    "step": 3,
+    "maxClicks": 3,
+    "pngFile": "p30-3.png",
+    "pngSize": [
+      1920,
+      1080
+    ],
+    "noteSource": "slides.md P30 段 3（第 3 个 [click] 之后）",
+    "noteChars": 111,
+    "notePreview": "[当前位置：P30 · 第 4/4 态（第 3/3 次揭示）] **P30 · 分类模型调用与三路实测路径** V04 回到规则原题：5 步走完规则查询链并展开 #3 核对表一第 ",
+    "hyperlinksAdded": 0
+  },
+  {
+    "physicalSlide": 98,
+    "logicalPage": "P31",
+    "step": 0,
+    "maxClicks": 3,
+    "pngFile": "p31-0.png",
+    "pngSize": [
+      1920,
+      1080
+    ],
+    "noteSource": "slides.md P31 段 0（首态，首个 [click] 之前）",
+    "noteChars": 190,
+    "notePreview": "[当前位置：P31 · 第 1/4 态（首态）] **P31 · 改写偏差、双提示收紧与 V10 分数来源** 在分类 1 与检索之间插入带记忆的查询改写 LLM，检索改读 `查询",
+    "hyperlinksAdded": 0
+  },
+  {
+    "physicalSlide": 99,
+    "logicalPage": "P31",
+    "step": 1,
+    "maxClicks": 3,
+    "pngFile": "p31-1.png",
+    "pngSize": [
+      1920,
+      1080
+    ],
+    "noteSource": "slides.md P31 段 1（第 1 个 [click] 之后）",
+    "noteChars": 202,
+    "notePreview": "[当前位置：P31 · 第 2/4 态（第 1/3 次揭示）] **P31 · 改写偏差、双提示收紧与 V10 分数来源** 讲解复测前同步收紧的两处提示要点（据实验记录归纳，并非",
+    "hyperlinksAdded": 0
+  },
+  {
+    "physicalSlide": 100,
+    "logicalPage": "P31",
+    "step": 2,
+    "maxClicks": 3,
+    "pngFile": "p31-2.png",
+    "pngSize": [
+      1920,
+      1080
+    ],
+    "noteSource": "slides.md P31 段 2（第 2 个 [click] 之后）",
+    "noteChars": 157,
+    "notePreview": "[当前位置：P31 · 第 3/4 态（第 2/3 次揭示）] **P31 · 改写偏差、双提示收紧与 V10 分数来源** 切入有历史会话 S08：V09 先提完整续借原题，V1",
+    "hyperlinksAdded": 0
+  },
+  {
+    "physicalSlide": 101,
+    "logicalPage": "P31",
+    "step": 3,
+    "maxClicks": 3,
+    "pngFile": "p31-3.png",
+    "pngSize": [
+      1920,
+      1080
+    ],
+    "noteSource": "slides.md P31 段 3（第 3 个 [click] 之后）",
+    "noteChars": 290,
+    "notePreview": "[当前位置：P31 · 第 4/4 态（第 3/3 次揭示）] **P31 · 改写偏差、双提示收紧与 V10 分数来源** 核对 V10 结果与分数来源（落实 T04）：甲 0.",
+    "hyperlinksAdded": 0
+  },
+  {
+    "physicalSlide": 102,
+    "logicalPage": "P32",
+    "step": 0,
+    "maxClicks": 2,
+    "pngFile": "p32-0.png",
+    "pngSize": [
+      1920,
+      1080
+    ],
+    "noteSource": "slides.md P32 段 0（首态，首个 [click] 之前）",
+    "noteChars": 207,
+    "notePreview": "[当前位置：P32 · 第 1/3 态（首态）] **P32 · 程序确定性判空与模型语义核对分工** 检索后加入条件分支判空与空列表直接回复（扩至 10 节点）。三次运行原问相同",
+    "hyperlinksAdded": 0
+  },
+  {
+    "physicalSlide": 103,
+    "logicalPage": "P32",
+    "step": 1,
+    "maxClicks": 2,
+    "pngFile": "p32-1.png",
+    "pngSize": [
+      1920,
+      1080
+    ],
+    "noteSource": "slides.md P32 段 1（第 1 个 [click] 之后）",
+    "noteChars": 217,
+    "notePreview": "[当前位置：P32 · 第 2/3 态（第 1/2 次揭示）] **P32 · 程序确定性判空与模型语义核对分工** V12 使用缺项副本与原缺项库（库内阈值 0.99），检索成功",
+    "hyperlinksAdded": 0
+  },
+  {
+    "physicalSlide": 104,
+    "logicalPage": "P32",
+    "step": 2,
+    "maxClicks": 2,
+    "pngFile": "p32-2.png",
+    "pngSize": [
+      1920,
+      1080
+    ],
+    "noteSource": "slides.md P32 段 2（第 2 个 [click] 之后）",
+    "noteChars": 212,
+    "notePreview": "[当前位置：P32 · 第 3/3 态（第 2/2 次揭示）] **P32 · 程序确定性判空与模型语义核对分工** V13 换用无阈值新缺项库，返回逾期条款（#2，0.61297",
+    "hyperlinksAdded": 0
+  },
+  {
+    "physicalSlide": 105,
+    "logicalPage": "P33",
+    "step": 0,
+    "maxClicks": 1,
+    "pngFile": "p33-0.png",
+    "pngSize": [
+      1920,
+      1080
+    ],
+    "noteSource": "slides.md P33 段 0（首态，首个 [click] 之前）",
+    "noteChars": 110,
+    "notePreview": "[当前位置：P33 · 第 1/2 态（首态）] **P33 · 单文件双依据核验** V14 同一提问包含两项子任务。先核对第一项“在哪里申请续借”：右侧展开片段 #3，以表一第",
+    "hyperlinksAdded": 0
+  },
+  {
+    "physicalSlide": 106,
+    "logicalPage": "P33",
+    "step": 1,
+    "maxClicks": 1,
+    "pngFile": "p33-1.png",
+    "pngSize": [
+      1920,
+      1080
+    ],
+    "noteSource": "slides.md P33 段 1（第 1 个 [click] 之后）",
+    "noteChars": 189,
+    "notePreview": "[当前位置：P33 · 第 2/2 态（第 1/1 次揭示）] **P33 · 单文件双依据核验** 再核对第二项“提交后在哪里核对到期日”：展开片段 #5，以第二节支撑“借阅记录",
+    "hyperlinksAdded": 0
+  },
+  {
+    "physicalSlide": 107,
+    "logicalPage": "P34",
+    "step": 0,
+    "maxClicks": 2,
+    "pngFile": "p34-0.png",
+    "pngSize": [
+      1920,
+      1080
+    ],
+    "noteSource": "slides.md P34 段 0（首态，首个 [click] 之前）",
+    "noteChars": 182,
+    "notePreview": "[当前位置：P34 · 第 1/3 态（首态）] **P34 · 两类实测边界与五类统一诊断矩阵** 先演示十节点递进版新增的两条边界记录。V15 缺失预约状态，检索返回 3 段（",
+    "hyperlinksAdded": 0
+  },
+  {
+    "physicalSlide": 108,
+    "logicalPage": "P34",
+    "step": 1,
+    "maxClicks": 2,
+    "pngFile": "p34-1.png",
+    "pngSize": [
+      1920,
+      1080
+    ],
+    "noteSource": "slides.md P34 段 1（第 1 个 [click] 之后）",
+    "noteChars": 157,
+    "notePreview": "[当前位置：P34 · 第 2/3 态（第 1/2 次揭示）] **P34 · 两类实测边界与五类统一诊断矩阵** V16 要求直接代办续借，经分类器 3 步在直接回复 3 处终止",
+    "hyperlinksAdded": 0
+  },
+  {
+    "physicalSlide": 109,
+    "logicalPage": "P34",
+    "step": 2,
+    "maxClicks": 2,
+    "pngFile": "p34-2.png",
+    "pngSize": [
+      1920,
+      1080
+    ],
+    "noteSource": "slides.md P34 段 2（第 2 个 [click] 之后）",
+    "noteChars": 289,
+    "notePreview": "[当前位置：P34 · 第 3/3 态（第 2/2 次揭示）] **P34 · 两类实测边界与五类统一诊断矩阵** 收拢为五类边界与故障统一诊断矩阵，承接 P32 并为 P36 工",
+    "hyperlinksAdded": 0
+  },
+  {
+    "physicalSlide": 110,
+    "logicalPage": "P35",
+    "step": 0,
+    "maxClicks": 1,
+    "pngFile": "p35-0.png",
+    "pngSize": [
+      1920,
+      1080
+    ],
+    "noteSource": "slides.md P35 段 0（首态，首个 [click] 之前）",
+    "noteChars": 156,
+    "notePreview": "[当前位置：P35 · 第 1/2 态（首态）] **P35 · 预览范围、导出安全与跨环境复现（K07）** 先交代本批交付现状：工作室留存三份未发布草稿（7/8 节点为递进快照",
+    "hyperlinksAdded": 0
+  },
+  {
+    "physicalSlide": 111,
+    "logicalPage": "P35",
+    "step": 1,
+    "maxClicks": 1,
+    "pngFile": "p35-1.png",
+    "pngSize": [
+      1920,
+      1080
+    ],
+    "noteSource": "slides.md P35 段 1（第 1 个 [click] 之后）",
+    "noteChars": 346,
+    "notePreview": "[当前位置：P35 · 第 2/2 态（第 1/1 次揭示）] **P35 · 预览范围、导出安全与跨环境复现（K07）** 依据 Dify 1.18.0 `AppExportQu",
+    "hyperlinksAdded": 0
+  },
+  {
+    "physicalSlide": 112,
+    "logicalPage": "P36",
+    "step": 0,
+    "maxClicks": 1,
+    "pngFile": "p36-0.png",
+    "pngSize": [
+      1920,
+      1080
+    ],
+    "noteSource": "slides.md P36 段 0（首态，首个 [click] 之前）",
+    "noteChars": 235,
+    "notePreview": "[当前位置：P36 · 第 1/2 态（首态）] **P36 · 通用工程诊断顺序与三类验证状态（K08）** 进入第五章收束，不再逐个重讲第四章实验，而是抽象为可迁移的工程排障方",
+    "hyperlinksAdded": 0
+  },
+  {
+    "physicalSlide": 113,
+    "logicalPage": "P36",
+    "step": 1,
+    "maxClicks": 1,
+    "pngFile": "p36-1.png",
+    "pngSize": [
+      1920,
+      1080
+    ],
+    "noteSource": "slides.md P36 段 1（第 1 个 [click] 之后）",
+    "noteChars": 174,
+    "notePreview": "[当前位置：P36 · 第 2/2 态（第 1/1 次揭示）] **P36 · 通用工程诊断顺序与三类验证状态（K08）** 再聚焦后两行“待执行”项：V10 乙排第 2 仍答对，",
+    "hyperlinksAdded": 0
+  },
+  {
+    "physicalSlide": 114,
+    "logicalPage": "P37",
+    "step": 0,
+    "maxClicks": 4,
+    "pngFile": "p37-0.png",
+    "pngSize": [
+      1920,
+      1080
+    ],
+    "noteSource": "slides.md P37 段 0（首态，首个 [click] 之前）",
+    "noteChars": 139,
+    "notePreview": "[当前位置：P37 · 第 1/5 态（首态）] **P37 · 最小必要能力选型框架** 借助六行五列矩阵，带听众从“用户要的结果”反推技术组合。先横读第一行：短会议纪要原文齐备",
+    "hyperlinksAdded": 0
+  },
+  {
+    "physicalSlide": 115,
+    "logicalPage": "P37",
+    "step": 1,
+    "maxClicks": 4,
+    "pngFile": "p37-1.png",
+    "pngSize": [
+      1920,
+      1080
+    ],
+    "noteSource": "slides.md P37 段 1（第 1 个 [click] 之后）",
+    "noteChars": 126,
+    "notePreview": "[当前位置：P37 · 第 2/5 态（第 1/4 次揭示）] **P37 · 最小必要能力选型框架** 纵读工具与权限列：查空闲仅需只读日历权限，提交预订须叠加参数核准、本人确认",
+    "hyperlinksAdded": 0
+  },
+  {
+    "physicalSlide": 116,
+    "logicalPage": "P37",
+    "step": 2,
+    "maxClicks": 4,
+    "pngFile": "p37-2.png",
+    "pngSize": [
+      1920,
+      1080
+    ],
+    "noteSource": "slides.md P37 段 2（第 2 个 [click] 之后）",
+    "noteChars": 97,
+    "notePreview": "[当前位置：P37 · 第 3/5 态（第 2/4 次揭示）] **P37 · 最小必要能力选型框架** 纵读验收证据列：状态查询只证明查询时点的返回值，写操作必须以服务端有效回执",
+    "hyperlinksAdded": 0
+  },
+  {
+    "physicalSlide": 117,
+    "logicalPage": "P37",
+    "step": 3,
+    "maxClicks": 4,
+    "pngFile": "p37-3.png",
+    "pngSize": [
+      1920,
+      1080
+    ],
+    "noteSource": "slides.md P37 段 3（第 3 个 [click] 之后）",
+    "noteChars": 116,
+    "notePreview": "[当前位置：P37 · 第 4/5 态（第 3/4 次揭示）] **P37 · 最小必要能力选型框架** 课堂变体追问：若将第一行升级为直接写入项目系统，应增配授权写工具、确认环节",
+    "hyperlinksAdded": 0
+  },
+  {
+    "physicalSlide": 118,
+    "logicalPage": "P37",
+    "step": 4,
+    "maxClicks": 4,
+    "pngFile": "p37-4.png",
+    "pngSize": [
+      1920,
+      1080
+    ],
+    "noteSource": "slides.md P37 段 4（第 4 个 [click] 之后）",
+    "noteChars": 155,
+    "notePreview": "[当前位置：P37 · 第 5/5 态（第 4/4 次揭示）] **P37 · 最小必要能力选型框架** 提炼全页选型原则：结构化查询未必用 LLM，短文档未必用 RAG，固定工具",
+    "hyperlinksAdded": 0
+  },
+  {
+    "physicalSlide": 119,
+    "logicalPage": "P38",
+    "step": 0,
+    "maxClicks": 2,
+    "pngFile": "p38-0.png",
+    "pngSize": [
+      1920,
+      1080
+    ],
+    "noteSource": "slides.md P38 段 0（首态，首个 [click] 之前）",
+    "noteChars": 397,
+    "notePreview": "[当前位置：P38 · 第 1/3 态（首态）] **P38 · 场景迁移：双轨权限跃迁、并发竞态与结果未知处理（独立设计示例）** 以独立迁移设计场景“明天 15:00–16:0",
+    "hyperlinksAdded": 0
+  },
+  {
+    "physicalSlide": 120,
+    "logicalPage": "P38",
+    "step": 1,
+    "maxClicks": 2,
+    "pngFile": "p38-1.png",
+    "pngSize": [
+      1920,
+      1080
+    ],
+    "noteSource": "slides.md P38 段 1（第 1 个 [click] 之后）",
+    "noteChars": 159,
+    "notePreview": "[当前位置：P38 · 第 2/3 态（第 1/2 次揭示）] **P38 · 场景迁移：双轨权限跃迁、并发竞态与结果未知处理（独立设计示例）** 聚焦查询空闲（②）与提交请求（④",
+    "hyperlinksAdded": 0
+  },
+  {
+    "physicalSlide": 121,
+    "logicalPage": "P38",
+    "step": 2,
+    "maxClicks": 2,
+    "pngFile": "p38-2.png",
+    "pngSize": [
+      1920,
+      1080
+    ],
+    "noteSource": "slides.md P38 段 2（第 2 个 [click] 之后）",
+    "noteChars": 266,
+    "notePreview": "[当前位置：P38 · 第 3/3 态（第 2/2 次揭示）] **P38 · 场景迁移：双轨权限跃迁、并发竞态与结果未知处理（独立设计示例）** 展开“超时 / 结果未知”虚线分",
+    "hyperlinksAdded": 0
+  },
+  {
+    "physicalSlide": 122,
+    "logicalPage": "P39",
+    "step": 0,
+    "maxClicks": 1,
+    "pngFile": "p39-0.png",
+    "pngSize": [
+      1920,
+      1080
+    ],
+    "noteSource": "slides.md P39 段 0（首态，首个 [click] 之前）",
+    "noteChars": 350,
+    "notePreview": "[当前位置：P39 · 第 1/2 态（首态）] **P39 · 全课知识体系总览与工程闭环** 用一页关系示意图把五章知识收拢为整体框架（强调此为课程知识关系示意，并非 Dify",
+    "hyperlinksAdded": 0
+  },
+  {
+    "physicalSlide": 123,
+    "logicalPage": "P39",
+    "step": 1,
+    "maxClicks": 1,
+    "pngFile": "p39-1.png",
+    "pngSize": [
+      1920,
+      1080
+    ],
+    "noteSource": "slides.md P39 段 1（第 1 个 [click] 之后）",
+    "noteChars": 211,
+    "notePreview": "[当前位置：P39 · 第 2/2 态（第 1/1 次揭示）] **P39 · 全课知识体系总览与工程闭环** 点亮底部第四环“运行追踪 · 成组评价 · 工程迭代闭环”：规则说明",
+    "hyperlinksAdded": 0
+  },
+  {
+    "physicalSlide": 124,
+    "logicalPage": "P40",
+    "step": 0,
+    "maxClicks": 0,
+    "pngFile": "p40-0.png",
+    "pngSize": [
+      1920,
+      1080
+    ],
+    "noteSource": "slides.md P40 全段（无 [click]） + P40 PowerPoint 链接与离线语料说明",
+    "noteChars": 589,
+    "notePreview": "[当前位置：P40（共 1 态 · 完整画面）] **P40 · 离线语料、冻结基线与出处查阅** 三份 L1 实验语料随离线播放包提供，支持投影页点击下载或直接从 `dist/p",
+    "hyperlinksAdded": 18
+  }
+]

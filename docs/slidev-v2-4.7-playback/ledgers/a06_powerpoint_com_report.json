@@ -1,0 +1,180 @@
+{
+    "build":  "20326",
+    "version":  "16.0",
+    "results":  {
+                    "pptx40":  {
+                                   "slideShowNav":  {
+                                                        "posAfterPrev":  1,
+                                                        "tested":  true,
+                                                        "posStart":  1,
+                                                        "posLast":  40,
+                                                        "posAfterNext":  2,
+                                                        "allNavOk":  true,
+                                                        "posPrevFromLast":  39
+                                                    },
+                                   "openedOk":  true,
+                                   "slideWidthPt":  960,
+                                   "slideCount":  40,
+                                   "aspectRatio":  1.7778,
+                                   "slideHeightPt":  540,
+                                   "slideChecks":  [
+                                                       {
+                                                           "notePreview":  "**0–1 分钟 · 开场**  今天先认识 Dify 在 AI 应用开发中承担的工作。接下来拆开模型输入、工作流、检索和工具调用的原理，再从一份业务需求设计应用。  后半程我们会用一份虚构的图书馆借阅指南，从空白应用搭",
+                                                           "shapesCount":  1,
+                                                           "hyperlinksCount":  0,
+                                                           "noteChars":  201,
+                                                           "slideIndex":  1
+                                                       },
+                                                       {
+                                                           "notePreview":  "**22–24 分钟 · P11 输出形态反推模型角色**  先遮住模型名，只看同一借阅问题对应的三种输出形态——数值向量、候选次序、自然语言答复（数值与次序均为教学示意），请听众判断哪些供下游程序计算、哪些直接面向用户",
+                                                           "shapesCount":  1,
+                                                           "hyperlinksCount":  0,
+                                                           "noteChars":  320,
+                                                           "slideIndex":  11
+                                                       },
+                                                       {
+                                                           "notePreview":  "**43–45 分钟 · P21 错答证据链追踪与成组评价分工（教学分析示例）**  用一道明确标注的课堂错答分析示例收束第二章（非实机日志截图，与 V05–V16、P28 实测及历史 401 严格隔离，不虚构 trac",
+                                                           "shapesCount":  1,
+                                                           "hyperlinksCount":  0,
+                                                           "noteChars":  833,
+                                                           "slideIndex":  21
+                                                       },
+                                                       {
+                                                           "notePreview":  "**P29 · V01 四节点配置与真实变量链**  V01 在本机 Dify 1.18.0 从空白应用独立建立（未导入历史包），在用户输入与回答 LLM 之间插入单绑 B 库的知识检索并连接直接回复。  【揭示 1/2",
+                                                           "shapesCount":  1,
+                                                           "hyperlinksCount":  0,
+                                                           "noteChars":  529,
+                                                           "slideIndex":  29
+                                                       },
+                                                       {
+                                                           "notePreview":  "**P31 · 改写偏差、双提示收紧与 V10 分数来源**  在分类 1 与检索之间插入带记忆的查询改写 LLM，检索改读 `查询改写.text`，回答端同步保留原问、改写句与检索片段。先看首次新会话 S05（V05）",
+                                                           "shapesCount":  1,
+                                                           "hyperlinksCount":  0,
+                                                           "noteChars":  651,
+                                                           "slideIndex":  31
+                                                       },
+                                                       {
+                                                           "notePreview":  "**P32 · 程序确定性判空与模型语义核对分工**  检索后加入条件分支判空与空列表直接回复（扩至 10 节点）。三次运行原问相同、应用检索节点阈值均关闭；库实例、库内阈值和实际改写措辞存在差异（落实 T05，不量化阈",
+                                                           "shapesCount":  1,
+                                                           "hyperlinksCount":  0,
+                                                           "noteChars":  510,
+                                                           "slideIndex":  32
+                                                       },
+                                                       {
+                                                           "notePreview":  "**P33 · 单文件双依据核验**  V14 同一提问包含两项子任务。先核对第一项“在哪里申请续借”：右侧展开片段 #3，以表一第 2 行同时支撑三项条件与申请入口。  【揭示 1/1】再核对第二项“提交后在哪里核对到",
+                                                           "shapesCount":  1,
+                                                           "hyperlinksCount":  0,
+                                                           "noteChars":  231,
+                                                           "slideIndex":  33
+                                                       },
+                                                       {
+                                                           "notePreview":  "**P37 · 最小必要能力选型框架**  借助六行五列矩阵，带听众从“用户要的结果”反推技术组合。先横读第一行：短会议纪要原文齐备，Workflow 加 LLM 直读即可提取待办并回指原句，说明短文本任务无须一律建 R",
+                                                           "shapesCount":  1,
+                                                           "hyperlinksCount":  0,
+                                                           "noteChars":  431,
+                                                           "slideIndex":  37
+                                                       },
+                                                       {
+                                                           "notePreview":  "**P40 · 离线语料、冻结基线与出处查阅**  三份 L1 实验语料随离线播放包提供，支持投影页点击下载或直接从 `dist/practicum` 读取。仓库参考文档链接均锚定已核验的 4.7 知识冻结提交 `193",
+                                                           "shapesCount":  19,
+                                                           "hyperlinksCount":  18,
+                                                           "noteChars":  563,
+                                                           "slideIndex":  40
+                                                       }
+                                                   ],
+                                   "expectedSlides":  40,
+                                   "file":  "Dify技术沙龙-P01-P40-PowerPoint完整画面版.pptx"
+                               },
+                    "pptx124":  {
+                                    "slideShowNav":  {
+                                                         "posAfterPrev":  1,
+                                                         "tested":  true,
+                                                         "posStart":  1,
+                                                         "posLast":  124,
+                                                         "posAfterNext":  2,
+                                                         "allNavOk":  true,
+                                                         "posPrevFromLast":  123
+                                                     },
+                                    "openedOk":  true,
+                                    "slideWidthPt":  960,
+                                    "slideCount":  124,
+                                    "aspectRatio":  1.7778,
+                                    "slideHeightPt":  540,
+                                    "slideChecks":  [
+                                                        {
+                                                            "notePreview":  "[当前位置：P01（共 1 态 · 完整画面）]  **0–1 分钟 · 开场**  今天先认识 Dify 在 AI 应用开发中承担的工作。接下来拆开模型输入、工作流、检索和工具调用的原理，再从一份业务需求设计应用。  ",
+                                                            "shapesCount":  1,
+                                                            "hyperlinksCount":  0,
+                                                            "noteChars":  227,
+                                                            "slideIndex":  1
+                                                        },
+                                                        {
+                                                            "notePreview":  "[当前位置：P10 · 第 3/4 态（第 2/3 次揭示）] **20–22 分钟 · P10 三概念辨析与情景示意**  揭晓：假设记录 B 未被选入本轮实际上下文，只能依 A 填“未明确”。特别说明：本轮未选入不等",
+                                                            "shapesCount":  1,
+                                                            "hyperlinksCount":  0,
+                                                            "noteChars":  123,
+                                                            "slideIndex":  29
+                                                        },
+                                                        {
+                                                            "notePreview":  "[当前位置：P20 · 第 1/4 态（首态）]  **41–43 分钟 · P20 预设决策树与 Agent 受控反馈边界（设计示例）**  承接上一页：A301 已占用，用户同意同段另寻 6 人间。首态左右以同等视觉",
+                                                            "shapesCount":  1,
+                                                            "hyperlinksCount":  0,
+                                                            "noteChars":  205,
+                                                            "slideIndex":  64
+                                                        },
+                                                        {
+                                                            "notePreview":  "[当前位置：P27 · 第 2/2 态（第 1/1 次揭示）] **P27 · 同题三库对照与变量边界**  再并入清洗稿混合检索的 B 库（首位同样命中 Chunk-03，展示分 0.73）。总结两项关键结论：三库首位",
+                                                            "shapesCount":  1,
+                                                            "hyperlinksCount":  0,
+                                                            "noteChars":  162,
+                                                            "slideIndex":  87
+                                                        },
+                                                        {
+                                                            "notePreview":  "[当前位置：P30 · 第 1/4 态（首态）]  **P30 · 分类模型调用与三路实测路径**  在最小版副本上加入问题分类器与两条直接回复出口（扩至 7 节点）。先点清两条易错点：第一，问题分类器本身调用模型，直接",
+                                                            "shapesCount":  1,
+                                                            "hyperlinksCount":  0,
+                                                            "noteChars":  181,
+                                                            "slideIndex":  94
+                                                        },
+                                                        {
+                                                            "notePreview":  "[当前位置：P31 · 第 1/4 态（首态）]  **P31 · 改写偏差、双提示收紧与 V10 分数来源**  在分类 1 与检索之间插入带记忆的查询改写 LLM，检索改读 `查询改写.text`，回答端同步保留原问",
+                                                            "shapesCount":  1,
+                                                            "hyperlinksCount":  0,
+                                                            "noteChars":  190,
+                                                            "slideIndex":  98
+                                                        },
+                                                        {
+                                                            "notePreview":  "[当前位置：P31 · 第 4/4 态（第 3/3 次揭示）] **P31 · 改写偏差、双提示收紧与 V10 分数来源**  核对 V10 结果与分数来源（落实 T04）：甲 0.77527、乙 0.69046、第二节",
+                                                            "shapesCount":  1,
+                                                            "hyperlinksCount":  0,
+                                                            "noteChars":  290,
+                                                            "slideIndex":  101
+                                                        },
+                                                        {
+                                                            "notePreview":  "[当前位置：P32 · 第 1/3 态（首态）]  **P32 · 程序确定性判空与模型语义核对分工**  检索后加入条件分支判空与空列表直接回复（扩至 10 节点）。三次运行原问相同、应用检索节点阈值均关闭；库实例、库",
+                                                            "shapesCount":  1,
+                                                            "hyperlinksCount":  0,
+                                                            "noteChars":  207,
+                                                            "slideIndex":  102
+                                                        },
+                                                        {
+                                                            "notePreview":  "[当前位置：P37 · 第 4/5 态（第 3/4 次揭示）] **P37 · 最小必要能力选型框架**  课堂变体追问：若将第一行升级为直接写入项目系统，应增配授权写工具、确认环节与任务编号回执，无须同步引入知识库或 ",
+                                                            "shapesCount":  1,
+                                                            "hyperlinksCount":  0,
+                                                            "noteChars":  116,
+                                                            "slideIndex":  117
+                                                        },
+                                                        {
+                                                            "notePreview":  "[当前位置：P40（共 1 态 · 完整画面）]  **P40 · 离线语料、冻结基线与出处查阅**  三份 L1 实验语料随离线播放包提供，支持投影页点击下载或直接从 `dist/practicum` 读取。仓库参考文",
+                                                            "shapesCount":  19,
+                                                            "hyperlinksCount":  18,
+                                                            "noteChars":  589,
+                                                            "slideIndex":  124
+                                                        }
+                                                    ],
+                                    "expectedSlides":  124,
+                                    "file":  "Dify技术沙龙-P01-P40-PowerPoint分步演示版.pptx"
+                                }
+                },
+    "application":  "Microsoft PowerPoint"
+}

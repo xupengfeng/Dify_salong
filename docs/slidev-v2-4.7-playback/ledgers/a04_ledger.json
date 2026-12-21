@@ -1,0 +1,943 @@
+{
+  "syncOps": [
+    {
+      "name": "Init_P01",
+      "projPage": 1,
+      "projStep": 0,
+      "projDomNo": 1,
+      "presPage": 1,
+      "presStep": 0,
+      "inSync": true
+    },
+    {
+      "name": "Pres_Right_P02_s0",
+      "projPage": 2,
+      "projStep": 0,
+      "projDomNo": 2,
+      "presPage": 2,
+      "presStep": 0,
+      "inSync": true
+    },
+    {
+      "name": "Pres_Right_P02_s1",
+      "projPage": 2,
+      "projStep": 1,
+      "projDomNo": 2,
+      "presPage": 2,
+      "presStep": 1,
+      "inSync": true
+    },
+    {
+      "name": "Proj_Right_P02_s2",
+      "projPage": 2,
+      "projStep": 2,
+      "projDomNo": 2,
+      "presPage": 2,
+      "presStep": 2,
+      "inSync": true
+    },
+    {
+      "name": "Proj_Left_P02_s1",
+      "projPage": 2,
+      "projStep": 1,
+      "projDomNo": 2,
+      "presPage": 2,
+      "presStep": 1,
+      "inSync": true
+    },
+    {
+      "name": "Pres_Left_P02_s0",
+      "projPage": 2,
+      "projStep": 0,
+      "projDomNo": 2,
+      "presPage": 2,
+      "presStep": 0,
+      "inSync": true
+    },
+    {
+      "name": "Pres_Left_P01_s0",
+      "projPage": 1,
+      "projStep": 0,
+      "projDomNo": 1,
+      "presPage": 1,
+      "presStep": 0,
+      "inSync": true
+    }
+  ],
+  "pages": [
+    {
+      "page": "P01",
+      "syncedOnNav": true,
+      "syncedAtFinalStep": true,
+      "noteMatched": true,
+      "noteLeakedToProj": false,
+      "hasMainPreview": true,
+      "hasNextPreview": true,
+      "pairedShot": "p01-0-projection.jpg / p01-0-presenter.jpg"
+    },
+    {
+      "page": "P02",
+      "syncedOnNav": false,
+      "syncedAtFinalStep": null,
+      "noteMatched": true,
+      "noteLeakedToProj": false,
+      "hasMainPreview": true,
+      "hasNextPreview": true,
+      "pairedShot": null
+    },
+    {
+      "page": "P03",
+      "syncedOnNav": false,
+      "syncedAtFinalStep": null,
+      "noteMatched": true,
+      "noteLeakedToProj": false,
+      "hasMainPreview": true,
+      "hasNextPreview": true,
+      "pairedShot": null
+    },
+    {
+      "page": "P04",
+      "syncedOnNav": false,
+      "syncedAtFinalStep": true,
+      "noteMatched": true,
+      "noteLeakedToProj": false,
+      "hasMainPreview": true,
+      "hasNextPreview": true,
+      "pairedShot": "p04-2-projection.jpg / p04-2-presenter.jpg"
+    },
+    {
+      "page": "P05",
+      "syncedOnNav": false,
+      "syncedAtFinalStep": null,
+      "noteMatched": true,
+      "noteLeakedToProj": false,
+      "hasMainPreview": true,
+      "hasNextPreview": true,
+      "pairedShot": null
+    },
+    {
+      "page": "P06",
+      "syncedOnNav": false,
+      "syncedAtFinalStep": null,
+      "noteMatched": true,
+      "noteLeakedToProj": false,
+      "hasMainPreview": true,
+      "hasNextPreview": true,
+      "pairedShot": null
+    },
+    {
+      "page": "P07",
+      "syncedOnNav": false,
+      "syncedAtFinalStep": null,
+      "noteMatched": true,
+      "noteLeakedToProj": false,
+      "hasMainPreview": true,
+      "hasNextPreview": true,
+      "pairedShot": null
+    },
+    {
+      "page": "P08",
+      "syncedOnNav": false,
+      "syncedAtFinalStep": true,
+      "noteMatched": true,
+      "noteLeakedToProj": false,
+      "hasMainPreview": true,
+      "hasNextPreview": true,
+      "pairedShot": "p08-4-projection.jpg / p08-4-presenter.jpg"
+    },
+    {
+      "page": "P09",
+      "syncedOnNav": false,
+      "syncedAtFinalStep": null,
+      "noteMatched": true,
+      "noteLeakedToProj": false,
+      "hasMainPreview": true,
+      "hasNextPreview": true,
+      "pairedShot": null
+    },
+    {
+      "page": "P10",
+      "syncedOnNav": false,
+      "syncedAtFinalStep": null,
+      "noteMatched": true,
+      "noteLeakedToProj": false,
+      "hasMainPreview": true,
+      "hasNextPreview": true,
+      "pairedShot": null
+    },
+    {
+      "page": "P11",
+      "syncedOnNav": false,
+      "syncedAtFinalStep": null,
+      "noteMatched": true,
+      "noteLeakedToProj": false,
+      "hasMainPreview": true,
+      "hasNextPreview": true,
+      "pairedShot": null
+    },
+    {
+      "page": "P12",
+      "syncedOnNav": false,
+      "syncedAtFinalStep": null,
+      "noteMatched": true,
+      "noteLeakedToProj": false,
+      "hasMainPreview": true,
+      "hasNextPreview": true,
+      "pairedShot": null
+    },
+    {
+      "page": "P13",
+      "syncedOnNav": false,
+      "syncedAtFinalStep": null,
+      "noteMatched": true,
+      "noteLeakedToProj": false,
+      "hasMainPreview": true,
+      "hasNextPreview": true,
+      "pairedShot": null
+    },
+    {
+      "page": "P14",
+      "syncedOnNav": false,
+      "syncedAtFinalStep": null,
+      "noteMatched": true,
+      "noteLeakedToProj": false,
+      "hasMainPreview": true,
+      "hasNextPreview": true,
+      "pairedShot": null
+    },
+    {
+      "page": "P15",
+      "syncedOnNav": false,
+      "syncedAtFinalStep": null,
+      "noteMatched": true,
+      "noteLeakedToProj": false,
+      "hasMainPreview": true,
+      "hasNextPreview": true,
+      "pairedShot": null
+    },
+    {
+      "page": "P16",
+      "syncedOnNav": false,
+      "syncedAtFinalStep": true,
+      "noteMatched": true,
+      "noteLeakedToProj": false,
+      "hasMainPreview": true,
+      "hasNextPreview": true,
+      "pairedShot": "p16-2-projection.jpg / p16-2-presenter.jpg"
+    },
+    {
+      "page": "P17",
+      "syncedOnNav": false,
+      "syncedAtFinalStep": null,
+      "noteMatched": true,
+      "noteLeakedToProj": false,
+      "hasMainPreview": true,
+      "hasNextPreview": true,
+      "pairedShot": null
+    },
+    {
+      "page": "P18",
+      "syncedOnNav": false,
+      "syncedAtFinalStep": null,
+      "noteMatched": true,
+      "noteLeakedToProj": false,
+      "hasMainPreview": true,
+      "hasNextPreview": true,
+      "pairedShot": null
+    },
+    {
+      "page": "P19",
+      "syncedOnNav": false,
+      "syncedAtFinalStep": null,
+      "noteMatched": true,
+      "noteLeakedToProj": false,
+      "hasMainPreview": true,
+      "hasNextPreview": true,
+      "pairedShot": null
+    },
+    {
+      "page": "P20",
+      "syncedOnNav": false,
+      "syncedAtFinalStep": null,
+      "noteMatched": true,
+      "noteLeakedToProj": false,
+      "hasMainPreview": true,
+      "hasNextPreview": true,
+      "pairedShot": null
+    },
+    {
+      "page": "P21",
+      "syncedOnNav": false,
+      "syncedAtFinalStep": true,
+      "noteMatched": true,
+      "noteLeakedToProj": false,
+      "hasMainPreview": true,
+      "hasNextPreview": true,
+      "pairedShot": "p21-4-projection.jpg / p21-4-presenter.jpg"
+    },
+    {
+      "page": "P22",
+      "syncedOnNav": false,
+      "syncedAtFinalStep": null,
+      "noteMatched": true,
+      "noteLeakedToProj": false,
+      "hasMainPreview": true,
+      "hasNextPreview": true,
+      "pairedShot": null
+    },
+    {
+      "page": "P23",
+      "syncedOnNav": false,
+      "syncedAtFinalStep": true,
+      "noteMatched": true,
+      "noteLeakedToProj": false,
+      "hasMainPreview": true,
+      "hasNextPreview": true,
+      "pairedShot": "p23-2-projection.jpg / p23-2-presenter.jpg"
+    },
+    {
+      "page": "P24",
+      "syncedOnNav": false,
+      "syncedAtFinalStep": true,
+      "noteMatched": true,
+      "noteLeakedToProj": false,
+      "hasMainPreview": true,
+      "hasNextPreview": true,
+      "pairedShot": "p24-3-projection.jpg / p24-3-presenter.jpg"
+    },
+    {
+      "page": "P25",
+      "syncedOnNav": false,
+      "syncedAtFinalStep": null,
+      "noteMatched": true,
+      "noteLeakedToProj": false,
+      "hasMainPreview": true,
+      "hasNextPreview": true,
+      "pairedShot": null
+    },
+    {
+      "page": "P26",
+      "syncedOnNav": false,
+      "syncedAtFinalStep": null,
+      "noteMatched": true,
+      "noteLeakedToProj": false,
+      "hasMainPreview": true,
+      "hasNextPreview": true,
+      "pairedShot": null
+    },
+    {
+      "page": "P27",
+      "syncedOnNav": false,
+      "syncedAtFinalStep": null,
+      "noteMatched": true,
+      "noteLeakedToProj": false,
+      "hasMainPreview": true,
+      "hasNextPreview": true,
+      "pairedShot": null
+    },
+    {
+      "page": "P28",
+      "syncedOnNav": false,
+      "syncedAtFinalStep": null,
+      "noteMatched": true,
+      "noteLeakedToProj": false,
+      "hasMainPreview": true,
+      "hasNextPreview": true,
+      "pairedShot": null
+    },
+    {
+      "page": "P29",
+      "syncedOnNav": false,
+      "syncedAtFinalStep": true,
+      "noteMatched": true,
+      "noteLeakedToProj": false,
+      "hasMainPreview": true,
+      "hasNextPreview": true,
+      "pairedShot": "p29-2-projection.jpg / p29-2-presenter.jpg"
+    },
+    {
+      "page": "P30",
+      "syncedOnNav": false,
+      "syncedAtFinalStep": null,
+      "noteMatched": true,
+      "noteLeakedToProj": false,
+      "hasMainPreview": true,
+      "hasNextPreview": true,
+      "pairedShot": null
+    },
+    {
+      "page": "P31",
+      "syncedOnNav": false,
+      "syncedAtFinalStep": true,
+      "noteMatched": true,
+      "noteLeakedToProj": false,
+      "hasMainPreview": true,
+      "hasNextPreview": true,
+      "pairedShot": "p31-3-projection.jpg / p31-3-presenter.jpg"
+    },
+    {
+      "page": "P32",
+      "syncedOnNav": false,
+      "syncedAtFinalStep": true,
+      "noteMatched": true,
+      "noteLeakedToProj": false,
+      "hasMainPreview": true,
+      "hasNextPreview": true,
+      "pairedShot": "p32-2-projection.jpg / p32-2-presenter.jpg"
+    },
+    {
+      "page": "P33",
+      "syncedOnNav": false,
+      "syncedAtFinalStep": true,
+      "noteMatched": true,
+      "noteLeakedToProj": false,
+      "hasMainPreview": true,
+      "hasNextPreview": true,
+      "pairedShot": "p33-1-projection.jpg / p33-1-presenter.jpg"
+    },
+    {
+      "page": "P34",
+      "syncedOnNav": false,
+      "syncedAtFinalStep": null,
+      "noteMatched": true,
+      "noteLeakedToProj": false,
+      "hasMainPreview": true,
+      "hasNextPreview": true,
+      "pairedShot": null
+    },
+    {
+      "page": "P35",
+      "syncedOnNav": false,
+      "syncedAtFinalStep": null,
+      "noteMatched": true,
+      "noteLeakedToProj": false,
+      "hasMainPreview": true,
+      "hasNextPreview": true,
+      "pairedShot": null
+    },
+    {
+      "page": "P36",
+      "syncedOnNav": false,
+      "syncedAtFinalStep": true,
+      "noteMatched": true,
+      "noteLeakedToProj": false,
+      "hasMainPreview": true,
+      "hasNextPreview": true,
+      "pairedShot": "p36-1-projection.jpg / p36-1-presenter.jpg"
+    },
+    {
+      "page": "P37",
+      "syncedOnNav": false,
+      "syncedAtFinalStep": true,
+      "noteMatched": true,
+      "noteLeakedToProj": false,
+      "hasMainPreview": true,
+      "hasNextPreview": true,
+      "pairedShot": "p37-4-projection.jpg / p37-4-presenter.jpg"
+    },
+    {
+      "page": "P38",
+      "syncedOnNav": false,
+      "syncedAtFinalStep": true,
+      "noteMatched": true,
+      "noteLeakedToProj": false,
+      "hasMainPreview": true,
+      "hasNextPreview": true,
+      "pairedShot": "p38-2-projection.jpg / p38-2-presenter.jpg"
+    },
+    {
+      "page": "P39",
+      "syncedOnNav": false,
+      "syncedAtFinalStep": null,
+      "noteMatched": true,
+      "noteLeakedToProj": false,
+      "hasMainPreview": true,
+      "hasNextPreview": true,
+      "pairedShot": null
+    },
+    {
+      "page": "P40",
+      "syncedOnNav": false,
+      "syncedAtFinalStep": true,
+      "noteMatched": true,
+      "noteLeakedToProj": false,
+      "hasMainPreview": true,
+      "hasNextPreview": true,
+      "pairedShot": "p40-0-projection.jpg / p40-0-presenter.jpg"
+    }
+  ],
+  "p40LinkPostSync": {
+    "proj": {
+      "isPresenter": false,
+      "page": 40,
+      "step": 0,
+      "pathname": "/40",
+      "search": "?clicks=0"
+    },
+    "pres": {
+      "isPresenter": true,
+      "page": 40,
+      "step": 0,
+      "pathname": "/presenter/40",
+      "search": ""
+    },
+    "activeAfterExt": "BODY",
+    "activeAfterDl": "BODY",
+    "projHref": "http://127.0.0.1:4174/40?clicks=0"
+  },
+  "projErrors": [],
+  "presErrors": [],
+  "pageChecks40": [
+    {
+      "page": "P01",
+      "synced": true,
+      "projPage": 1,
+      "projDomNo": 1,
+      "presPage": 1,
+      "noteMatched": true,
+      "noteLeaked": false,
+      "hasMain": true,
+      "hasNext": true
+    },
+    {
+      "page": "P02",
+      "synced": true,
+      "projPage": 2,
+      "projDomNo": 2,
+      "presPage": 2,
+      "noteMatched": true,
+      "noteLeaked": false,
+      "hasMain": true,
+      "hasNext": true
+    },
+    {
+      "page": "P03",
+      "synced": true,
+      "projPage": 3,
+      "projDomNo": 3,
+      "presPage": 3,
+      "noteMatched": true,
+      "noteLeaked": false,
+      "hasMain": true,
+      "hasNext": true
+    },
+    {
+      "page": "P04",
+      "synced": true,
+      "projPage": 4,
+      "projDomNo": 4,
+      "presPage": 4,
+      "noteMatched": true,
+      "noteLeaked": false,
+      "hasMain": true,
+      "hasNext": true
+    },
+    {
+      "page": "P05",
+      "synced": true,
+      "projPage": 5,
+      "projDomNo": 5,
+      "presPage": 5,
+      "noteMatched": true,
+      "noteLeaked": false,
+      "hasMain": true,
+      "hasNext": true
+    },
+    {
+      "page": "P06",
+      "synced": true,
+      "projPage": 6,
+      "projDomNo": 6,
+      "presPage": 6,
+      "noteMatched": true,
+      "noteLeaked": false,
+      "hasMain": true,
+      "hasNext": true
+    },
+    {
+      "page": "P07",
+      "synced": true,
+      "projPage": 7,
+      "projDomNo": 7,
+      "presPage": 7,
+      "noteMatched": true,
+      "noteLeaked": false,
+      "hasMain": true,
+      "hasNext": true
+    },
+    {
+      "page": "P08",
+      "synced": true,
+      "projPage": 8,
+      "projDomNo": 8,
+      "presPage": 8,
+      "noteMatched": true,
+      "noteLeaked": false,
+      "hasMain": true,
+      "hasNext": true
+    },
+    {
+      "page": "P09",
+      "synced": true,
+      "projPage": 9,
+      "projDomNo": 9,
+      "presPage": 9,
+      "noteMatched": true,
+      "noteLeaked": false,
+      "hasMain": true,
+      "hasNext": true
+    },
+    {
+      "page": "P10",
+      "synced": true,
+      "projPage": 10,
+      "projDomNo": 10,
+      "presPage": 10,
+      "noteMatched": true,
+      "noteLeaked": false,
+      "hasMain": true,
+      "hasNext": true
+    },
+    {
+      "page": "P11",
+      "synced": true,
+      "projPage": 11,
+      "projDomNo": 11,
+      "presPage": 11,
+      "noteMatched": true,
+      "noteLeaked": false,
+      "hasMain": true,
+      "hasNext": true
+    },
+    {
+      "page": "P12",
+      "synced": true,
+      "projPage": 12,
+      "projDomNo": 12,
+      "presPage": 12,
+      "noteMatched": true,
+      "noteLeaked": false,
+      "hasMain": true,
+      "hasNext": true
+    },
+    {
+      "page": "P13",
+      "synced": true,
+      "projPage": 13,
+      "projDomNo": 13,
+      "presPage": 13,
+      "noteMatched": true,
+      "noteLeaked": false,
+      "hasMain": true,
+      "hasNext": true
+    },
+    {
+      "page": "P14",
+      "synced": true,
+      "projPage": 14,
+      "projDomNo": 14,
+      "presPage": 14,
+      "noteMatched": true,
+      "noteLeaked": false,
+      "hasMain": true,
+      "hasNext": true
+    },
+    {
+      "page": "P15",
+      "synced": true,
+      "projPage": 15,
+      "projDomNo": 15,
+      "presPage": 15,
+      "noteMatched": true,
+      "noteLeaked": false,
+      "hasMain": true,
+      "hasNext": true
+    },
+    {
+      "page": "P16",
+      "synced": true,
+      "projPage": 16,
+      "projDomNo": 16,
+      "presPage": 16,
+      "noteMatched": true,
+      "noteLeaked": false,
+      "hasMain": true,
+      "hasNext": true
+    },
+    {
+      "page": "P17",
+      "synced": true,
+      "projPage": 17,
+      "projDomNo": 17,
+      "presPage": 17,
+      "noteMatched": true,
+      "noteLeaked": false,
+      "hasMain": true,
+      "hasNext": true
+    },
+    {
+      "page": "P18",
+      "synced": true,
+      "projPage": 18,
+      "projDomNo": 18,
+      "presPage": 18,
+      "noteMatched": true,
+      "noteLeaked": false,
+      "hasMain": true,
+      "hasNext": true
+    },
+    {
+      "page": "P19",
+      "synced": true,
+      "projPage": 19,
+      "projDomNo": 19,
+      "presPage": 19,
+      "noteMatched": true,
+      "noteLeaked": false,
+      "hasMain": true,
+      "hasNext": true
+    },
+    {
+      "page": "P20",
+      "synced": true,
+      "projPage": 20,
+      "projDomNo": 20,
+      "presPage": 20,
+      "noteMatched": true,
+      "noteLeaked": false,
+      "hasMain": true,
+      "hasNext": true
+    },
+    {
+      "page": "P21",
+      "synced": true,
+      "projPage": 21,
+      "projDomNo": 21,
+      "presPage": 21,
+      "noteMatched": true,
+      "noteLeaked": false,
+      "hasMain": true,
+      "hasNext": true
+    },
+    {
+      "page": "P22",
+      "synced": true,
+      "projPage": 22,
+      "projDomNo": 22,
+      "presPage": 22,
+      "noteMatched": true,
+      "noteLeaked": false,
+      "hasMain": true,
+      "hasNext": true
+    },
+    {
+      "page": "P23",
+      "synced": true,
+      "projPage": 23,
+      "projDomNo": 23,
+      "presPage": 23,
+      "noteMatched": true,
+      "noteLeaked": false,
+      "hasMain": true,
+      "hasNext": true
+    },
+    {
+      "page": "P24",
+      "synced": true,
+      "projPage": 24,
+      "projDomNo": 24,
+      "presPage": 24,
+      "noteMatched": true,
+      "noteLeaked": false,
+      "hasMain": true,
+      "hasNext": true
+    },
+    {
+      "page": "P25",
+      "synced": true,
+      "projPage": 25,
+      "projDomNo": 25,
+      "presPage": 25,
+      "noteMatched": true,
+      "noteLeaked": false,
+      "hasMain": true,
+      "hasNext": true
+    },
+    {
+      "page": "P26",
+      "synced": true,
+      "projPage": 26,
+      "projDomNo": 26,
+      "presPage": 26,
+      "noteMatched": true,
+      "noteLeaked": false,
+      "hasMain": true,
+      "hasNext": true
+    },
+    {
+      "page": "P27",
+      "synced": true,
+      "projPage": 27,
+      "projDomNo": 27,
+      "presPage": 27,
+      "noteMatched": true,
+      "noteLeaked": false,
+      "hasMain": true,
+      "hasNext": true
+    },
+    {
+      "page": "P28",
+      "synced": true,
+      "projPage": 28,
+      "projDomNo": 28,
+      "presPage": 28,
+      "noteMatched": true,
+      "noteLeaked": false,
+      "hasMain": true,
+      "hasNext": true
+    },
+    {
+      "page": "P29",
+      "synced": true,
+      "projPage": 29,
+      "projDomNo": 29,
+      "presPage": 29,
+      "noteMatched": true,
+      "noteLeaked": false,
+      "hasMain": true,
+      "hasNext": true
+    },
+    {
+      "page": "P30",
+      "synced": true,
+      "projPage": 30,
+      "projDomNo": 30,
+      "presPage": 30,
+      "noteMatched": true,
+      "noteLeaked": false,
+      "hasMain": true,
+      "hasNext": true
+    },
+    {
+      "page": "P31",
+      "synced": true,
+      "projPage": 31,
+      "projDomNo": 31,
+      "presPage": 31,
+      "noteMatched": true,
+      "noteLeaked": false,
+      "hasMain": true,
+      "hasNext": true
+    },
+    {
+      "page": "P32",
+      "synced": true,
+      "projPage": 32,
+      "projDomNo": 32,
+      "presPage": 32,
+      "noteMatched": true,
+      "noteLeaked": false,
+      "hasMain": true,
+      "hasNext": true
+    },
+    {
+      "page": "P33",
+      "synced": true,
+      "projPage": 33,
+      "projDomNo": 33,
+      "presPage": 33,
+      "noteMatched": true,
+      "noteLeaked": false,
+      "hasMain": true,
+      "hasNext": true
+    },
+    {
+      "page": "P34",
+      "synced": true,
+      "projPage": 34,
+      "projDomNo": 34,
+      "presPage": 34,
+      "noteMatched": true,
+      "noteLeaked": false,
+      "hasMain": true,
+      "hasNext": true
+    },
+    {
+      "page": "P35",
+      "synced": true,
+      "projPage": 35,
+      "projDomNo": 35,
+      "presPage": 35,
+      "noteMatched": true,
+      "noteLeaked": false,
+      "hasMain": true,
+      "hasNext": true
+    },
+    {
+      "page": "P36",
+      "synced": true,
+      "projPage": 36,
+      "projDomNo": 36,
+      "presPage": 36,
+      "noteMatched": true,
+      "noteLeaked": false,
+      "hasMain": true,
+      "hasNext": true
+    },
+    {
+      "page": "P37",
+      "synced": true,
+      "projPage": 37,
+      "projDomNo": 37,
+      "presPage": 37,
+      "noteMatched": true,
+      "noteLeaked": false,
+      "hasMain": true,
+      "hasNext": true
+    },
+    {
+      "page": "P38",
+      "synced": true,
+      "projPage": 38,
+      "projDomNo": 38,
+      "presPage": 38,
+      "noteMatched": true,
+      "noteLeaked": false,
+      "hasMain": true,
+      "hasNext": true
+    },
+    {
+      "page": "P39",
+      "synced": true,
+      "projPage": 39,
+      "projDomNo": 39,
+      "presPage": 39,
+      "noteMatched": true,
+      "noteLeaked": false,
+      "hasMain": true,
+      "hasNext": true
+    },
+    {
+      "page": "P40",
+      "synced": true,
+      "projPage": 40,
+      "projDomNo": 40,
+      "presPage": 40,
+      "noteMatched": true,
+      "noteLeaked": false,
+      "hasMain": true,
+      "hasNext": true
+    }
+  ],
+  "summary": {
+    "syncOpsPassed": 7,
+    "syncOpsTotal": 7,
+    "pagesSynced40": 40,
+    "notesMatched40": 40,
+    "notesLeaked40": 0,
+    "finalStepSynced": 15,
+    "finalStepTotal": 15,
+    "projErrors": [],
+    "presErrors": []
+  }
+}

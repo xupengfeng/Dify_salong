@@ -1,0 +1,169 @@
+{
+  "sourceSha": "725541dfd388992a9b5adb9e9983ea6ee5a1497f",
+  "generatedAt": "2026-12-21T06:22:18.306Z",
+  "exportTool": "Chrome CDP 1920x1080 Lossless PNG + PptxGenJS 4.0.1 (locked in package-lock.json)",
+  "layout": "16:9 Widescreen (13.3333 in x 7.5 in, 12192000 x 6858000 EMU)",
+  "p40OnlineHyperlinksCount": 18,
+  "p40Links": [
+    {
+      "text": "1.18.0 发行说明",
+      "href": "https://github.com/langgenius/dify/releases/tag/1.18.0",
+      "x": 0.2296875,
+      "y": 0.2561848958333333,
+      "w": 0.1224365234375,
+      "h": 0.047352430555555554
+    },
+    {
+      "text": "Workflow 与 Chatflow",
+      "href": "https://docs.dify.ai/en/cloud/use-dify/build/workflow-chatflow",
+      "x": 0.3724365234375,
+      "y": 0.2561848958333333,
+      "w": 0.179296875,
+      "h": 0.047352430555555554
+    },
+    {
+      "text": "LLM 节点",
+      "href": "https://docs.dify.ai/en/cloud/use-dify/nodes/llm",
+      "x": 0.5720458984375,
+      "y": 0.2561848958333333,
+      "w": 0.0739013671875,
+      "h": 0.047352430555555554
+    },
+    {
+      "text": "知识检索",
+      "href": "https://docs.dify.ai/en/cloud/use-dify/nodes/knowledge-retrieval",
+      "x": 0.666259765625,
+      "y": 0.2561848958333333,
+      "w": 0.06875,
+      "h": 0.047352430555555554
+    },
+    {
+      "text": "核心技术调研",
+      "href": "https://github.com/xupengfeng/Dify_salong/blob/193c70ba05cc292dd30f0c0c265aaf5dc717d5d7/docs/沙龙核心技术知识调研.md",
+      "x": 0.2296875,
+      "y": 0.3742404513888889,
+      "w": 0.103125,
+      "h": 0.047352430555555554
+    },
+    {
+      "text": "原始文献",
+      "href": "https://github.com/xupengfeng/Dify_salong/blob/193c70ba05cc292dd30f0c0c265aaf5dc717d5d7/docs/沙龙第三阶段第五章与资源索引教学内容设计稿.md#literature",
+      "x": 0.353125,
+      "y": 0.3742404513888889,
+      "w": 0.06875,
+      "h": 0.047352430555555554
+    },
+    {
+      "text": "技术选型矩阵",
+      "href": "https://github.com/xupengfeng/Dify_salong/blob/193c70ba05cc292dd30f0c0c265aaf5dc717d5d7/docs/沙龙第三阶段第五章与资源索引教学内容设计稿.md#p37",
+      "x": 0.4421875,
+      "y": 0.3742404513888889,
+      "w": 0.103125,
+      "h": 0.047352430555555554
+    },
+    {
+      "text": "版本与实现依据",
+      "href": "https://github.com/xupengfeng/Dify_salong/blob/193c70ba05cc292dd30f0c0c265aaf5dc717d5d7/docs/沙龙核心技术证据与来源台账.md#retrieval",
+      "x": 0.565625,
+      "y": 0.3742404513888889,
+      "w": 0.1203125,
+      "h": 0.047352430555555554
+    },
+    {
+      "text": "4.7 知识修订",
+      "href": "https://github.com/xupengfeng/Dify_salong/blob/193c70ba05cc292dd30f0c0c265aaf5dc717d5d7/docs/沙龙第四阶段4.7知识专项评审与分批修订实施方案.md",
+      "x": 0.70625,
+      "y": 0.3742404513888889,
+      "w": 0.09813232421875,
+      "h": 0.047352430555555554
+    },
+    {
+      "text": "V01–V16",
+      "href": "https://github.com/xupengfeng/Dify_salong/blob/193c70ba05cc292dd30f0c0c265aaf5dc717d5d7/docs/runs/2026-12-15-p29-p34/README.md",
+      "x": 0.2296875,
+      "y": 0.6131293402777778,
+      "w": 0.0728515625,
+      "h": 0.047352430555555554
+    },
+    {
+      "text": "脱敏运行数据",
+      "href": "https://github.com/xupengfeng/Dify_salong/blob/193c70ba05cc292dd30f0c0c265aaf5dc717d5d7/docs/runs/2026-12-15-p29-p34/runs.json",
+      "x": 0.3228515625,
+      "y": 0.6131293402777778,
+      "w": 0.103125,
+      "h": 0.047352430555555554
+    },
+    {
+      "text": "六次召回对照",
+      "href": "https://github.com/xupengfeng/Dify_salong/blob/193c70ba05cc292dd30f0c0c265aaf5dc717d5d7/docs/沙龙核心技术证据与来源台账.md#ranking",
+      "x": 0.4462890625,
+      "y": 0.6131293402777778,
+      "w": 0.103125,
+      "h": 0.047352430555555554
+    },
+    {
+      "text": "引用与历史故障",
+      "href": "https://github.com/xupengfeng/Dify_salong/blob/193c70ba05cc292dd30f0c0c265aaf5dc717d5d7/docs/沙龙核心技术证据与来源台账.md#trace",
+      "x": 0.5697265625,
+      "y": 0.6131293402777778,
+      "w": 0.1203125,
+      "h": 0.047352430555555554
+    },
+    {
+      "text": "D01–D13",
+      "href": "https://github.com/xupengfeng/Dify_salong/blob/193c70ba05cc292dd30f0c0c265aaf5dc717d5d7/docs/视觉案例库/整页课件与章节节奏.md#index",
+      "x": 0.2296875,
+      "y": 0.7325737847222222,
+      "w": 0.07579345703125,
+      "h": 0.047352430555555554
+    },
+    {
+      "text": "R01–R12",
+      "href": "https://github.com/xupengfeng/Dify_salong/blob/193c70ba05cc292dd30f0c0c265aaf5dc717d5d7/docs/沙龙核心技术证据与来源台账.md#references",
+      "x": 0.32579345703125,
+      "y": 0.7325737847222222,
+      "w": 0.0720458984375,
+      "h": 0.047352430555555554
+    },
+    {
+      "text": "R13–R21",
+      "href": "https://github.com/xupengfeng/Dify_salong/blob/193c70ba05cc292dd30f0c0c265aaf5dc717d5d7/docs/视觉案例库/技术图例补充索引.md#index",
+      "x": 0.41815185546875,
+      "y": 0.7325737847222222,
+      "w": 0.0720458984375,
+      "h": 0.047352430555555554
+    },
+    {
+      "text": "实验截图",
+      "href": "https://github.com/xupengfeng/Dify_salong/blob/193c70ba05cc292dd30f0c0c265aaf5dc717d5d7/docs/runs/本机Dify实验复现与课件截图索引.md",
+      "x": 0.51051025390625,
+      "y": 0.7325737847222222,
+      "w": 0.06875,
+      "h": 0.047352430555555554
+    },
+    {
+      "text": "标识与出处",
+      "href": "https://github.com/xupengfeng/Dify_salong/blob/193c70ba05cc292dd30f0c0c265aaf5dc717d5d7/docs/沙龙第三阶段第五章与资源索引教学内容设计稿.md#p40",
+      "x": 0.59957275390625,
+      "y": 0.7325737847222222,
+      "w": 0.0859375,
+      "h": 0.047352430555555554
+    }
+  ],
+  "deck124": {
+    "mode": "124",
+    "filePath": "<REPO>/materials\\Dify技术沙龙-P01-P40-PowerPoint分步演示版.pptx",
+    "slideCount": 124,
+    "sizeBytes": 39427601,
+    "sizeMB": 37.601,
+    "sha256": "ea2ca91ce8101363917563f4ca48ddf8c5e6e4f489b327e63ac8e7a3fc3c12b6"
+  },
+  "deck40": {
+    "mode": "40",
+    "filePath": "<REPO>/materials\\Dify技术沙龙-P01-P40-PowerPoint完整画面版.pptx",
+    "slideCount": 40,
+    "sizeBytes": 13762352,
+    "sizeMB": 13.125,
+    "sha256": "293cbe829bf21d1ae5c4c285b30bba62f6309864451ef9627fb6158dba4363c0"
+  }
+}

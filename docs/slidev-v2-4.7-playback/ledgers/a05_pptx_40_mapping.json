@@ -1,0 +1,602 @@
+[
+  {
+    "physicalSlide": 1,
+    "logicalPage": "P01",
+    "step": 0,
+    "maxClicks": 0,
+    "pngFile": "p01-0.png",
+    "pngSize": [
+      1920,
+      1080
+    ],
+    "noteSource": "slides.md P01 完整讲者备注（单态页）",
+    "noteChars": 201,
+    "notePreview": "**0–1 分钟 · 开场** 今天先认识 Dify 在 AI 应用开发中承担的工作。接下来拆开模型输入、工作流、检索和工具调用的原理，再从一份业务需求设计应用。 后半程我们会用一",
+    "hyperlinksAdded": 0
+  },
+  {
+    "physicalSlide": 2,
+    "logicalPage": "P02",
+    "step": 2,
+    "maxClicks": 2,
+    "pngFile": "p02-2.png",
+    "pngSize": [
+      1920,
+      1080
+    ],
+    "noteSource": "slides.md P02 完整讲者备注（含首态与全部 2 次揭示分段）",
+    "noteChars": 265,
+    "notePreview": "**1–3 分钟 · P02 引导提问与过渡** 先请大家扫读左侧会议原文：小林与小周两项任务均已定案，仅小林有明确期限。先抛一个问题——能顺手把小周的截止日也补成“周五前”吗？ ",
+    "hyperlinksAdded": 0
+  },
+  {
+    "physicalSlide": 3,
+    "logicalPage": "P03",
+    "step": 1,
+    "maxClicks": 1,
+    "pngFile": "p03-1.png",
+    "pngSize": [
+      1920,
+      1080
+    ],
+    "noteSource": "slides.md P03 完整讲者备注（含首态与全部 1 次揭示分段）",
+    "noteChars": 225,
+    "notePreview": "**3–5 分钟 · P03 工程分工与选型过渡** 借刚才“检查投影设备”的例子区分右侧四类角色：终端产品管交互、模型服务管推理、代码框架适合专有协议或深度定制状态机、业务服务掌",
+    "hyperlinksAdded": 0
+  },
+  {
+    "physicalSlide": 4,
+    "logicalPage": "P04",
+    "step": 2,
+    "maxClicks": 2,
+    "pngFile": "p04-2.png",
+    "pngSize": [
+      1920,
+      1080
+    ],
+    "noteSource": "slides.md P04 完整讲者备注（含首态与全部 2 次揭示分段）",
+    "noteChars": 376,
+    "notePreview": "**5–8 分钟 · P04 分层阅读与技术限定** 先从顶部的 Web App 与应用 API 两条入口往下看：编排层以 Workflow / Chatflow 为例，统一调度节",
+    "hyperlinksAdded": 0
+  },
+  {
+    "physicalSlide": 5,
+    "logicalPage": "P05",
+    "step": 2,
+    "maxClicks": 2,
+    "pngFile": "p05-2.png",
+    "pngSize": [
+      1920,
+      1080
+    ],
+    "noteSource": "slides.md P05 完整讲者备注（含首态与全部 2 次揭示分段）",
+    "noteChars": 310,
+    "notePreview": "**8–11 分钟 · P05 双维选型引导** 先对比两道典型需求：整理会议待办一次给齐输入；读者追问“那被预约了呢？”依赖前轮条件。引导听众先沿“交互形态”切一刀，再沿“执行与",
+    "hyperlinksAdded": 0
+  },
+  {
+    "physicalSlide": 6,
+    "logicalPage": "P06",
+    "step": 2,
+    "maxClicks": 2,
+    "pngFile": "p06-2.png",
+    "pngSize": [
+      1920,
+      1080
+    ],
+    "noteSource": "slides.md P06 完整讲者备注（含首态与全部 2 次揭示分段）",
+    "noteChars": 459,
+    "notePreview": "**11–13 分钟 · P06 分层核验与逻辑授权域** 左侧是本机工作区模型配置的实机截图局部。强调工程排查习惯：工作区有配置、节点已绑定、运行期有权调通，三步必须分开验证；知",
+    "hyperlinksAdded": 0
+  },
+  {
+    "physicalSlide": 7,
+    "logicalPage": "P07",
+    "step": 2,
+    "maxClicks": 2,
+    "pngFile": "p07-2.png",
+    "pngSize": [
+      1920,
+      1080
+    ],
+    "noteSource": "slides.md P07 完整讲者备注（含首态与全部 2 次揭示分段）",
+    "noteChars": 320,
+    "notePreview": "**13–15 分钟 · P07 生命周期与逆向排错过渡** 快速走一遍五阶段：需求先定验收样例 → 搭建规则与流程 → 草稿预览核对中间值 → 发布后从用户端检验（草稿与发布版本",
+    "hyperlinksAdded": 0
+  },
+  {
+    "physicalSlide": 8,
+    "logicalPage": "P08",
+    "step": 4,
+    "maxClicks": 4,
+    "pngFile": "p08-4.png",
+    "pngSize": [
+      1920,
+      1080
+    ],
+    "noteSource": "slides.md P08 完整讲者备注（含首态与全部 4 次揭示分段）",
+    "noteChars": 699,
+    "notePreview": "**15–18 分钟 · P08 编码对照与概率机制解说** 从日志里常见的 Token 用量切入：请大家先直观估计，“无人预约”四个汉字会被切成几个 Token？ 【揭示 1/4",
+    "hyperlinksAdded": 0
+  },
+  {
+    "physicalSlide": 9,
+    "logicalPage": "P09",
+    "step": 2,
+    "maxClicks": 2,
+    "pngFile": "p09-2.png",
+    "pngSize": [
+      1920,
+      1080
+    ],
+    "noteSource": "slides.md P09 完整讲者备注（含首态与全部 2 次揭示分段）",
+    "noteChars": 326,
+    "notePreview": "**18–20 分钟 · P09 四要素抽象与结构化边界** 如果只写一句“请整理会议纪要”，输出极易飘移。结合左侧本机实机系统消息，带听众把具体指令抽象为任务目标、判定规则、缺项",
+    "hyperlinksAdded": 0
+  },
+  {
+    "physicalSlide": 10,
+    "logicalPage": "P10",
+    "step": 3,
+    "maxClicks": 3,
+    "pngFile": "p10-3.png",
+    "pngSize": [
+      1920,
+      1080
+    ],
+    "noteSource": "slides.md P10 完整讲者备注（含首态与全部 3 次揭示分段）",
+    "noteChars": 572,
+    "notePreview": "**20–22 分钟 · P10 三概念辨析与情景示意** 先帮听众拆解工程交流中最常混用的三个“上下文”：Context Window 是模型单次推理容量上限（输入与输出关系以具",
+    "hyperlinksAdded": 0
+  },
+  {
+    "physicalSlide": 11,
+    "logicalPage": "P11",
+    "step": 2,
+    "maxClicks": 2,
+    "pngFile": "p11-2.png",
+    "pngSize": [
+      1920,
+      1080
+    ],
+    "noteSource": "slides.md P11 完整讲者备注（含首态与全部 2 次揭示分段）",
+    "noteChars": 320,
+    "notePreview": "**22–24 分钟 · P11 输出形态反推模型角色** 先遮住模型名，只看同一借阅问题对应的三种输出形态——数值向量、候选次序、自然语言答复（数值与次序均为教学示意），请听众判",
+    "hyperlinksAdded": 0
+  },
+  {
+    "physicalSlide": 12,
+    "logicalPage": "P12",
+    "step": 3,
+    "maxClicks": 3,
+    "pngFile": "p12-3.png",
+    "pngSize": [
+      1920,
+      1080
+    ],
+    "noteSource": "slides.md P12 完整讲者备注（含首态与全部 3 次揭示分段）",
+    "noteChars": 486,
+    "notePreview": "**24–27 分钟 · P12 两套机制与实机排错范式** 把工作流拆成两条线索讲解：控制流决定路径（本机三节点实测串行，通用编排可扩展分支、并行与迭代；注意 Graphon 调",
+    "hyperlinksAdded": 0
+  },
+  {
+    "physicalSlide": 13,
+    "logicalPage": "P13",
+    "step": 3,
+    "maxClicks": 3,
+    "pngFile": "p13-3.png",
+    "pngSize": [
+      1920,
+      1080
+    ],
+    "noteSource": "slides.md P13 完整讲者备注（含首态与全部 3 次揭示分段）",
+    "noteChars": 481,
+    "notePreview": "**27–29 分钟 · P13 条件演进与三类会话机制** 切入典型追问“那被预约了呢？”：假设新会话里只有这一句，提问助手能否自行推断书种和到期状态？ 【揭示 1/3】明确边界",
+    "hyperlinksAdded": 0
+  },
+  {
+    "physicalSlide": 14,
+    "logicalPage": "P14",
+    "step": 2,
+    "maxClicks": 2,
+    "pngFile": "p14-2.png",
+    "pngSize": [
+      1920,
+      1080
+    ],
+    "noteSource": "slides.md P14 完整讲者备注（含首态与全部 2 次揭示分段）",
+    "noteChars": 670,
+    "notePreview": "**29–31 分钟 · P14 四类知识路线与离线入库** 承接上一页的已预约场景，先带听众用“改变对象＋适用条件”的尺子比较四类知识利用方式：短且固定的文档可直接置入上下文，不",
+    "hyperlinksAdded": 0
+  },
+  {
+    "physicalSlide": 15,
+    "logicalPage": "P15",
+    "step": 3,
+    "maxClicks": 3,
+    "pngFile": "p15-3.png",
+    "pngSize": [
+      1920,
+      1080
+    ],
+    "noteSource": "slides.md P15 完整讲者备注（含首态与全部 3 次揭示分段）",
+    "noteChars": 567,
+    "notePreview": "**31–33 分钟 · P15 孤立原文与两层预处理** 只展示表一第 3 行并提问：单看这一行，能否判断适用什么书种？引出分段边界与语义完整性的关系。 【揭示 1/3】向上重叠",
+    "hyperlinksAdded": 0
+  },
+  {
+    "physicalSlide": 16,
+    "logicalPage": "P16",
+    "step": 2,
+    "maxClicks": 2,
+    "pngFile": "p16-2.png",
+    "pngSize": [
+      1920,
+      1080
+    ],
+    "noteSource": "slides.md P16 完整讲者备注（含首态与全部 2 次揭示分段）",
+    "noteChars": 489,
+    "notePreview": "**33–35 分钟 · P16 几何直觉与业务适用边界** 先交代背景（画面全程保留 T02“二维教学示例 · 非实测向量”标识）：左侧二维坐标是便于直观观察夹角的教学算例，非 ",
+    "hyperlinksAdded": 0
+  },
+  {
+    "physicalSlide": 17,
+    "logicalPage": "P17",
+    "step": 2,
+    "maxClicks": 2,
+    "pngFile": "p17-2.png",
+    "pngSize": [
+      1920,
+      1080
+    ],
+    "noteSource": "slides.md P17 完整讲者备注（含首态与全部 2 次揭示分段）",
+    "noteChars": 595,
+    "notePreview": "**35–37 分钟 · P17 双路互补与候选去重** 保持同一问题对比两路召回逻辑：向量检索捕捉语义相近（如“排队等书”对应“已预约”），全文检索基于分词词项匹配与词项相关排序",
+    "hyperlinksAdded": 0
+  },
+  {
+    "physicalSlide": 18,
+    "logicalPage": "P18",
+    "step": 3,
+    "maxClicks": 3,
+    "pngFile": "p18-3.png",
+    "pngSize": [
+      1920,
+      1080
+    ],
+    "noteSource": "slides.md P18 完整讲者备注（含首态与全部 3 次揭示分段）",
+    "noteChars": 832,
+    "notePreview": "**37–39 分钟 · P18 双层运行时处理与独立观察入口** 先带听众读顶部结构条（K04）：运行时分两层——知识库内检索与应用知识检索节点，下游接回答模型；右侧召回测试面板",
+    "hyperlinksAdded": 0
+  },
+  {
+    "physicalSlide": 19,
+    "logicalPage": "P19",
+    "step": 4,
+    "maxClicks": 4,
+    "pngFile": "p19-4.png",
+    "pngSize": [
+      1920,
+      1080
+    ],
+    "noteSource": "slides.md P19 完整讲者备注（含首态与全部 4 次揭示分段）",
+    "noteChars": 810,
+    "notePreview": "**39–41 分钟 · P19 能力接入分层与三方调用时序（设计示例）** 查实时会议室空闲或个人到期日须接入外部服务。本页用会议室日历只读查询做设计示例（全态标明未接真实日历，",
+    "hyperlinksAdded": 0
+  },
+  {
+    "physicalSlide": 20,
+    "logicalPage": "P20",
+    "step": 3,
+    "maxClicks": 3,
+    "pngFile": "p20-3.png",
+    "pngSize": [
+      1920,
+      1080
+    ],
+    "noteSource": "slides.md P20 完整讲者备注（含首态与全部 3 次揭示分段）",
+    "noteChars": 727,
+    "notePreview": "**41–43 分钟 · P20 预设决策树与 Agent 受控反馈边界（设计示例）** 承接上一页：A301 已占用，用户同意同段另寻 6 人间。首态左右以同等视觉权重并列（全态",
+    "hyperlinksAdded": 0
+  },
+  {
+    "physicalSlide": 21,
+    "logicalPage": "P21",
+    "step": 4,
+    "maxClicks": 4,
+    "pngFile": "p21-4.png",
+    "pngSize": [
+      1920,
+      1080
+    ],
+    "noteSource": "slides.md P21 完整讲者备注（含首态与全部 4 次揭示分段）",
+    "noteChars": 833,
+    "notePreview": "**43–45 分钟 · P21 错答证据链追踪与成组评价分工（教学分析示例）** 用一道明确标注的课堂错答分析示例收束第二章（非实机日志截图，与 V05–V16、P28 实测及历",
+    "hyperlinksAdded": 0
+  },
+  {
+    "physicalSlide": 22,
+    "logicalPage": "P22",
+    "step": 1,
+    "maxClicks": 1,
+    "pngFile": "p22-1.png",
+    "pngSize": [
+      1920,
+      1080
+    ],
+    "noteSource": "slides.md P22 完整讲者备注（含首态与全部 1 次揭示分段）",
+    "noteChars": 193,
+    "notePreview": "**P22 · 从数据与权限划定应用边界** 进入第三章案例设计：先用数据来源与权限把“能做什么、不能做什么”定死。第一类查规则可依静态指南第二节答复；第二类查个人具体到期日依赖本",
+    "hyperlinksAdded": 0
+  },
+  {
+    "physicalSlide": 23,
+    "logicalPage": "P23",
+    "step": 2,
+    "maxClicks": 2,
+    "pngFile": "p23-2.png",
+    "pngSize": [
+      1920,
+      1080
+    ],
+    "noteSource": "slides.md P23 完整讲者备注（含首态与全部 2 次揭示分段）",
+    "noteChars": 275,
+    "notePreview": "**P23 · 控制变量设计正反与缺条件验收用例** 在动手画流程之前，先写验收用例。固定“普通图书”与“未到期”两项前提，仅变化预约状态。第一行读者未说明预约状态时，即使库内规则",
+    "hyperlinksAdded": 0
+  },
+  {
+    "physicalSlide": 24,
+    "logicalPage": "P24",
+    "step": 3,
+    "maxClicks": 3,
+    "pngFile": "p24-3.png",
+    "pngSize": [
+      1920,
+      1080
+    ],
+    "noteSource": "slides.md P24 完整讲者备注（含首态与全部 3 次揭示分段）",
+    "noteChars": 568,
+    "notePreview": "**P24 · 四至十节点递进架构与控制流/数据流** 由多轮追问需求确定采用 Chatflow。先交代图例：实线表示控制流，分支出口彼此互斥；虚线表示核心变量的数据流读取。从 4",
+    "hyperlinksAdded": 0
+  },
+  {
+    "physicalSlide": 25,
+    "logicalPage": "P25",
+    "step": 1,
+    "maxClicks": 1,
+    "pngFile": "p25-1.png",
+    "pngSize": [
+      1920,
+      1080
+    ],
+    "noteSource": "slides.md P25 完整讲者备注（含首态与全部 1 次揭示分段）",
+    "noteChars": 270,
+    "notePreview": "**P25 · 实操基准与权限前提（K06）** 整章实验以本页原问贯穿建库、召回与应用预览。重点提醒权限边界（T03）：左侧展示的工作区与模型列表均为本机已有配置，普通成员权限须",
+    "hyperlinksAdded": 0
+  },
+  {
+    "physicalSlide": 26,
+    "logicalPage": "P26",
+    "step": 1,
+    "maxClicks": 1,
+    "pngFile": "p26-1.png",
+    "pngSize": [
+      1920,
+      1080
+    ],
+    "noteSource": "slides.md P26 完整讲者备注（含首态与全部 1 次揭示分段）",
+    "noteChars": 292,
+    "notePreview": "**P26 · 三层建库参数与片段验证** 按三层拆解知识库 B 的配置：分段规则用 `guide-clean.md` 通用分段与 `===CHUNK===` 优先划界（超长仍二次",
+    "hyperlinksAdded": 0
+  },
+  {
+    "physicalSlide": 27,
+    "logicalPage": "P27",
+    "step": 1,
+    "maxClicks": 1,
+    "pngFile": "p27-1.png",
+    "pngSize": [
+      1920,
+      1080
+    ],
+    "noteSource": "slides.md P27 完整讲者备注（含首态与全部 1 次揭示分段）",
+    "noteChars": 266,
+    "notePreview": "**P27 · 同题三库对照与变量边界** 固定无人预约原题，先比同为向量检索的 A 库与 A′ 库：首位均命中表一第 2 行（展示分 0.81），差异在于 A 库只写“同上”需回",
+    "hyperlinksAdded": 0
+  },
+  {
+    "physicalSlide": 28,
+    "logicalPage": "P28",
+    "step": 2,
+    "maxClicks": 2,
+    "pngFile": "p28-2.png",
+    "pngSize": [
+      1920,
+      1080
+    ],
+    "noteSource": "slides.md P28 完整讲者备注（含首态与全部 2 次揭示分段）",
+    "noteChars": 459,
+    "notePreview": "**P28 · 两题三配置排序实验与评价口径** 固定同一 B 库，在召回测试面板比较两组加权混合与 `bge-reranker-v2-m3` 重排三种配置，统一设 Top K =",
+    "hyperlinksAdded": 0
+  },
+  {
+    "physicalSlide": 29,
+    "logicalPage": "P29",
+    "step": 2,
+    "maxClicks": 2,
+    "pngFile": "p29-2.png",
+    "pngSize": [
+      1920,
+      1080
+    ],
+    "noteSource": "slides.md P29 完整讲者备注（含首态与全部 2 次揭示分段）",
+    "noteChars": 529,
+    "notePreview": "**P29 · V01 四节点配置与真实变量链** V01 在本机 Dify 1.18.0 从空白应用独立建立（未导入历史包），在用户输入与回答 LLM 之间插入单绑 B 库的知识",
+    "hyperlinksAdded": 0
+  },
+  {
+    "physicalSlide": 30,
+    "logicalPage": "P30",
+    "step": 3,
+    "maxClicks": 3,
+    "pngFile": "p30-3.png",
+    "pngSize": [
+      1920,
+      1080
+    ],
+    "noteSource": "slides.md P30 完整讲者备注（含首态与全部 3 次揭示分段）",
+    "noteChars": 353,
+    "notePreview": "**P30 · 分类模型调用与三路实测路径** 在最小版副本上加入问题分类器与两条直接回复出口（扩至 7 节点）。先点清两条易错点：第一，问题分类器本身调用模型，直接回复短分支省去",
+    "hyperlinksAdded": 0
+  },
+  {
+    "physicalSlide": 31,
+    "logicalPage": "P31",
+    "step": 3,
+    "maxClicks": 3,
+    "pngFile": "p31-3.png",
+    "pngSize": [
+      1920,
+      1080
+    ],
+    "noteSource": "slides.md P31 完整讲者备注（含首态与全部 3 次揭示分段）",
+    "noteChars": 651,
+    "notePreview": "**P31 · 改写偏差、双提示收紧与 V10 分数来源** 在分类 1 与检索之间插入带记忆的查询改写 LLM，检索改读 `查询改写.text`，回答端同步保留原问、改写句与检索",
+    "hyperlinksAdded": 0
+  },
+  {
+    "physicalSlide": 32,
+    "logicalPage": "P32",
+    "step": 2,
+    "maxClicks": 2,
+    "pngFile": "p32-2.png",
+    "pngSize": [
+      1920,
+      1080
+    ],
+    "noteSource": "slides.md P32 完整讲者备注（含首态与全部 2 次揭示分段）",
+    "noteChars": 510,
+    "notePreview": "**P32 · 程序确定性判空与模型语义核对分工** 检索后加入条件分支判空与空列表直接回复（扩至 10 节点）。三次运行原问相同、应用检索节点阈值均关闭；库实例、库内阈值和实际改",
+    "hyperlinksAdded": 0
+  },
+  {
+    "physicalSlide": 33,
+    "logicalPage": "P33",
+    "step": 1,
+    "maxClicks": 1,
+    "pngFile": "p33-1.png",
+    "pngSize": [
+      1920,
+      1080
+    ],
+    "noteSource": "slides.md P33 完整讲者备注（含首态与全部 1 次揭示分段）",
+    "noteChars": 231,
+    "notePreview": "**P33 · 单文件双依据核验** V14 同一提问包含两项子任务。先核对第一项“在哪里申请续借”：右侧展开片段 #3，以表一第 2 行同时支撑三项条件与申请入口。 【揭示 1/",
+    "hyperlinksAdded": 0
+  },
+  {
+    "physicalSlide": 34,
+    "logicalPage": "P34",
+    "step": 2,
+    "maxClicks": 2,
+    "pngFile": "p34-2.png",
+    "pngSize": [
+      1920,
+      1080
+    ],
+    "noteSource": "slides.md P34 完整讲者备注（含首态与全部 2 次揭示分段）",
+    "noteChars": 504,
+    "notePreview": "**P34 · 两类实测边界与五类统一诊断矩阵** 先演示十节点递进版新增的两条边界记录。V15 缺失预约状态，检索返回 3 段（含相反条件规则 #3 甲、#4 乙及 #5 第二节",
+    "hyperlinksAdded": 0
+  },
+  {
+    "physicalSlide": 35,
+    "logicalPage": "P35",
+    "step": 1,
+    "maxClicks": 1,
+    "pngFile": "p35-1.png",
+    "pngSize": [
+      1920,
+      1080
+    ],
+    "noteSource": "slides.md P35 完整讲者备注（含首态与全部 1 次揭示分段）",
+    "noteChars": 422,
+    "notePreview": "**P35 · 预览范围、导出安全与跨环境复现（K07）** 先交代本批交付现状：工作室留存三份未发布草稿（7/8 节点为递进快照）。右侧“服务中”来自历史完整应用，不能替代新草稿",
+    "hyperlinksAdded": 0
+  },
+  {
+    "physicalSlide": 36,
+    "logicalPage": "P36",
+    "step": 1,
+    "maxClicks": 1,
+    "pngFile": "p36-1.png",
+    "pngSize": [
+      1920,
+      1080
+    ],
+    "noteSource": "slides.md P36 完整讲者备注（含首态与全部 1 次揭示分段）",
+    "noteChars": 329,
+    "notePreview": "**P36 · 通用工程诊断顺序与三类验证状态（K08）** 进入第五章收束，不再逐个重讲第四章实验，而是抽象为可迁移的工程排障方法：沿数据流定位最早失真环节（语料/分段 → 输入",
+    "hyperlinksAdded": 0
+  },
+  {
+    "physicalSlide": 37,
+    "logicalPage": "P37",
+    "step": 4,
+    "maxClicks": 4,
+    "pngFile": "p37-4.png",
+    "pngSize": [
+      1920,
+      1080
+    ],
+    "noteSource": "slides.md P37 完整讲者备注（含首态与全部 4 次揭示分段）",
+    "noteChars": 431,
+    "notePreview": "**P37 · 最小必要能力选型框架** 借助六行五列矩阵，带听众从“用户要的结果”反推技术组合。先横读第一行：短会议纪要原文齐备，Workflow 加 LLM 直读即可提取待办并",
+    "hyperlinksAdded": 0
+  },
+  {
+    "physicalSlide": 38,
+    "logicalPage": "P38",
+    "step": 2,
+    "maxClicks": 2,
+    "pngFile": "p38-2.png",
+    "pngSize": [
+      1920,
+      1080
+    ],
+    "noteSource": "slides.md P38 完整讲者备注（含首态与全部 2 次揭示分段）",
+    "noteChars": 666,
+    "notePreview": "**P38 · 场景迁移：双轨权限跃迁、并发竞态与结果未知处理（独立设计示例）** 以独立迁移设计场景“明天 15:00–16:00，6 人预约 A301”开展课堂讨论（全态标明未",
+    "hyperlinksAdded": 0
+  },
+  {
+    "physicalSlide": 39,
+    "logicalPage": "P39",
+    "step": 1,
+    "maxClicks": 1,
+    "pngFile": "p39-1.png",
+    "pngSize": [
+      1920,
+      1080
+    ],
+    "noteSource": "slides.md P39 完整讲者备注（含首态与全部 1 次揭示分段）",
+    "noteChars": 488,
+    "notePreview": "**P39 · 全课知识体系总览与工程闭环** 用一页关系示意图把五章知识收拢为整体框架（强调此为课程知识关系示意，并非 Dify 内部软件架构）：从“需求与边界”出发，经 Dif",
+    "hyperlinksAdded": 0
+  },
+  {
+    "physicalSlide": 40,
+    "logicalPage": "P40",
+    "step": 0,
+    "maxClicks": 0,
+    "pngFile": "p40-0.png",
+    "pngSize": [
+      1920,
+      1080
+    ],
+    "noteSource": "slides.md P40 完整讲者备注（单态页） + P40 PowerPoint 链接与离线语料说明",
+    "noteChars": 563,
+    "notePreview": "**P40 · 离线语料、冻结基线与出处查阅** 三份 L1 实验语料随离线播放包提供，支持投影页点击下载或直接从 `dist/practicum` 读取。仓库参考文档链接均锚定已",
+    "hyperlinksAdded": 18
+  }
+]

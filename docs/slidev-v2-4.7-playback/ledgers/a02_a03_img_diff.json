@@ -1,0 +1,823 @@
+{
+  "a02_meta": {
+    "p01LeftBoundary": {
+      "isPresenter": false,
+      "page": 1,
+      "step": 0,
+      "pathname": "/1",
+      "search": ""
+    },
+    "p40RightBoundary": {
+      "isPresenter": false,
+      "page": 40,
+      "step": 0,
+      "pathname": "/40",
+      "search": ""
+    },
+    "consoleErrorsTotal": 0,
+    "badResponsesTotal": 0
+  },
+  "a02_total": 124,
+  "a02_page_ok": 124,
+  "a02_step_ok": 124,
+  "a02_img_changed": 123,
+  "a02_broken_imgs": 0,
+  "a03_rev_total": 124,
+  "a03_rev_page_ok": 124,
+  "a03_rev_step_ok": 124,
+  "a03_rev_text_match": 124,
+  "a03_rev_sha_exact": 105,
+  "fwd_vs_rev_max_rmse": 0.7666,
+  "fwd_vs_rev_outliers": [],
+  "fwd_vs_frozen_checked": 124,
+  "fwd_vs_frozen_diffs_gt_threshold": [
+    {
+      "rmse": 1.6396,
+      "diff_pct": 0.0766,
+      "file": "p01-0.jpg"
+    },
+    {
+      "rmse": 2.3077,
+      "diff_pct": 0.097,
+      "file": "p02-0.jpg"
+    },
+    {
+      "rmse": 2.4051,
+      "diff_pct": 0.1104,
+      "file": "p02-1.jpg"
+    },
+    {
+      "rmse": 2.7024,
+      "diff_pct": 0.1452,
+      "file": "p02-2.jpg"
+    },
+    {
+      "rmse": 2.1861,
+      "diff_pct": 0.0718,
+      "file": "p03-0.jpg"
+    },
+    {
+      "rmse": 2.5482,
+      "diff_pct": 0.1034,
+      "file": "p03-1.jpg"
+    },
+    {
+      "rmse": 3.2764,
+      "diff_pct": 0.7218,
+      "file": "p04-0.jpg"
+    },
+    {
+      "rmse": 3.4339,
+      "diff_pct": 1.1708,
+      "file": "p04-1.jpg"
+    },
+    {
+      "rmse": 3.3394,
+      "diff_pct": 1.0207,
+      "file": "p04-2.jpg"
+    },
+    {
+      "rmse": 2.4482,
+      "diff_pct": 0.1132,
+      "file": "p05-0.jpg"
+    },
+    {
+      "rmse": 2.5995,
+      "diff_pct": 0.136,
+      "file": "p05-1.jpg"
+    },
+    {
+      "rmse": 2.9041,
+      "diff_pct": 0.1602,
+      "file": "p05-2.jpg"
+    },
+    {
+      "rmse": 3.0097,
+      "diff_pct": 0.2789,
+      "file": "p06-0.jpg"
+    },
+    {
+      "rmse": 3.2818,
+      "diff_pct": 0.4122,
+      "file": "p06-1.jpg"
+    },
+    {
+      "rmse": 3.48,
+      "diff_pct": 0.5278,
+      "file": "p06-2.jpg"
+    },
+    {
+      "rmse": 2.2268,
+      "diff_pct": 0.1038,
+      "file": "p07-0.jpg"
+    },
+    {
+      "rmse": 2.5849,
+      "diff_pct": 0.1449,
+      "file": "p07-1.jpg"
+    },
+    {
+      "rmse": 2.6489,
+      "diff_pct": 0.1552,
+      "file": "p07-2.jpg"
+    },
+    {
+      "rmse": 2.4809,
+      "diff_pct": 0.2923,
+      "file": "p08-0.jpg"
+    },
+    {
+      "rmse": 2.9838,
+      "diff_pct": 0.5862,
+      "file": "p08-1.jpg"
+    },
+    {
+      "rmse": 3.2628,
+      "diff_pct": 0.5671,
+      "file": "p08-2.jpg"
+    },
+    {
+      "rmse": 3.1957,
+      "diff_pct": 0.465,
+      "file": "p08-3.jpg"
+    },
+    {
+      "rmse": 3.4029,
+      "diff_pct": 0.6777,
+      "file": "p08-4.jpg"
+    },
+    {
+      "rmse": 2.5825,
+      "diff_pct": 0.1296,
+      "file": "p09-0.jpg"
+    },
+    {
+      "rmse": 2.5337,
+      "diff_pct": 0.1268,
+      "file": "p09-1.jpg"
+    },
+    {
+      "rmse": 2.6515,
+      "diff_pct": 0.1363,
+      "file": "p09-2.jpg"
+    },
+    {
+      "rmse": 3.3889,
+      "diff_pct": 0.5319,
+      "file": "p10-0.jpg"
+    },
+    {
+      "rmse": 2.8384,
+      "diff_pct": 0.3852,
+      "file": "p10-1.jpg"
+    },
+    {
+      "rmse": 3.3499,
+      "diff_pct": 0.9244,
+      "file": "p10-2.jpg"
+    },
+    {
+      "rmse": 3.4003,
+      "diff_pct": 0.5744,
+      "file": "p10-3.jpg"
+    },
+    {
+      "rmse": 2.2321,
+      "diff_pct": 0.0928,
+      "file": "p11-0.jpg"
+    },
+    {
+      "rmse": 2.5037,
+      "diff_pct": 0.1243,
+      "file": "p11-1.jpg"
+    },
+    {
+      "rmse": 2.5698,
+      "diff_pct": 0.1341,
+      "file": "p11-2.jpg"
+    },
+    {
+      "rmse": 2.842,
+      "diff_pct": 0.2129,
+      "file": "p12-0.jpg"
+    },
+    {
+      "rmse": 2.5374,
+      "diff_pct": 0.1689,
+      "file": "p12-1.jpg"
+    },
+    {
+      "rmse": 2.3874,
+      "diff_pct": 0.1545,
+      "file": "p12-2.jpg"
+    },
+    {
+      "rmse": 2.5152,
+      "diff_pct": 0.1698,
+      "file": "p12-3.jpg"
+    },
+    {
+      "rmse": 1.7707,
+      "diff_pct": 0.0572,
+      "file": "p13-0.jpg"
+    },
+    {
+      "rmse": 1.8054,
+      "diff_pct": 0.0597,
+      "file": "p13-1.jpg"
+    },
+    {
+      "rmse": 2.1739,
+      "diff_pct": 0.0988,
+      "file": "p13-2.jpg"
+    },
+    {
+      "rmse": 2.3814,
+      "diff_pct": 0.1135,
+      "file": "p13-3.jpg"
+    },
+    {
+      "rmse": 3.4323,
+      "diff_pct": 0.5789,
+      "file": "p14-0.jpg"
+    },
+    {
+      "rmse": 3.6884,
+      "diff_pct": 1.2016,
+      "file": "p14-1.jpg"
+    },
+    {
+      "rmse": 3.8759,
+      "diff_pct": 1.4881,
+      "file": "p14-2.jpg"
+    },
+    {
+      "rmse": 3.0558,
+      "diff_pct": 0.4773,
+      "file": "p15-0.jpg"
+    },
+    {
+      "rmse": 3.1876,
+      "diff_pct": 0.549,
+      "file": "p15-1.jpg"
+    },
+    {
+      "rmse": 3.1818,
+      "diff_pct": 0.5279,
+      "file": "p15-2.jpg"
+    },
+    {
+      "rmse": 3.6947,
+      "diff_pct": 1.2434,
+      "file": "p15-3.jpg"
+    },
+    {
+      "rmse": 3.1164,
+      "diff_pct": 0.6037,
+      "file": "p16-0.jpg"
+    },
+    {
+      "rmse": 3.0987,
+      "diff_pct": 0.6018,
+      "file": "p16-1.jpg"
+    },
+    {
+      "rmse": 3.2663,
+      "diff_pct": 0.8082,
+      "file": "p16-2.jpg"
+    },
+    {
+      "rmse": 3.1863,
+      "diff_pct": 0.4332,
+      "file": "p17-0.jpg"
+    },
+    {
+      "rmse": 3.243,
+      "diff_pct": 0.4658,
+      "file": "p17-1.jpg"
+    },
+    {
+      "rmse": 3.3976,
+      "diff_pct": 0.5247,
+      "file": "p17-2.jpg"
+    },
+    {
+      "rmse": 3.613,
+      "diff_pct": 0.7331,
+      "file": "p18-0.jpg"
+    },
+    {
+      "rmse": 3.6079,
+      "diff_pct": 0.6682,
+      "file": "p18-1.jpg"
+    },
+    {
+      "rmse": 3.4419,
+      "diff_pct": 0.6751,
+      "file": "p18-2.jpg"
+    },
+    {
+      "rmse": 3.5186,
+      "diff_pct": 0.6813,
+      "file": "p18-3.jpg"
+    },
+    {
+      "rmse": 3.5734,
+      "diff_pct": 0.8044,
+      "file": "p19-0.jpg"
+    },
+    {
+      "rmse": 2.8436,
+      "diff_pct": 0.2708,
+      "file": "p19-1.jpg"
+    },
+    {
+      "rmse": 3.0406,
+      "diff_pct": 0.3041,
+      "file": "p19-2.jpg"
+    },
+    {
+      "rmse": 3.061,
+      "diff_pct": 0.2771,
+      "file": "p19-3.jpg"
+    },
+    {
+      "rmse": 3.3346,
+      "diff_pct": 0.45,
+      "file": "p19-4.jpg"
+    },
+    {
+      "rmse": 3.1034,
+      "diff_pct": 0.2283,
+      "file": "p20-0.jpg"
+    },
+    {
+      "rmse": 3.5736,
+      "diff_pct": 0.5135,
+      "file": "p20-1.jpg"
+    },
+    {
+      "rmse": 3.5363,
+      "diff_pct": 0.5318,
+      "file": "p20-2.jpg"
+    },
+    {
+      "rmse": 3.6289,
+      "diff_pct": 0.4857,
+      "file": "p20-3.jpg"
+    },
+    {
+      "rmse": 3.6429,
+      "diff_pct": 0.7903,
+      "file": "p21-0.jpg"
+    },
+    {
+      "rmse": 3.6585,
+      "diff_pct": 0.7436,
+      "file": "p21-1.jpg"
+    },
+    {
+      "rmse": 3.7081,
+      "diff_pct": 0.9748,
+      "file": "p21-2.jpg"
+    },
+    {
+      "rmse": 3.8415,
+      "diff_pct": 1.0214,
+      "file": "p21-3.jpg"
+    },
+    {
+      "rmse": 4.0424,
+      "diff_pct": 1.0035,
+      "file": "p21-4.jpg"
+    },
+    {
+      "rmse": 2.6237,
+      "diff_pct": 0.1428,
+      "file": "p22-0.jpg"
+    },
+    {
+      "rmse": 2.7168,
+      "diff_pct": 0.1512,
+      "file": "p22-1.jpg"
+    },
+    {
+      "rmse": 2.3054,
+      "diff_pct": 0.1194,
+      "file": "p23-0.jpg"
+    },
+    {
+      "rmse": 2.4196,
+      "diff_pct": 0.122,
+      "file": "p23-1.jpg"
+    },
+    {
+      "rmse": 2.6285,
+      "diff_pct": 0.1543,
+      "file": "p23-2.jpg"
+    },
+    {
+      "rmse": 2.9416,
+      "diff_pct": 0.4847,
+      "file": "p24-0.jpg"
+    },
+    {
+      "rmse": 3.12,
+      "diff_pct": 0.7501,
+      "file": "p24-1.jpg"
+    },
+    {
+      "rmse": 3.2899,
+      "diff_pct": 0.7042,
+      "file": "p24-2.jpg"
+    },
+    {
+      "rmse": 3.5812,
+      "diff_pct": 0.9261,
+      "file": "p24-3.jpg"
+    },
+    {
+      "rmse": 2.8161,
+      "diff_pct": 0.1796,
+      "file": "p25-0.jpg"
+    },
+    {
+      "rmse": 2.7132,
+      "diff_pct": 0.1722,
+      "file": "p25-1.jpg"
+    },
+    {
+      "rmse": 2.6377,
+      "diff_pct": 0.1202,
+      "file": "p26-0.jpg"
+    },
+    {
+      "rmse": 2.7166,
+      "diff_pct": 0.1797,
+      "file": "p26-1.jpg"
+    },
+    {
+      "rmse": 3.6128,
+      "diff_pct": 0.6122,
+      "file": "p27-0.jpg"
+    },
+    {
+      "rmse": 3.9981,
+      "diff_pct": 0.9148,
+      "file": "p27-1.jpg"
+    },
+    {
+      "rmse": 3.7621,
+      "diff_pct": 1.0804,
+      "file": "p28-0.jpg"
+    },
+    {
+      "rmse": 3.8631,
+      "diff_pct": 1.1814,
+      "file": "p28-1.jpg"
+    },
+    {
+      "rmse": 4.1059,
+      "diff_pct": 1.2487,
+      "file": "p28-2.jpg"
+    },
+    {
+      "rmse": 3.2867,
+      "diff_pct": 0.4515,
+      "file": "p29-0.jpg"
+    },
+    {
+      "rmse": 3.9369,
+      "diff_pct": 1.0405,
+      "file": "p29-1.jpg"
+    },
+    {
+      "rmse": 3.5482,
+      "diff_pct": 0.7169,
+      "file": "p29-2.jpg"
+    },
+    {
+      "rmse": 3.1802,
+      "diff_pct": 0.7669,
+      "file": "p30-0.jpg"
+    },
+    {
+      "rmse": 3.7073,
+      "diff_pct": 0.8422,
+      "file": "p30-1.jpg"
+    },
+    {
+      "rmse": 3.6998,
+      "diff_pct": 0.8473,
+      "file": "p30-2.jpg"
+    },
+    {
+      "rmse": 3.4181,
+      "diff_pct": 0.619,
+      "file": "p30-3.jpg"
+    },
+    {
+      "rmse": 3.6926,
+      "diff_pct": 0.8273,
+      "file": "p31-0.jpg"
+    },
+    {
+      "rmse": 3.8316,
+      "diff_pct": 0.9819,
+      "file": "p31-1.jpg"
+    },
+    {
+      "rmse": 3.8242,
+      "diff_pct": 0.822,
+      "file": "p31-2.jpg"
+    },
+    {
+      "rmse": 3.9799,
+      "diff_pct": 0.7678,
+      "file": "p31-3.jpg"
+    },
+    {
+      "rmse": 4.018,
+      "diff_pct": 1.1598,
+      "file": "p32-0.jpg"
+    },
+    {
+      "rmse": 4.0672,
+      "diff_pct": 1.1612,
+      "file": "p32-1.jpg"
+    },
+    {
+      "rmse": 4.199,
+      "diff_pct": 1.2822,
+      "file": "p32-2.jpg"
+    },
+    {
+      "rmse": 5.5623,
+      "diff_pct": 0.4748,
+      "file": "p33-0.jpg"
+    },
+    {
+      "rmse": 5.6909,
+      "diff_pct": 0.5928,
+      "file": "p33-1.jpg"
+    },
+    {
+      "rmse": 3.7899,
+      "diff_pct": 0.8117,
+      "file": "p34-0.jpg"
+    },
+    {
+      "rmse": 3.6268,
+      "diff_pct": 0.7249,
+      "file": "p34-1.jpg"
+    },
+    {
+      "rmse": 3.7198,
+      "diff_pct": 0.4928,
+      "file": "p34-2.jpg"
+    },
+    {
+      "rmse": 2.8444,
+      "diff_pct": 0.1603,
+      "file": "p35-0.jpg"
+    },
+    {
+      "rmse": 3.1586,
+      "diff_pct": 0.2633,
+      "file": "p35-1.jpg"
+    },
+    {
+      "rmse": 3.2503,
+      "diff_pct": 0.2458,
+      "file": "p36-0.jpg"
+    },
+    {
+      "rmse": 3.2009,
+      "diff_pct": 0.2334,
+      "file": "p36-1.jpg"
+    },
+    {
+      "rmse": 3.154,
+      "diff_pct": 0.1994,
+      "file": "p37-0.jpg"
+    },
+    {
+      "rmse": 3.1477,
+      "diff_pct": 0.2099,
+      "file": "p37-1.jpg"
+    },
+    {
+      "rmse": 3.1472,
+      "diff_pct": 0.2134,
+      "file": "p37-2.jpg"
+    },
+    {
+      "rmse": 3.1344,
+      "diff_pct": 0.2005,
+      "file": "p37-3.jpg"
+    },
+    {
+      "rmse": 3.2286,
+      "diff_pct": 0.2246,
+      "file": "p37-4.jpg"
+    },
+    {
+      "rmse": 3.5419,
+      "diff_pct": 0.7818,
+      "file": "p38-0.jpg"
+    },
+    {
+      "rmse": 3.832,
+      "diff_pct": 0.9875,
+      "file": "p38-1.jpg"
+    },
+    {
+      "rmse": 3.9044,
+      "diff_pct": 0.8217,
+      "file": "p38-2.jpg"
+    },
+    {
+      "rmse": 3.3275,
+      "diff_pct": 0.4403,
+      "file": "p39-0.jpg"
+    },
+    {
+      "rmse": 3.7274,
+      "diff_pct": 0.8754,
+      "file": "p39-1.jpg"
+    },
+    {
+      "rmse": 2.6204,
+      "diff_pct": 0.1322,
+      "file": "p40-0.jpg"
+    }
+  ],
+  "a03_toggle_all_ok": true,
+  "a03_p40_focus": {
+    "beforeTag": "A",
+    "afterTag": "BODY",
+    "href": "http://127.0.0.1:4174/40"
+  },
+  "a03_p40_retreat_after_focus": {
+    "isPresenter": false,
+    "page": 39,
+    "step": 1,
+    "pathname": "/39",
+    "search": "?clicks=1"
+  },
+  "a03_route_matrix": [
+    {
+      "label": "Ch1_P01",
+      "requestedPath": "/1",
+      "expPage": 1,
+      "expStep": 0,
+      "directUrl": "http://127.0.0.1:4174/1",
+      "directPage": 1,
+      "directDomPage": 1,
+      "directStep": 0,
+      "directMatchesExpectedText": true,
+      "reloadedUrl": "http://127.0.0.1:4174/1",
+      "reloadedPage": 1,
+      "reloadedDomPage": 1,
+      "reloadedStep": 0,
+      "reloadedMatchesExpectedText": true,
+      "recoveryNote": "direct_and_reload_exact"
+    },
+    {
+      "label": "Ch2_P08",
+      "requestedPath": "/8",
+      "expPage": 8,
+      "expStep": 0,
+      "directUrl": "http://127.0.0.1:4174/8",
+      "directPage": 8,
+      "directDomPage": 8,
+      "directStep": 0,
+      "directMatchesExpectedText": true,
+      "reloadedUrl": "http://127.0.0.1:4174/8",
+      "reloadedPage": 8,
+      "reloadedDomPage": 8,
+      "reloadedStep": 0,
+      "reloadedMatchesExpectedText": true,
+      "recoveryNote": "direct_and_reload_exact"
+    },
+    {
+      "label": "Ch3_P22",
+      "requestedPath": "/22",
+      "expPage": 22,
+      "expStep": 0,
+      "directUrl": "http://127.0.0.1:4174/22",
+      "directPage": 22,
+      "directDomPage": 22,
+      "directStep": 0,
+      "directMatchesExpectedText": true,
+      "reloadedUrl": "http://127.0.0.1:4174/22",
+      "reloadedPage": 22,
+      "reloadedDomPage": 22,
+      "reloadedStep": 0,
+      "reloadedMatchesExpectedText": true,
+      "recoveryNote": "direct_and_reload_exact"
+    },
+    {
+      "label": "Ch4_P25",
+      "requestedPath": "/25",
+      "expPage": 25,
+      "expStep": 0,
+      "directUrl": "http://127.0.0.1:4174/25",
+      "directPage": 25,
+      "directDomPage": 25,
+      "directStep": 0,
+      "directMatchesExpectedText": true,
+      "reloadedUrl": "http://127.0.0.1:4174/25",
+      "reloadedPage": 25,
+      "reloadedDomPage": 25,
+      "reloadedStep": 0,
+      "reloadedMatchesExpectedText": true,
+      "recoveryNote": "direct_and_reload_exact"
+    },
+    {
+      "label": "Ch5_P36",
+      "requestedPath": "/36",
+      "expPage": 36,
+      "expStep": 0,
+      "directUrl": "http://127.0.0.1:4174/36",
+      "directPage": 36,
+      "directDomPage": 36,
+      "directStep": 0,
+      "directMatchesExpectedText": true,
+      "reloadedUrl": "http://127.0.0.1:4174/36",
+      "reloadedPage": 36,
+      "reloadedDomPage": 36,
+      "reloadedStep": 0,
+      "reloadedMatchesExpectedText": true,
+      "recoveryNote": "direct_and_reload_exact"
+    },
+    {
+      "label": "Res_P40",
+      "requestedPath": "/40",
+      "expPage": 40,
+      "expStep": 0,
+      "directUrl": "http://127.0.0.1:4174/40",
+      "directPage": 40,
+      "directDomPage": 40,
+      "directStep": 0,
+      "directMatchesExpectedText": true,
+      "reloadedUrl": "http://127.0.0.1:4174/40",
+      "reloadedPage": 40,
+      "reloadedDomPage": 40,
+      "reloadedStep": 0,
+      "reloadedMatchesExpectedText": true,
+      "recoveryNote": "direct_and_reload_exact"
+    },
+    {
+      "label": "Mid_P21_s4",
+      "requestedPath": "/21?clicks=4",
+      "expPage": 21,
+      "expStep": 4,
+      "directUrl": "http://127.0.0.1:4174/21?clicks=4",
+      "directPage": 21,
+      "directDomPage": 21,
+      "directStep": 4,
+      "directMatchesExpectedText": true,
+      "reloadedUrl": "http://127.0.0.1:4174/21?clicks=4",
+      "reloadedPage": 21,
+      "reloadedDomPage": 21,
+      "reloadedStep": 4,
+      "reloadedMatchesExpectedText": true,
+      "recoveryNote": "direct_and_reload_exact"
+    },
+    {
+      "label": "Mid_P31_s3",
+      "requestedPath": "/31?clicks=3",
+      "expPage": 31,
+      "expStep": 3,
+      "directUrl": "http://127.0.0.1:4174/31?clicks=3",
+      "directPage": 31,
+      "directDomPage": 31,
+      "directStep": 3,
+      "directMatchesExpectedText": true,
+      "reloadedUrl": "http://127.0.0.1:4174/31?clicks=3",
+      "reloadedPage": 31,
+      "reloadedDomPage": 31,
+      "reloadedStep": 3,
+      "reloadedMatchesExpectedText": true,
+      "recoveryNote": "direct_and_reload_exact"
+    },
+    {
+      "label": "Mid_P33_s1",
+      "requestedPath": "/33?clicks=1",
+      "expPage": 33,
+      "expStep": 1,
+      "directUrl": "http://127.0.0.1:4174/33?clicks=1",
+      "directPage": 33,
+      "directDomPage": 33,
+      "directStep": 1,
+      "directMatchesExpectedText": true,
+      "reloadedUrl": "http://127.0.0.1:4174/33?clicks=1",
+      "reloadedPage": 33,
+      "reloadedDomPage": 33,
+      "reloadedStep": 1,
+      "reloadedMatchesExpectedText": true,
+      "recoveryNote": "direct_and_reload_exact"
+    }
+  ]
+}
