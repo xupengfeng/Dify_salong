@@ -1,4 +1,6 @@
 <script setup>
+import DialogueAvatar from './DialogueAvatar.vue'
+import FlowArrow from './FlowArrow.vue'
 import { useSlideContext } from '@slidev/client'
 
 const { $clicks: step } = useSlideContext()
@@ -9,8 +11,8 @@ const conditions = [
 ]
 const mechanisms = [
   ['本轮输入', '携带最新提问与业务更正，', '优先覆盖冲突的历史条件。', 64],
-  ['节点记忆（Memory）', '按节点开关带入历史消息，', '独立于自定义条数上限开关。', 456],
-  ['显式会话变量', '由应用写入并跨轮读取；', '本课未定义，仅依消息历史。', 848],
+  ['节点记忆（Memory）', '按节点配置带入历史消息，', '本例由此沿用书种和到期状态。', 456],
+  ['显式会话变量', '应用可以写入变量并跨轮读取。', '本例只用消息历史。', 848],
 ]
 </script>
 
@@ -25,10 +27,17 @@ const mechanisms = [
       <path d="M83 200V276" class="line"/>
       <circle cx="83" cy="200" r="8" fill="var(--paper)" stroke="var(--line)" stroke-width="3"/>
       <text x="114" y="208" class="hint">首轮</text>
+      <DialogueAvatar speaker="user" x="191" y="174" :size="48"/>
+      <path d="M268 167H902Q916 167 916 181V215Q916 229 902 229H268Q254 229 254 215V206L245 198L254 190V181Q254 167 268 167Z"
+            fill="#FFF5EB" stroke="#F0D5BD" stroke-width="1.5" stroke-linejoin="round"/>
       <text x="271" y="208" style="font-size: 27px">普通图书还没到期，也<tspan :class="{ heavy: step >= 3 }">没人预约</tspan>，我在哪里续借？</text>
     </g>
-    <circle cx="83" cy="276" r="8" fill="var(--ink)"/>
+    <circle cx="83" cy="276" r="13" fill="var(--tint)" stroke="var(--blue)" stroke-width="2"/>
+    <circle cx="83" cy="276" r="6" fill="var(--blue)"/>
     <text x="114" y="284" class="hint">本轮</text>
+    <DialogueAvatar speaker="user" x="191" y="251" :size="48"/>
+    <path d="M268 243H516Q530 243 530 257V293Q530 307 516 307H268Q254 307 254 293V284L245 275L254 266V257Q254 243 268 243Z"
+          fill="#FFF5EB" stroke="#F0D5BD" stroke-width="1.5" stroke-linejoin="round"/>
     <text x="271" y="288" style="font-size: 36px" class="heavy">那<tspan :class="{ accent: step >= 3 }">被预约</tspan>了呢？</text>
 
     <g v-if="step === 0">
@@ -44,9 +53,13 @@ const mechanisms = [
         <text x="0" y="368" class="hint">{{ c.name }}</text>
         <text x="0" y="432" style="font-size: 25px">{{ c.single }}</text>
         <text v-if="step === 2" x="0" y="502" style="font-size: 25px">{{ c.action === '更新' ? '无人预约' : c.follow }}</text>
-        <g v-if="step >= 3" :class="{ 'history-changed': c.action === '更新' }">
-          <text x="0" y="502" style="font-size: 25px" class="heavy">{{ c.follow }}</text>
-          <text x="124" y="501" class="hint">{{ c.action }}</text>
+        <g v-if="step >= 3" style="font-size:25px">
+          <g v-if="c.action === '更新'">
+            <text y="502">无人预约</text>
+            <FlowArrow :points="[[112, 493], [146, 493]]" kind="block" :head="12" color="var(--blue)"/>
+            <text x="158" y="502" class="accent heavy">{{ c.follow }}</text>
+          </g>
+          <text v-else x="0" y="502">{{ c.follow }}<tspan dx="18" class="hint">沿用</tspan></text>
         </g>
       </g>
 
@@ -64,7 +77,3 @@ const mechanisms = [
     </g>
   </svg>
 </template>
-
-<style scoped>
-.lecture .lesson-figure .history-changed text { fill: var(--blue); }
-</style>

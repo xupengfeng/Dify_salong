@@ -1,264 +1,94 @@
 <script setup>
-import { useId } from 'vue'
+import DialogueAvatar from './DialogueAvatar.vue'
+import DialogueShot from './DialogueShot.vue'
+import FlowArrow from './FlowArrow.vue'
 import { useSlideContext } from '@slidev/client'
 
 const { $clicks: step } = useSlideContext()
-const tipLine = 'p29-tip-line-' + useId()
-const tipBlue = 'p29-tip-blue-' + useId()
 
 const nodes = [
-  { no: '1', name: '用户输入', varOut: 'sys.query', role: '接收读者原问（无改写节点）', x: 64, w: 252 },
-  { no: '2', name: '知识检索', varOut: '知识检索.result', role: '单绑 B 库 · 混合 0.7 / 0.3', x: 364, w: 252 },
-  { no: '3', name: '回答 LLM', varOut: 'LLM.text', role: '同读原问与 Context 全文', x: 664, w: 252 },
-  { no: '4', name: '直接回复', varOut: '回复 ＋ 引用', role: '读 LLM.text · 开启引用归属', x: 964, w: 252 },
+  { name: '用户输入', output: 'sys.query' },
+  { name: '知识检索', output: '知识检索.result' },
+  { name: '回答 LLM', output: 'LLM.text' },
+  { name: '直接回复', output: '答复与引用' },
 ]
-
-const v01Candidates = [
-  { pos: '#3', ref: '表一第 2 行', score: '0.72865', summary: '普通图书 · 未到期且无人预约 → 申请续借', tag: '✓ 本题适用', ok: true },
-  { pos: '#4', ref: '表一第 3 行', score: '0.69210', summary: '普通图书 · 已被预约、尚未到期 → 无法续借', tag: '条件相反', ok: false },
-  { pos: '#5', ref: '第二节', score: '0.55621', summary: '提交续借申请后打开“借阅记录”查到期日', tag: '补充核对', ok: false },
+const candidates = [
+  { pos: '#3', ref: '表一第 2 行', score: '0.72865', summary: '未到期且无人预约，可以申请续借' },
+  { pos: '#4', ref: '表一第 3 行', score: '0.69210', summary: '未到期但已被预约，无法续借' },
+  { pos: '#5', ref: '第二节', score: '0.55621', summary: '提交后打开借阅记录，核对到期日' },
 ]
 </script>
 
 <template>
-  <p class="scope">实验三 · V01 本机预览（Dify 1.18.0）</p>
-  <svg class="lesson-figure" viewBox="0 0 1280 720" role="img" aria-label="V01 最小四节点 Chatflow 原生画布、变量传递链与同次问答引用配对图">
+  <svg class="lesson-figure" viewBox="0 0 1280 720" role="img" aria-label="四节点问答链、原问和检索片段传入回答模型、答复和引用核对">
     <title>最小 RAG 问答链配置与变量实证</title>
-    <desc v-if="step === 0">首态呈现 V01 原生四节点三条连线画布（p29-graph.png），从空白 Chatflow 独立搭建并单绑 B 库，下方对齐四节点职责与核心变量交接。</desc>
-    <desc v-else-if="step === 1">第二态左置 p29-query.jpg 原图证明 sys.query 与检索输入逐字一致，右置精确变量传递链、两层检索参数与 runs.json 的 V01 三条候选分数转录及内容摘要（台账核实原问与 3 段全文均送达回答模型）。</desc>
-    <desc v-else>第三态将 V01 同次答复原图（p29-run.jpg）与展开引用原图（p29-clause.jpg）通过连线配对，核验申请入口及三项条件与展开 #3 原文吻合，区分库内位置 #3 与业务出处表一第 2 行，注明答复中的日期核验指引依据第二节 #5（见前态台账，P33 另作双依据展开核验），不暗示 V01 已展开 #5 或完成账户操作。</desc>
-    <defs>
-      <marker :id="tipLine" markerWidth="10" markerHeight="9" refX="9" refY="4.5" markerUnits="userSpaceOnUse" orient="auto">
-        <path d="M0 0.8L9.5 4.5L0 8.2Z" fill="#66758A"/>
-      </marker>
-      <marker :id="tipBlue" markerWidth="10" markerHeight="9" refX="9" refY="4.5" markerUnits="userSpaceOnUse" orient="auto">
-        <path d="M0 0.8L9.5 4.5L0 8.2Z" fill="#0033FF"/>
-      </marker>
-    </defs>
+    <DialogueAvatar speaker="user" x="64" y="141"/>
+    <text x="116" y="171" class="heavy" style="font-size:26px">普通图书还没到期，也没人预约，我在哪里续借？</text>
 
-    <!-- ==================== FIXED TOP V01 QUESTION BANNER ==================== -->
-    <g>
-      <rect x="64" y="144" width="132" height="28" rx="14" fill="var(--tint)" stroke="var(--blue)" stroke-width="1.3"/>
-      <text x="130" y="164" text-anchor="middle" class="accent heavy" style="font-size:16px">V01 · 最小版</text>
-      <text x="208" y="167" class="heavy" style="font-size:23.5px">普通图书还没到期，也没人预约，我在哪里续借？</text>
-      <text x="1216" y="165" text-anchor="end" class="source" style="font-size:16px">
-        会话 S01 · 4 节点 / 3 线 · 空白搭建
-      </text>
-    </g>
-
-    <!-- ==================== STEP 0: NATIVE 4-NODE CANVAS + ALIGNED ROLE & VARIABLE CARDS ==================== -->
-    <g v-if="step === 0">
-      <!-- Native canvas frame -->
-      <rect x="64" y="188" width="1152" height="232" rx="12" fill="#14171C" stroke="#66758A" stroke-width="1.6"/>
-      <text x="84" y="216" style="font-size:16.5px; fill:#CBD5E1" class="heavy">
-        原生画布：空白 Chatflow 独立搭建 · 未导历史包 · 单绑 B 库 · 无改写节点
-      </text>
-      <text x="1196" y="216" text-anchor="end" style="font-size:15.5px; fill:#94A3B8">
-        V01 唯一一轮预览 · 4 步通过
-      </text>
-
-      <!-- Native 4-node canvas crop (2368×294 -> 1120×139, exact proportion) -->
-      <svg x="80" y="232" width="1120" height="139" viewBox="58 55 2368 294" overflow="hidden">
+    <g v-if="!step">
+      <text x="64" y="236" class="hint">从空白 Chatflow 开始，在用户输入与回答模型之间加入知识检索，选择 B 库。</text>
+      <svg x="64" y="262" width="1152" height="160" viewBox="58 36 2368 329" overflow="hidden">
         <image href="/practicum/p29-graph.png" width="2484" height="402"/>
       </svg>
-
-      <!-- Alignment ticks below canvas -->
-      <text x="640" y="404" text-anchor="middle" style="font-size:15.5px; fill:#94A3B8">
-        最小链已具备“原问检索 → 绑定上下文 → 带引用答复”闭环，用于验收条件齐全的单轮规则题
-      </text>
-
-      <!-- 4 Aligned Role & Variable Handoff Cards -->
-      <g v-for="(n, i) in nodes" :key="n.name">
-        <rect :x="n.x" y="438" :width="n.w" height="178" rx="10" fill="#FFFFFF"
-              :stroke="i === 1 || i === 2 ? 'var(--blue)' : '#CBD5E1'"
-              :stroke-width="i === 1 || i === 2 ? 1.7 : 1.4"/>
-        <circle :cx="n.x + 26" cy="468" r="13" :fill="i === 1 || i === 2 ? '#0033FF' : '#141923'"/>
-        <text :x="n.x + 26" y="473" text-anchor="middle" style="font-size:15px; fill:#FFFFFF" class="heavy">{{ n.no }}</text>
-        <text :x="n.x + 48" y="475" class="heavy" :class="{ accent: i === 1 || i === 2 }" style="font-size:20.5px">{{ n.name }}</text>
-
-        <rect :x="n.x + 12" y="494" :width="n.w - 24" height="36" rx="7" fill="var(--tint)" stroke="#CBD5E1" stroke-width="1.1"/>
-        <text :x="n.x + n.w / 2" y="518" text-anchor="middle" class="accent heavy" style="font-size:16.5px">
-          输出：{{ n.varOut }}
-        </text>
-
-        <text :x="n.x + 14" y="560" class="hint" style="font-size:16.5px">{{ n.role }}</text>
-        <text :x="n.x + 14" y="595" class="source" style="font-size:15.5px">
-          {{ i === 0 ? '直达检索与回答端' : i === 1 ? '两层阈值均关闭' : i === 2 ? '保留内置用户问题' : '提供原文回溯入口' }}
-        </text>
-
-        <!-- Inter-card horizontal control arrow -->
-        <path v-if="i < nodes.length - 1" :d="`M${n.x + n.w} 512H${nodes[i + 1].x - 3}`"
-              class="emphasis" :marker-end="`url(#${tipBlue})`"/>
-      </g>
     </g>
 
-    <!-- ==================== STEP 1: QUERY SHOT + EXACT VARIABLE CHAIN + V01 3 CANDIDATES ==================== -->
+    <!-- Each arrow along the main row is one execution edge. The dashed line is a variable reference. -->
+    <g :transform="step ? 'translate(0 196)' : 'translate(0 466)'">
+      <g v-for="(n, i) in nodes" :key="n.name" :transform="`translate(${64 + i * 300} 0)`">
+        <rect width="252" height="74" :rx="i === 0 || i === nodes.length - 1 ? 37 : 8" :fill="i === 2 ? 'var(--tint)' : '#FFF'"
+              :stroke="i === 2 ? 'var(--blue)' : 'var(--line)'" stroke-width="1.6"/>
+        <text x="126" y="30" text-anchor="middle" class="heavy" :class="{ accent: i === 2 }" style="font-size:22px">{{ n.name }}</text>
+        <text x="126" y="58" text-anchor="middle" class="hint p29-field">{{ n.output }}</text>
+        <FlowArrow v-if="i < nodes.length - 1" :points="[[259, 37], [293, 37]]" kind="block" :head="13"
+                   :color="i === 1 ? 'var(--blue)' : 'var(--line)'"/>
+      </g>
+      <FlowArrow :points="[[190, 79], [190, 118], [790, 118], [790, 81]]"
+                 color="var(--blue)" :weight="2.4" dash="7 4"/>
+      <text x="490" y="104" text-anchor="middle" class="accent heavy" style="font-size:18px">回答模型同时读取原问与检索片段</text>
+    </g>
+
+    <g v-if="!step">
+      <text x="64" y="652" class="heavy" style="font-size:23px">将知识检索.result 绑定到 Context，在提示词中引用片段。直接回复读取 LLM.text 并启用引用。</text>
+    </g>
+
     <g v-else-if="step === 1">
-      <!-- Left: Native query capture p29-query.jpg -->
-      <rect x="64" y="188" width="368" height="438" rx="11" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
-      <text x="80" y="217" class="heavy" style="font-size:18.5px">V01 实测：原问与检索输入</text>
-
-      <!-- Native image (319×314 -> 338×333, exact ratio 1.06x) -->
-      <rect x="78" y="232" width="340" height="335" rx="7" fill="#181B20" stroke="#94A3B8" stroke-width="1"/>
-      <svg x="79" y="233" width="338" height="333" viewBox="0 0 319 314" overflow="hidden">
-        <image href="/practicum/p29-query.jpg" width="319" height="314"/>
-      </svg>
-
-      <rect x="78" y="582" width="340" height="30" rx="15" fill="#F0FDF4" stroke="#11673E" stroke-width="1.1"/>
-      <text x="248" y="602" text-anchor="middle" style="font-size:15.5px; fill:#11673E" class="heavy">
-        ✓ sys.query 与检索输入逐字一致
-      </text>
-
-      <!-- Right: Variable Passing Chain + Two-Layer Params + runs.json Candidates -->
-      <rect x="448" y="188" width="768" height="438" rx="11" fill="#FFFFFF" stroke="var(--blue)" stroke-width="1.7"/>
-      <text x="466" y="217" class="accent heavy" style="font-size:19.5px">V01 变量传递链与两层检索参数（核对自 runs.json）</text>
-      <line x1="464" y1="229" x2="1200" y2="229" stroke="#E2E8F0" stroke-width="1.2"/>
-
-      <!-- Row 1 of variable flow -->
-      <rect x="466" y="242" width="136" height="64" rx="8" fill="#F8FAFC" stroke="#66758A" stroke-width="1.4"/>
-      <text x="534" y="271" text-anchor="middle" class="heavy p29-mono">sys.query</text>
-      <text x="534" y="294" text-anchor="middle" class="source" style="font-size:15px">读者原问直入</text>
-
-      <path d="M602 274H634" class="emphasis" :marker-end="`url(#${tipBlue})`"/>
-
-      <rect x="638" y="238" width="276" height="72" rx="8" fill="var(--tint)" stroke="var(--blue)" stroke-width="1.6"/>
-      <text x="776" y="262" text-anchor="middle" class="accent heavy" style="font-size:17.5px">知识检索（单绑 B 库）</text>
-      <text x="776" y="284" text-anchor="middle" class="heavy" style="font-size:15px">库内：混合 0.7/0.3 · Top K = 3</text>
-      <text x="776" y="303" text-anchor="middle" class="hint" style="font-size:15px">节点：Top K = 4 · 双层阈值关</text>
-
-      <path d="M914 274H944" class="emphasis" :marker-end="`url(#${tipBlue})`"/>
-
-      <rect x="948" y="242" width="252" height="64" rx="8" fill="#F8FAFC" stroke="var(--blue)" stroke-width="1.4"/>
-      <text x="1074" y="270" text-anchor="middle" class="accent heavy p29-mono">知识检索.result</text>
-      <text x="1074" y="294" text-anchor="middle" class="hint" style="font-size:15px">返回 3 段（下表为内容摘要）</text>
-
-      <!-- Dual feeds into Answer LLM (original query + Context binding) -->
-      <path d="M534 306V386H634" class="emphasis" :marker-end="`url(#${tipBlue})`"/>
-      <rect x="462" y="328" width="146" height="26" rx="13" fill="#FFFFFF" stroke="var(--blue)" stroke-width="1.1"/>
-      <text x="535" y="346" text-anchor="middle" class="accent heavy" style="font-size:15px">原问直达模型</text>
-
-      <path d="M1074 306V328H776V344" class="emphasis" stroke-dasharray="6 4" :marker-end="`url(#${tipBlue})`"/>
-      <rect x="838" y="314" width="194" height="26" rx="13" fill="#FFFFFF" stroke="var(--blue)" stroke-width="1.1"/>
-      <text x="935" y="332" text-anchor="middle" class="accent heavy" style="font-size:15px">Context 绑定＋模板引用</text>
-
-      <!-- Row 2 of variable flow: Answer LLM -> Direct Reply -->
-      <rect x="638" y="348" width="276" height="72" rx="8" fill="#FFFFFF" stroke="var(--blue)" stroke-width="1.8"/>
-      <text x="776" y="374" text-anchor="middle" class="accent heavy" style="font-size:17.5px">回答 LLM（DeepSeek Flash）</text>
-      <text x="776" y="396" text-anchor="middle" class="hint" style="font-size:15px">台账核实：原问与 3 段全文送达</text>
-      <text x="776" y="414" text-anchor="middle" class="source" style="font-size:14.5px">生成答复并标明原文位置</text>
-
-      <path d="M914 384H978" class="emphasis" :marker-end="`url(#${tipBlue})`"/>
-      <rect x="916" y="357" width="60" height="22" rx="4" fill="#FFFFFF"/>
-      <text x="946" y="373" text-anchor="middle" class="accent heavy p29-mono-sm">text</text>
-
-      <rect x="982" y="350" width="218" height="68" rx="8" fill="#F8FAFC" stroke="#66758A" stroke-width="1.4"/>
-      <text x="1091" y="378" text-anchor="middle" class="heavy" style="font-size:18px">直接回复</text>
-      <text x="1091" y="403" text-anchor="middle" class="hint" style="font-size:15px">读 LLM.text · 开引用归属</text>
-
-      <!-- V01 3 Candidates Ledger (score transcript & content summary from runs.json) -->
-      <rect x="466" y="430" width="734" height="186" rx="9" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.3"/>
-      <text x="480" y="453" class="heavy" style="font-size:15.5px">
-        V01 候选台账（runs.json 核实 3 段全文送达；下表为分数转录与内容摘要）
-      </text>
-      <text x="492" y="476" class="source heavy" style="font-size:14.5px">位置</text>
-      <text x="536" y="476" class="source heavy" style="font-size:14.5px">业务出处</text>
-      <text x="640" y="476" class="source heavy" style="font-size:14.5px">分数转录</text>
-      <text x="726" y="476" class="source heavy" style="font-size:14.5px">内容摘要（非完整载荷）</text>
-      <text x="1140" y="476" text-anchor="middle" class="source heavy" style="font-size:14.5px">适用核对</text>
-      <g v-for="(c, i) in v01Candidates" :key="c.pos" :transform="`translate(480 ${486 + i * 41})`">
-        <rect x="0" y="0" width="706" height="36" rx="6"
-              :fill="c.ok ? 'var(--tint)' : '#FFFFFF'"
-              :stroke="c.ok ? 'var(--blue)' : '#E2E8F0'" :stroke-width="c.ok ? 1.4 : 1.1"/>
-        <text x="12" y="24" class="heavy p29-mono" :class="{ accent: c.ok }">{{ c.pos }}</text>
-        <text x="56" y="24" class="heavy" :class="{ accent: c.ok }" style="font-size:16px">{{ c.ref }}</text>
-        <text x="160" y="24" class="heavy p29-num" :class="{ accent: c.ok }">{{ c.score }}</text>
-        <text x="246" y="24" style="font-size:15.5px">{{ c.summary }}</text>
-        <rect x="600" y="5" width="96" height="26" rx="13"
-              :fill="c.ok ? '#141923' : '#F1F5F9'" :stroke="c.ok ? '#141923' : '#CBD5E1'" stroke-width="1"/>
-        <text x="648" y="23" text-anchor="middle" class="heavy"
-              :style="{ fontSize: '14.5px', fill: c.ok ? '#FFFFFF' : '#485568' }">{{ c.tag }}</text>
+      <DialogueShot file="p29-query.jpg" x="106" y="351" :width="310" :user-y="34"
+                    alt="读者原问及知识检索节点收到的查询"/>
+      <text x="438" y="373" class="heavy" style="font-size:23px">原问直接用于检索，返回 3 段全文</text>
+      <text x="438" y="414" class="hint">B 库混合检索，语义权重 0.7，关键词权重 0.3。</text>
+      <text x="438" y="449" class="hint">库内 Top K = 3，应用节点 Top K = 4，两处分数阈值均关闭。</text>
+      <g class="hint heavy" style="font-size:18px">
+        <text x="450" y="502">片段</text>
+        <text x="537" y="502">出处</text>
+        <text x="770" y="502" text-anchor="end">检索分</text>
+        <text x="813" y="502">内容摘要</text>
+      </g>
+      <path d="M438 515H1216" class="line"/>
+      <g v-for="(c, i) in candidates" :key="c.pos" :transform="`translate(0 ${516 + i * 52})`">
+        <rect v-if="!i" x="438" width="778" height="52" fill="var(--tint)"/>
+        <text x="450" y="33" class="heavy" :class="{ accent: !i }" style="font-size:19px">{{ c.pos }}</text>
+        <text x="537" y="33" style="font-size:19px">{{ c.ref }}</text>
+        <text x="770" y="33" text-anchor="end" class="p29-field">{{ c.score }}</text>
+        <text x="813" y="33" style="font-size:19px">{{ c.summary }}</text>
+        <path d="M438 52H1216" class="fine"/>
       </g>
     </g>
 
-    <!-- ==================== STEP 2: SAME-RUN ANSWER <-> EXPANDED CLAUSE PAIRING (FIXED OVERFLOW) ==================== -->
     <g v-else>
-      <!-- Left: Native Answer Capture p29-run.jpg (widened to 494px so bottom captions fit cleanly inside) -->
-      <rect x="64" y="188" width="494" height="438" rx="11" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
-      <text x="82" y="217" class="heavy" style="font-size:18.5px">V01 同次答复原图</text>
-      <rect x="436" y="197" width="106" height="26" rx="13" fill="var(--tint)" stroke="var(--blue)" stroke-width="1.2"/>
-      <text x="489" y="215" text-anchor="middle" class="accent heavy" style="font-size:15px">同一轮运行</text>
-
-      <!-- Native image crop (371×277 -> 446×333, exact ratio 1.20x) -->
-      <rect x="87" y="231" width="448" height="335" rx="7" fill="#181B20" stroke="#94A3B8" stroke-width="1"/>
-      <svg x="88" y="232" width="446" height="333" viewBox="0 275 371 277" overflow="hidden">
-        <image href="/practicum/p29-run.jpg" width="371" height="627"/>
-      </svg>
-
-      <text x="82" y="592" class="hint" style="font-size:15.5px">
-        答复明确：仅说明条款与入口，不代表已查账户或续借。
-      </text>
-      <text x="82" y="615" class="source" style="font-size:15px">
-        无个人账户读写；时钟差约 30 秒，不据此估算模型延迟。
-      </text>
-
-      <!-- Two clean horizontal pairing connectors (zero text crossing) -->
-      <path d="M558 334H620" class="emphasis" :marker-end="`url(#${tipBlue})`"/>
-      <rect x="559" y="300" width="60" height="26" rx="13" fill="var(--tint)" stroke="var(--blue)" stroke-width="1.2"/>
-      <text x="589" y="318" text-anchor="middle" class="accent heavy" style="font-size:15px">核对①</text>
-
-      <path d="M558 518H620" class="line" stroke-dasharray="5 4" :marker-end="`url(#${tipLine})`"/>
-      <rect x="559" y="484" width="60" height="26" rx="13" fill="#F8FAFC" stroke="#94A3B8" stroke-width="1.2"/>
-      <text x="589" y="502" text-anchor="middle" class="hint heavy" style="font-size:15px">核对②</text>
-
-      <!-- Right Top: Native Expanded Clause p29-clause.jpg -->
-      <rect x="624" y="188" width="592" height="252" rx="11" fill="#FFFFFF" stroke="var(--blue)" stroke-width="1.8"/>
-      <text x="642" y="217" class="accent heavy" style="font-size:18.5px">同次展开引用原图（#3 · 表一第 2 行）</text>
-      <text x="1198" y="216" text-anchor="end" class="source" style="font-size:15px">唯一一轮预览展开</text>
-
-      <!-- Native image (351×141 -> 496×199, exact ratio 1.41x) -->
-      <rect x="671" y="230" width="498" height="201" rx="7" fill="#181B20" stroke="#94A3B8" stroke-width="1"/>
-      <svg x="672" y="231" width="496" height="199" viewBox="0 0 351 141" overflow="hidden">
+      <text x="106" y="359" class="heavy" style="font-size:22px">助手的回答</text>
+      <text x="608" y="359" class="heavy" style="font-size:22px">回答引用的原文　<tspan class="accent">片段 #3 对应表一第 2 行</tspan></text>
+      <DialogueShot file="p29-run.jpg" x="106" y="376" :width="410" :crop="[0, 275, 371, 277]"
+                    :assistant-y="294" alt="助手的回答与本次引用入口"/>
+      <FlowArrow :points="[[528, 477], [596, 477]]" kind="outline" color="var(--blue)" :head="23" :weight="2.8"/>
+      <svg x="608" y="376" width="503" height="202" viewBox="0 0 351 141" overflow="hidden">
         <image href="/practicum/p29-clause.jpg" width="351" height="141"/>
       </svg>
-
-      <!-- Right Bottom: Identity Distinction & Evidence Boundary -->
-      <rect x="624" y="452" width="592" height="174" rx="11" fill="var(--tint)" stroke="var(--blue)" stroke-width="1.5"/>
-      <text x="642" y="480" class="accent heavy" style="font-size:18px">
-        甲 · 普通图书、未到期且无人预约 → “我的借阅”选“申请续借”
-      </text>
-      <line x1="642" y1="492" x2="1198" y2="492" stroke="#CBD5E1" stroke-width="1.2"/>
-      <text x="642" y="519" style="font-size:16px">
-        • <tspan class="heavy">编号区分：</tspan><tspan class="accent heavy">#3</tspan> 为库内位置、<tspan class="accent heavy">表一第 2 行</tspan>为业务出处（引用 ≠ 必对）。
-      </text>
-      <text x="642" y="550" style="font-size:16px">
-        • <tspan class="heavy">核验范围：</tspan>展开 #3 核对申请入口与条件；日期指引据第二节 #5
-      </text>
-      <text x="658" y="575" class="hint" style="font-size:15.5px">
-        （见前态台账，V01 未展开 #5，P33 另作双依据展开核验）。
-      </text>
-      <text x="642" y="606" style="font-size:16px">
-        • <tspan class="heavy">权限边界：</tspan>仅依指南说明入口，无账户读写（#4 为相反条款）。
-      </text>
+      <text x="608" y="614" class="heavy" style="font-size:21px">普通图书未到期且无人预约，可在“我的借阅”申请续借。</text>
+      <text x="608" y="657" class="hint" style="font-size:20px">本次只核对申请入口，助手没有读写个人账户。</text>
     </g>
-
-    <!-- ==================== BOTTOM CONCLUSION & FOOTER ==================== -->
-    <text v-if="step === 0" x="64" y="660" class="heavy" style="font-size:22px">
-      基于空白 Chatflow 独立搭建最小链（单绑 B 库），回答端同步接收原问与检索片段。
-    </text>
-    <text v-else-if="step === 1" x="64" y="660" class="heavy" style="font-size:21.5px">
-      核实 V01 两层参数（库内 K=3、节点 K=4、阈值均关）；台账确认原问与 3 段全文送达模型。
-    </text>
-    <text v-else x="64" y="660" class="accent heavy" style="font-size:20.5px">
-      申请入口及三项条件与展开 #3 原文吻合；日期核验指引据第二节 #5（P33 另作双依据核验），无账户读写。
-    </text>
-    <text x="64" y="692" class="source" style="font-size:16.5px">
-      证据来源：本机 Dify 1.18.0 工作室预览 V01（p29-graph / query / run / clause.jpg 与 runs.json 脱敏记录）。
-    </text>
   </svg>
 </template>
 
 <style scoped>
-.lecture .lesson-figure .p29-mono { font: 700 16.5px Consolas, var(--sans); }
-.lecture .lesson-figure .p29-mono-sm { font: 700 15px Consolas, var(--sans); }
-.lecture .lesson-figure .p29-num { font: 700 16px var(--digits); font-variant-numeric: tabular-nums; }
+.lecture .lesson-figure .p29-field { font: 600 19px Consolas, var(--sans); }
 </style>

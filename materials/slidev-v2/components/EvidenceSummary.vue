@@ -1,9 +1,9 @@
 <script setup>
+import DialogueAvatar from './DialogueAvatar.vue'
+import FlowArrow from './FlowArrow.vue'
 import { useSlideContext } from '@slidev/client'
-import { useId } from 'vue'
 
 const { $clicks: step } = useSlideContext()
-const tip = 'course-map-' + useId()
 
 const modules = [
   {
@@ -39,40 +39,33 @@ const modules = [
 const loopActivities = [
   {
     badge: '单次运行追踪',
-    l1: '沿数据流定位最早失真',
-    l2: '区分边界拦截与 401 故障',
+    l1: '沿数据流找出最早的偏差',
+    l2: '区分业务拦截和调用失败',
     cx: 264,
   },
   {
     badge: '成组测试评价',
-    l1: '正反与边界核验三维度',
-    l2: '限于指定测试集范围评价',
+    l1: '核对覆盖、适用性和引用',
+    l2: '评价范围限于已测用例',
     cx: 640,
   },
   {
     badge: '工程迭代交接',
-    l1: '先修上游按验证状态复测',
-    l2: '跨环境重绑资源与权限复核',
+    l1: '修正上游后用原题复测',
+    l2: '迁移后重新绑定资源并查权限',
     cx: 1016,
   },
 ]
 </script>
 
 <template>
-  <p class="scope">全课知识关系示意 · 非 Dify 内部架构</p>
   <svg class="lesson-figure" viewBox="0 0 1280 720" role="img" aria-label="横向主轴为业务需求与边界到 Dify 应用编排再到可核验结果，下方按需装配四类能力模块，底部以单次运行追踪、成组测试评价与工程迭代交接三类活动构成反馈闭环">
     <title>全课 AI 应用开发知识体系与工程闭环</title>
     <desc>课程知识关系示意（非 Dify 内部架构）：横向主轴呈现需求与边界、Dify 应用编排与可核验结果；主轴下方以辐射虚线按需装配模型、RAG、工具与决策四类非串联能力；底部反馈闭环由结果回到需求与编排，涵盖单次运行追踪、成组测试评价与工程迭代交接三类活动。</desc>
-    <defs>
-      <marker v-for="(fill, i) in ['#141923', '#66758A', '#0033FF']" :id="tip + i" :key="i" markerUnits="userSpaceOnUse"
-              markerWidth="11" markerHeight="10" refX="10" refY="5" orient="auto">
-        <path d="M0 0.8L11 5L0 9.2Z" :fill="fill"/>
-      </marker>
-    </defs>
 
     <!-- Lead statement -->
     <text x="64" y="172" class="heavy" style="font-size:24px">
-      {{ step === 0 ? '从业务目标与权限出发，经应用编排按需装配四类能力，产出可核验结果。' : '以结果核验、运行追踪与成组评价形成回传设计与编排的持续迭代闭环。' }}
+      {{ step === 0 ? '先想清楚要交付什么，怎样核实结果，再选择所需的能力。' : '回答借阅规则要能指出原文，确认会议室预订成功要有回执。' }}
     </text>
 
     <!-- ==================== TIER 1: PRIMARY HORIZONTAL SPINE ==================== -->
@@ -87,7 +80,7 @@ const loopActivities = [
     </g>
 
     <!-- Spine Arrow 1 -> 2 -->
-    <path d="M392 253H426" stroke="#141923" stroke-width="2.6" fill="none" :marker-end="`url(#${tip}0)`"/>
+    <FlowArrow :points="[[395, 253], [423, 253]]" kind="block" :head="15" color="var(--ink)"/>
 
     <!-- Spine 2: Dify Orchestration Hub (x=430..850, w=420, exact center cx=640) -->
     <g>
@@ -99,7 +92,7 @@ const loopActivities = [
     </g>
 
     <!-- Spine Arrow 2 -> 3 -->
-    <path d="M854 253H888" stroke="#141923" stroke-width="2.6" fill="none" :marker-end="`url(#${tip}0)`"/>
+    <FlowArrow :points="[[857, 253], [885, 253]]" kind="block" :head="15" color="var(--ink)"/>
 
     <!-- Spine 3: Verifiable Outcomes (x=892..1216, w=324, symmetric with Spine 1) -->
     <g>
@@ -110,21 +103,20 @@ const loopActivities = [
       <rect v-if="step === 0" x="1211.5" y="206" width="4.5" height="94" rx="2.25" fill="#141923"/>
       <image href="/art/p39-evidence.png" x="902" y="212" width="66" height="80" preserveAspectRatio="xMidYMid meet"/>
       <text x="978" y="226" class="heavy" :class="{ accent: step === 1 }" style="font-size:24px">可核验结果</text>
-      <text x="978" y="255" style="font-size:19px"><tspan class="heavy">规则说明</tspan>　查原文条件</text>
-      <text x="978" y="281" style="font-size:19px"><tspan class="heavy">实时查询</tspan>　核指定时点</text>
+      <text x="978" y="255" style="font-size:19px"><tspan class="heavy">规则说明</tspan>　核对原文</text>
+      <text x="978" y="281" style="font-size:19px"><tspan class="heavy">实时查询</tspan>　核对时点</text>
       <text x="978" y="307" style="font-size:19px"><tspan class="heavy">业务写入</tspan>　确认＋回执</text>
     </g>
 
     <!-- ==================== RADIAL PLUG-IN BUS (CENTERED AT cx=640) ==================== -->
     <g>
-      <path d="M640 318V360" stroke="#66758A" stroke-width="2" stroke-dasharray="5 4" fill="none"/>
-      <path d="M235 360H1045" stroke="#66758A" stroke-width="2" stroke-dasharray="5 4" fill="none"/>
-      <path v-for="m in modules" :key="'drop-' + m.title" :d="`M${m.cx} 360V384`"
-            stroke="#66758A" stroke-width="2" stroke-dasharray="5 4" fill="none" :marker-end="`url(#${tip}1)`"/>
-      <rect x="478" y="344" width="324" height="30" rx="15" fill="var(--paper)" stroke="#CFD7E2" stroke-width="1.2"/>
-      <text x="640" y="365" text-anchor="middle" class="hint" style="font-size:19px; font-weight:600">
-        按需装配能力（非必经串联）
-      </text>
+      <path d="M640 322V360 M235 360H1045" stroke="var(--line)" stroke-width="2" stroke-dasharray="5 4" fill="none"/>
+      <circle cx="640" cy="360" r="4" fill="var(--line)"/>
+      <g v-for="m in modules" :key="m.title">
+        <path :d="`M${m.cx} 360V379`" fill="none" stroke="var(--line)" stroke-width="2"/>
+        <circle :cx="m.cx" cy="380" r="4" fill="white" stroke="var(--line)" stroke-width="2"/>
+      </g>
+      <text x="661" y="345" class="hint" style="font-size:18px">按需选用</text>
     </g>
 
     <!-- ==================== TIER 2: COMPOSABLE CAPABILITY DOCK ==================== -->
@@ -141,39 +133,32 @@ const loopActivities = [
 
     <!-- ==================== TIER 3 (STEP 0): MINIMUM-NECESSARY PRINCIPLE ==================== -->
     <g v-if="step === 0">
-      <rect x="64" y="532" width="5" height="82" rx="2.5" fill="var(--blue)"/>
+      <rect x="64" y="532" width="5" height="96" rx="2.5" fill="var(--blue)"/>
       <text x="86" y="560" style="font-size:23px">
         <tspan class="heavy">最小必要组合：</tspan>短文档未必建 RAG，结构化查询未必用 LLM，固定工具调用未必选 Agent。
       </text>
-      <text x="86" y="602" class="hint" style="font-size:21px">
-        借阅助手示例：指南支持“在哪里申请续借”（规则说明），无权承诺“已替你续借成功”（需写权限与回执）。
-      </text>
-      <text x="64" y="674" class="heavy" style="font-size:24px">以业务权限及验收要求确定最小必要技术组合。</text>
+      <g class="hint" style="font-size:20px">
+        <text x="86" y="613">借阅助手示例：指南支持</text>
+        <DialogueAvatar speaker="user" x="312" y="588" :size="36"/>
+        <text x="348" y="613">“在哪里申请续借”（规则说明），<tspan class="heavy" fill="#B42318">无权承诺</tspan></text>
+        <DialogueAvatar speaker="assistant" x="756" y="588" :size="36"/>
+        <text x="792" y="613">“已替你续借成功”（需写权限与回执）。</text>
+      </g>
     </g>
 
     <!-- ==================== TIER 3 (STEP 1): ENGINEERING FEEDBACK CLOSED LOOP ==================== -->
     <g v-else>
-      <!-- Continuous outer return path: Outcomes (right) -> bottom feedback rail (right to left) -> Scope & Orchestration -->
-      <path d="M1198 314V518Q1198 532 1184 532H94Q80 532 80 518V318"
-            stroke="var(--blue)" stroke-width="3" fill="none" :marker-end="`url(#${tip}2)`"/>
-      <!-- Subtle leftward direction cue on return rail (clarifies right-to-left return without imposing serial order) -->
-      <path d="M1156 532H1136" stroke="var(--blue)" stroke-width="3" fill="none" :marker-end="`url(#${tip}2)`"/>
-      <!-- Secondary branch into Dify Orchestration (clear corridor at y=334, straight vertical arrow tail) -->
-      <path d="M80 344Q80 334 90 334H452Q460 334 460 326V321"
-            stroke="var(--blue)" stroke-width="2.5" fill="none" :marker-end="`url(#${tip}2)`"/>
-      <!-- Return corridor label -->
-      <rect x="112" y="320" width="184" height="27" rx="13.5" fill="var(--paper)"/>
-      <text x="204" y="340" text-anchor="middle" class="accent heavy" style="font-size:18.5px">反馈至设计与编排</text>
-
-      <!-- Three unnumbered feedback activities (no fixed serial order) -->
+      <!-- One return path branches back to scope and orchestration. The activities below are peers. -->
+      <FlowArrow :points="[[1198, 320], [1198, 532], [80, 532], [80, 321]]"
+                 color="var(--blue)" :head="14" :weight="3.5"/>
+      <FlowArrow :points="[[80, 346], [455, 346], [455, 325]]" color="var(--blue)" :head="12" :weight="3"/>
+      <circle cx="80" cy="346" r="4.5" fill="var(--blue)"/>
+      <text x="93" y="371" class="accent heavy" style="font-size:17px">修正方案</text>
       <g v-for="s in loopActivities" :key="s.badge">
-        <rect :x="s.cx - 94" y="514" width="188" height="36" rx="18" fill="var(--tint)" stroke="var(--blue)" stroke-width="1.8"/>
-        <text :x="s.cx" y="539" text-anchor="middle" class="accent heavy" style="font-size:20px">{{ s.badge }}</text>
-        <text :x="s.cx" y="584" text-anchor="middle" style="font-size:19.5px">{{ s.l1 }}</text>
-        <text :x="s.cx" y="613" text-anchor="middle" class="hint" style="font-size:19px">{{ s.l2 }}</text>
+        <text :x="s.cx" y="578" text-anchor="middle" class="accent heavy" style="font-size:22px">{{ s.badge }}</text>
+        <text :x="s.cx" y="617" text-anchor="middle" style="font-size:20px">{{ s.l1 }}</text>
+        <text :x="s.cx" y="650" text-anchor="middle" style="font-size:20px">{{ s.l2 }}</text>
       </g>
-
-      <text x="64" y="676" class="heavy" style="font-size:24px">先定交付承诺与验收证据（规则查原文、写入核回执），再组合最小必要的技术能力。</text>
     </g>
   </svg>
 </template>

@@ -48,7 +48,3 @@
 .lecture .line { stroke: var(--line); fill: none; stroke-width: 2.5; }
 .lecture .fine { stroke: var(--rule); fill: none; stroke-width: 1.5; }
 .lecture .emphasis { stroke: var(--blue); fill: none; stroke-width: 3.5; }
-.lecture .scope {
-  position: absolute; right: 64px; top: 97px;
-  font-size: 20px; line-height: 30px; color: var(--muted);
-}

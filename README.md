@@ -2,7 +2,13 @@
 
 Dify 技术沙龙的实施与复现记录。入门课使用虚构的校园图书馆借阅指南，演示知识库、Chatflow 与引用验收。仓库同时保留原航空制造场景的研究方案。
 
-**当前 40 页课件（4.7 动画播放与三件套交付 A01–A07 验收完成，待终审进入第五阶段）**　[最新构建源码（725541d）](https://github.com/xupengfeng/Dify_salong/tree/725541dfd388992a9b5adb9e9983ea6ee5a1497f/materials/slidev-v2) · [A01–A07 播放与交付验收报告](docs/slidev-v2-4.7-playback/README.md) · [下载 Slidev 候选离线包 ZIP](materials/Dify技术沙龙-P01-P40-4.7全稿精修候选播放包.zip) · [下载 124 页分步 PPTX](materials/Dify技术沙龙-P01-P40-PowerPoint分步演示版.pptx) · [下载 40 页完整 PPTX](materials/Dify技术沙龙-P01-P40-PowerPoint完整画面版.pptx) · [全稿页面排版专项验收与 248 态图册](docs/slidev-v2-4.7-layout/README.md) · [全稿排版评审与动画播放实施方案](docs/沙龙第四阶段4.7全稿排版评审与动画播放实施方案.md) · [绘图收尾评审与全稿排版播放实施方案](docs/沙龙第四阶段4.7技术绘图收尾评审与全稿排版播放实施方案.md) · [G5 修正与 G6 验收](docs/slidev-v2-4.7-g6/README.md) · [G4 修正与 G5 验收](docs/slidev-v2-4.7-g5/README.md) · [G3 修正与 G4 验收](docs/slidev-v2-4.7-g4/README.md) · [G2 修正与 G3 验收](docs/slidev-v2-4.7-g3/README.md) · [G2 精修与验收](docs/slidev-v2-4.7-g2/README.md) · [G1 重绘与验收](docs/slidev-v2-4.7-g1/README.md) · [文字专项渲染与验收](docs/slidev-v2-4.7-text-polish/README.md)
+## 最新课件《Dify 与大模型应用开发》实验场景版
+
+[124 页分步演示版 PPTX](materials/Dify技术沙龙-124页分步演示版-实验场景版.pptx?raw=true) · [40 页完整画面版 PPTX](materials/Dify技术沙龙-40页完整画面版-实验场景版.pptx?raw=true) · [Slidev 离线播放包 ZIP](materials/Dify技术沙龙-Slidev离线播放包-实验场景版.zip?raw=true) · [可编辑源稿与播放说明](materials/slidev-v2/README.md)
+
+本版共 40 页，含 84 次页内展开。投影用头像区分读者和助手，用提问场景与检索结果区分实验。运行编号保留在讲者备注和原始记录中。
+
+**4.7 历史候选版及验收资料**　[构建源码（725541d）](https://github.com/xupengfeng/Dify_salong/tree/725541dfd388992a9b5adb9e9983ea6ee5a1497f/materials/slidev-v2) · [A01–A07 播放与交付验收报告](docs/slidev-v2-4.7-playback/README.md) · [下载 Slidev 候选离线包 ZIP](materials/Dify技术沙龙-P01-P40-4.7全稿精修候选播放包.zip) · [下载 124 页分步 PPTX](materials/Dify技术沙龙-P01-P40-PowerPoint分步演示版.pptx) · [下载 40 页完整 PPTX](materials/Dify技术沙龙-P01-P40-PowerPoint完整画面版.pptx) · [全稿页面排版专项验收与 248 态图册](docs/slidev-v2-4.7-layout/README.md) · [全稿排版评审与动画播放实施方案](docs/沙龙第四阶段4.7全稿排版评审与动画播放实施方案.md) · [绘图收尾评审与全稿排版播放实施方案](docs/沙龙第四阶段4.7技术绘图收尾评审与全稿排版播放实施方案.md) · [G5 修正与 G6 验收](docs/slidev-v2-4.7-g6/README.md) · [G4 修正与 G5 验收](docs/slidev-v2-4.7-g5/README.md) · [G3 修正与 G4 验收](docs/slidev-v2-4.7-g4/README.md) · [G2 修正与 G3 验收](docs/slidev-v2-4.7-g3/README.md) · [G2 精修与验收](docs/slidev-v2-4.7-g2/README.md) · [G1 重绘与验收](docs/slidev-v2-4.7-g1/README.md) · [文字专项渲染与验收](docs/slidev-v2-4.7-text-polish/README.md)
 
 **知识内容修订版（25cb91b）**　[下载知识修订版播放包](materials/Dify技术沙龙-P01-P40知识内容修订版播放包.zip) · [124 态审阅图册](docs/slidev-v2-4.7-knowledge-review/README.md)。本包早于文字、技术绘图与页面排版专项，不是最新源稿的重新构建版。
 

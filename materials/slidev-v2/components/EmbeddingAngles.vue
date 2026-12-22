@@ -1,4 +1,6 @@
 <script setup>
+import DialogueAvatar from './DialogueAvatar.vue'
+import FlowArrow from './FlowArrow.vue'
 import { useSlideContext } from '@slidev/client'
 import { question, rules } from '../data/loanRules'
 
@@ -30,19 +32,17 @@ const candidates = [
     cosText: '0.6',
     labelX: 256,
     labelY: -334,
-    arcLabelX: 162,
-    arcLabelY: -166,
+    arcLabelX: 207,
+    arcLabelY: -198,
   },
 ].map(v => {
   const { x, y, radius: r } = v
   const length = Math.hypot(x, y) // 5 for both (4,3) and (3,4)
-  const angleDeg = -Math.atan2(y, x) * 180 / Math.PI
   const endX = x * unit
   const endY = -y * unit
   return {
     ...v,
     length,
-    angleDeg,
     endX,
     endY,
     arc: `M${r} 0 A${r} ${r} 0 0 0 ${(r * x / length).toFixed(2)} ${(-r * y / length).toFixed(2)}`,
@@ -62,19 +62,14 @@ const isVectorMuted = id => step.value === 2 && id === '甲'
 
 <template>
   <!-- T02 persistent scope qualifier across ALL 3 reading states -->
-  <p class="scope">二维教学示例 · 非实测向量</p>
   <svg class="lesson-figure" viewBox="0 0 1280 720" role="img" aria-label="等比例二维坐标系中查询向量 q 与候选向量甲、乙的夹角、余弦公式计算及业务条件核对">
     <title>Embedding 表示与余弦相似度</title>
     <desc v-if="step === 0">二维教学示例（非实测向量）：共用原点与等比例坐标轴，展示查询向量 q=(1,0) 与同等强调的候选向量甲(4,3)、乙(3,4)。</desc>
     <desc v-else-if="step === 1">展示余弦相似度公式与分量范数对应计算：甲为 4/5=0.8（约 36.87°），乙为 3/5=0.6（约 53.13°），甲方向更接近。</desc>
     <desc v-else>取消对甲的焦点强调并核对业务条件：甲为无人预约，乙为已被预约且满足本题前提，方向最相近不等同于业务适用。</desc>
 
-    <!-- ==================== SHARED PROBLEM BANNER ==================== -->
-    <g>
-      <rect x="64" y="155" width="90" height="28" rx="14" fill="var(--tint)" stroke="var(--blue)" stroke-width="1.3"/>
-      <text x="109" y="175" text-anchor="middle" class="accent heavy" style="font-size:16.5px">本课问题</text>
-      <text x="168" y="178" class="heavy" style="font-size:25px">{{ question }}</text>
-    </g>
+    <DialogueAvatar speaker="user" x="64" y="144"/>
+    <text x="116" y="174" class="heavy" style="font-size:25px">{{ question }}</text>
 
     <!-- ==================== LEFT PANEL: EQUAL-SCALE 2D VECTOR GEOMETRY ==================== -->
     <g transform="translate(130 568)">
@@ -86,8 +81,8 @@ const isVectorMuted = id => step.value === 2 && id === '甲'
       </g>
 
       <!-- Coordinate axes (exact equal scale; axes do NOT represent reservation/due attributes) -->
-      <path :d="`M0 ${-4 * unit - 30}V0H${4 * unit + 52}`" class="line"/>
-      <path :d="`M-6 ${-4 * unit - 24}L0 ${-4 * unit - 38}L6 ${-4 * unit - 24}Z M${4 * unit + 48} -6L${4 * unit + 62} 0L${4 * unit + 48} 6Z`" fill="var(--line)"/>
+      <FlowArrow :points="[[0, 0], [0, -4 * unit - 38]]" :head="14"/>
+      <FlowArrow :points="[[unit + 4, 0], [4 * unit + 62, 0]]" :head="14"/>
       <text x="-24" y="28" class="hint" style="font-size:19px">0</text>
       <text x="-30" :y="-4 * unit - 28" class="hint" style="font-size:19px">y</text>
       <text :x="4 * unit + 70" y="7" class="hint" style="font-size:19px">x</text>
@@ -106,13 +101,9 @@ const isVectorMuted = id => step.value === 2 && id === '甲'
          class="vec-group">
         <!-- Angle arc measured from q = (1, 0) -->
         <path :d="v.arc" fill="none" stroke="currentColor" :stroke-width="isVectorFocused(v.id) ? 3 : 2.2"/>
-        <!-- Vector shaft & tip landing strictly at (v.length * unit, 0) -->
-        <g :transform="`rotate(${v.angleDeg})`">
-          <path :d="`M0 0H${v.length * unit - 16}`" stroke="currentColor" :stroke-width="isVectorFocused(v.id) ? 5 : 4.2"/>
-          <path :transform="`translate(${v.length * unit} 0)`" d="M0 0L-19 -8.5V8.5Z" fill="currentColor"/>
-        </g>
-        <!-- Exact endpoint dot -->
-        <circle :cx="v.endX" :cy="v.endY" r="3.5" fill="currentColor"/>
+        <!-- The apex itself is the mathematical endpoint. -->
+        <FlowArrow :points="[[0, 0], [v.endX, v.endY]]" :head="19" color="currentColor"
+                   :weight="isVectorFocused(v.id) ? 5 : 4.2"/>
         <!-- Endpoint coordinate label -->
         <text :x="v.labelX" :y="v.labelY" class="heavy" style="font-size:22.5px">
           {{ v.id }} ({{ v.x }}, {{ v.y }})
@@ -127,14 +118,14 @@ const isVectorMuted = id => step.value === 2 && id === '甲'
       </g>
 
       <!-- Query vector q = (1, 0) — highlighted as reference direction -->
-      <path :d="`M0 0H${unit - 14}`" :stroke="step === 0 ? 'var(--blue)' : '#141923'" stroke-width="5"/>
-      <path :d="`M${unit} 0L${unit - 17} -8V8Z`" :fill="step === 0 ? 'var(--blue)' : '#141923'"/>
+      <FlowArrow :points="[[0, 0], [unit, 0]]" :head="17" :weight="5"
+                 :color="step === 0 ? 'var(--blue)' : 'var(--ink)'"/>
       <circle r="5" fill="var(--ink)"/>
       <text :x="unit - 10" y="-18" text-anchor="middle" :class="step === 0 ? 'accent heavy' : 'heavy'" style="font-size:23px">q</text>
 
       <!-- Bottom-left legend inside coordinate block -->
       <text x="0" y="68" style="font-size:20px" class="heavy">
-        查询 q = (1, 0)　<tspan class="hint" style="font-weight:400; font-size:18px">横纵等比例 · ‖甲‖ = ‖乙‖ = 5</tspan>
+        查询 q = (1, 0)　<tspan class="hint" style="font-weight:400; font-size:18px">横纵坐标等比例</tspan>
       </text>
     </g>
 
@@ -147,16 +138,8 @@ const isVectorMuted = id => step.value === 2 && id === '甲'
       <text x="662" y="364" class="source" style="font-size:17.5px">说明：二维坐标轴不对应“预约”或“到期”等具体属性。</text>
 
       <rect x="636" y="406" width="580" height="148" rx="12" fill="var(--tint)" stroke="var(--blue)" stroke-width="1.8"/>
-      <rect x="662" y="426" width="128" height="28" rx="14" fill="#FFFFFF" stroke="var(--blue)" stroke-width="1.3"/>
-      <text x="726" y="446" text-anchor="middle" class="accent heavy" style="font-size:16.5px">先做几何判断</text>
-      <text x="662" y="492" class="heavy" style="font-size:26px">甲 (4, 3) 与 乙 (3, 4) 中，</text>
-      <text x="662" y="530" class="accent heavy" style="font-size:26px">哪支向量与 q 的夹角更小？</text>
-
-      <!-- Equal neutral preview pills (VS01: strictly symmetric) -->
-      <rect x="636" y="576" width="278" height="46" rx="8" fill="#FFFFFF" stroke="#66758A" stroke-width="1.5"/>
-      <text x="775" y="606" text-anchor="middle" class="heavy" style="font-size:20.5px">候选甲：(4, 3)</text>
-      <rect x="938" y="576" width="278" height="46" rx="8" fill="#FFFFFF" stroke="#66758A" stroke-width="1.5"/>
-      <text x="1077" y="606" text-anchor="middle" class="heavy" style="font-size:20.5px">候选乙：(3, 4)</text>
+      <text x="662" y="464" class="heavy" style="font-size:26px">比较甲 (4, 3) 与乙 (3, 4)</text>
+      <text x="662" y="516" class="accent heavy" style="font-size:26px">哪支向量与 q 的夹角更小？</text>
     </g>
 
     <!-- ==================== RIGHT PANEL: STEPS 1–2 — FORMULA, CALCULATION & BUSINESS CHECK ==================== -->
@@ -174,8 +157,8 @@ const isVectorMuted = id => step.value === 2 && id === '甲'
       </g>
 
       <!-- Component & norm callout mapping -->
-      <text x="962" y="276" class="hint" style="font-size:17.5px">← 内积 = 1·x + 0·y = x</text>
-      <text x="962" y="322" class="hint" style="font-size:17.5px">← 模长乘积 = 1 × 5 = 5</text>
+      <text x="965" y="276" class="hint" style="font-size:18px">内积　　　 1·x + 0·y = x</text>
+      <text x="965" y="322" class="hint" style="font-size:18px">模长乘积　 1 × 5 = 5</text>
 
       <!-- Candidate Computation Cards: 甲 & 乙 -->
       <g v-for="(v, i) in candidates" :key="'calc-' + v.id" :transform="`translate(636 ${366 + i * 86})`">
@@ -196,47 +179,18 @@ const isVectorMuted = id => step.value === 2 && id === '甲'
           分量 ({{ v.x }}, {{ v.y }}) · 夹角 {{ v.angleText }} · 表一第 {{ rules[v.id].row }} 行
         </text>
 
-        <!-- Step 1: Direction comparison tag only (no business-answer spoiler) -->
-        <g v-if="step === 1">
-          <g v-if="v.id === '甲'">
-            <rect x="394" y="18" width="168" height="34" rx="17" fill="#FFFFFF" stroke="var(--blue)" stroke-width="1.4"/>
-            <text x="478" y="41" text-anchor="middle" class="accent heavy" style="font-size:17.5px">方向更接近 q</text>
-          </g>
-          <text v-else x="560" y="42" text-anchor="end" class="hint" style="font-size:17.5px">夹角较大</text>
-        </g>
-
-        <!-- Step 2: Explicit Business Condition Verification (甲 emphasis removed; 乙 highlighted) -->
-        <g v-else>
-          <g v-if="v.id === '乙'">
-            <rect x="366" y="16" width="196" height="40" rx="8" fill="#FFFFFF" stroke="var(--blue)" stroke-width="1.6"/>
-            <text x="464" y="42" text-anchor="middle" class="accent heavy" style="font-size:18.5px">✓ 已被预约（适用）</text>
-          </g>
-          <g v-else>
-            <rect x="366" y="16" width="196" height="40" rx="8" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.3"/>
-            <text x="464" y="42" text-anchor="middle" class="hint" style="font-size:17.5px">无人预约（不适用）</text>
-          </g>
-        </g>
+        <text x="556" y="42" text-anchor="end" style="font-size:19px"
+              :class="isVectorFocused(v.id) ? 'accent heavy' : 'hint'">
+          {{ step === 1 ? (v.id === '甲' ? '方向更接近 q' : '夹角较大') : (v.id === '甲' ? '无人预约（不适用）' : '已被预约（适用）') }}
+        </text>
       </g>
 
-      <!-- Bottom-right step takeaway box -->
-      <rect x="636" y="544" width="580" height="94" rx="10"
-            :fill="step === 2 ? 'var(--tint)' : '#F8FAFC'"
-            :stroke="step === 2 ? 'var(--blue)' : '#94A3B8'"
-            :stroke-width="step === 2 ? 1.8 : 1.5"/>
-      <g v-if="step === 1">
-        <text x="660" y="582" class="heavy" style="font-size:22px">追问 · 业务条件核对</text>
-        <text x="660" y="618" class="accent heavy" style="font-size:22.5px">读者图书“已被预约”，应适用甲还是乙？</text>
-      </g>
+      <text v-if="step === 1" x="636" y="603" class="accent heavy" style="font-size:24px">这本书已被预约，该选甲还是乙？</text>
       <g v-else>
-        <text x="660" y="582" class="heavy" style="font-size:22px">甲与 q 的余弦相似度更高（0.8 &gt; 0.6），</text>
-        <text x="660" y="618" class="accent heavy" style="font-size:22.5px">但乙才满足“已被预约”条件（方向近 ≠ 适用）。</text>
+        <text x="636" y="581" class="heavy" style="font-size:23px">甲与查询向量更相似。</text>
+        <text x="636" y="625" class="accent heavy" style="font-size:25px">乙才符合“已被预约”的条件。</text>
       </g>
     </g>
-
-    <!-- ==================== T02 PERSISTENT BOTTOM QUALIFIER ACROSS ALL 3 STATES ==================== -->
-    <text x="64" y="688" class="source" style="font-size:17.5px">
-      二维教学示例 · 非实测向量（非高维向量实际投影，坐标轴无业务属性；与 P28 实测分数严格隔离）。
-    </text>
   </svg>
 </template>
 

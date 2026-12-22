@@ -6,6 +6,7 @@
   line-height: 1.48;
 }
 .salon .lead { font-size: 28px; line-height: 1.45; font-weight: 600; }
+.salon .dialogue-lead { display: flex; align-items: center; gap: 10px; }
 .salon .summary { position: absolute; bottom: 0; left: 0; right: 0; font-size: 25px; font-weight: 650; line-height: 1.42; }
 .salon .focus, .salon em { color: var(--blue); font-style: normal; font-weight: 700; }
 .salon .sub { color: var(--muted); font-size: 21px; line-height: 1.48; }

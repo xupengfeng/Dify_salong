@@ -1,10 +1,9 @@
 <script setup>
-import { computed, useId } from 'vue'
+import FlowArrow from './FlowArrow.vue'
+import { computed } from 'vue'
 import { useSlideContext } from '@slidev/client'
 
 const { $clicks: step } = useSlideContext()
-const arrowId = 'p08-flow-' + useId()
-const blueArrowId = 'p08-blue-' + useId()
 
 const chars = ['无', '人', '预', '约']
 const charX = [450, 582, 714, 846]
@@ -34,55 +33,45 @@ const stages = [
 </script>
 
 <template>
-  <p v-if="step < 2" class="scope">公开编码器对照</p>
-  <p v-else class="scope">自回归生成机制 · 教学示意</p>
   <svg viewBox="0 0 1280 720" class="lesson-figure" role="img" aria-label="Token 编码边界对照与自回归概率生成连续机制图">
     <title>Token 编码与自回归生成机制</title>
     <desc v-if="step === 0">展示“无人预约”四个汉字作为待切分原始输入，引导估计不同编码器的 Token 切分数量。</desc>
     <desc v-else-if="step === 1">同一短语“无人预约”在对齐边界下对比 cl100k_base 的 4 个单元与 o200k_base 的 2 个单元。</desc>
     <desc v-else>展示已有前缀经词表 logits、正温度 Softmax 转为候选概率分布、解码选择并接回前缀重算下一步的连续自回归机制。</desc>
-    <defs>
-      <marker :id="arrowId" markerWidth="11" markerHeight="10" refX="10" refY="5" markerUnits="userSpaceOnUse" orient="auto">
-        <path d="M0 0.8L11 5L0 9.2Z" fill="#66758A"/>
-      </marker>
-      <marker :id="blueArrowId" markerWidth="11" markerHeight="10" refX="10" refY="5" markerUnits="userSpaceOnUse" orient="auto">
-        <path d="M0 0.8L11 5L0 9.2Z" fill="#0033FF"/>
-      </marker>
-    </defs>
 
     <!-- ==================== PHASE 1 (STEPS 0–1): TOKEN ENCODING COMPARISON ==================== -->
     <g v-if="step < 2">
       <text x="64" y="178" class="heavy" style="font-size:25px">
-        分词器将文本切分为 Token 单元，各单元映射至词表中的唯一编号。
+        分词器将文本切分为 Token，再按词表为每个 Token 编号。
       </text>
 
       <!-- Step 0: Neutral question framing (left-to-right causal flow: raw text -> tokens -> model) -->
       <g v-if="step === 0">
         <!-- Left: 4-character aligned raw phrase box -->
         <rect x="84" y="252" width="600" height="162" rx="12" fill="#F8FAFC" stroke="#CFD7E2" stroke-width="1.8"/>
-        <text x="384" y="286" text-anchor="middle" class="hint" style="font-size:20px">待切分短语（4 个汉字 · 同一原始输入）</text>
+        <text x="384" y="286" text-anchor="middle" class="hint" style="font-size:20px">待切分的四个汉字</text>
         <g v-for="(c, j) in chars" :key="c">
           <rect :x="126 + j * 134" y="304" width="114" height="84" rx="8" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1.5"/>
           <text :x="183 + j * 134" y="365" text-anchor="middle" class="heavy" style="font-size:52px">{{ c }}</text>
         </g>
 
         <!-- Arrow 1: Raw text -> Unknown token count -->
-        <path d="M692 332H764" class="line" stroke-dasharray="6 4" :marker-end="`url(#${arrowId})`"/>
+        <FlowArrow :points="[[694, 336], [762, 336]]" kind="outline" :head="13" :weight="2"/>
         <text x="728" y="317" text-anchor="middle" class="source" style="font-size:17.5px">切分编码</text>
 
         <rect x="772" y="294" width="176" height="76" rx="12" fill="#FFFFFF" stroke="#66758A" stroke-width="1.8" stroke-dasharray="6 5"/>
         <text x="860" y="341" text-anchor="middle" class="heavy hint" style="font-size:28px">? 个 Token</text>
 
         <!-- Arrow 2 -> Restrained reuse of G1 LLM concept asset on entry screen only -->
-        <path d="M956 332H1024" class="line" stroke-dasharray="6 4" :marker-end="`url(#${arrowId})`"/>
+        <FlowArrow :points="[[958, 336], [1022, 336]]" kind="outline" :head="13" :weight="2"/>
         <text x="990" y="317" text-anchor="middle" class="source" style="font-size:17.5px">送入模型</text>
         <image href="/art/p39-llm.png" x="1036" y="274" width="144" height="118" preserveAspectRatio="xMidYMid meet"/>
 
         <text x="640" y="486" text-anchor="middle" class="heavy" style="font-size:29px">
-          同一短语“无人预约”，会对应几个 Token 单元？
+          “无人预约”会切成几个 Token？
         </text>
         <text x="640" y="534" text-anchor="middle" class="hint" style="font-size:21px">
-          不同词表与编码器的切分粒度不同（可按词、子词或 UTF-8 字节单元切分）。
+          编码器可以按词、子词或 UTF-8 字节切分。
         </text>
       </g>
 
@@ -110,7 +99,6 @@ const stages = [
 
           <rect x="952" y="6" width="236" height="62" rx="8" fill="var(--tint)" stroke="var(--blue)" stroke-width="1.8"/>
           <text x="1070" y="47" text-anchor="middle" class="heavy accent" style="font-size:28px">4 个 Token</text>
-          <text x="1070" y="92" text-anchor="middle" class="accent" style="font-size:17.5px">本例切分为四个单元</text>
         </g>
 
         <!-- Row 2: o200k_base -> 2 tokens -->
@@ -128,29 +116,37 @@ const stages = [
 
           <rect x="952" y="6" width="236" height="62" rx="8" fill="#F8FAFC" stroke="#141923" stroke-width="1.8"/>
           <text x="1070" y="47" text-anchor="middle" class="heavy" style="font-size:28px">2 个 Token</text>
-          <text x="1070" y="92" text-anchor="middle" class="hint" style="font-size:17.5px">本例合并为两个单元</text>
         </g>
 
         <text x="64" y="596" class="heavy" style="font-size:25px">
-          字符数相同，不同编码器的切分粒度与 Token 数量仍存在差异。
+          同一段文字，换一种编码器，Token 数量就可能改变。
         </text>
       </g>
 
-      <text x="64" y="680" class="source" style="font-size:18.5px">
-        tiktoken 0.12.0 公开编码对照 · {{ step === 1 ? 'T1–T4 / T1–T2 为本例位置编号（非真实词表 ID）；' : '' }}仅统计短语本身，不代表课堂模型实际分词与计费。
-      </text>
     </g>
 
-    <!-- ==================== PHASE 2 (STEPS 2–4): CONTINUOUS AUTOREGRESSIVE MECHANISM ==================== -->
-    <g v-else>
+    <!-- Keep the encoding example in view while explaining the generation loop. -->
+    <g v-else transform="translate(0 38)">
+      <text x="64" y="132" style="font-size:24px" class="heavy">“无人预约”</text>
+      <text x="254" y="132" class="tok-codec">cl100k_base</text>
+      <g v-for="(c, j) in chars" :key="c">
+        <rect :x="430 + 38 * j" y="107" width="34" height="34" rx="4" fill="var(--tint)"/>
+        <text :x="447 + 38 * j" y="132" text-anchor="middle" class="accent heavy" style="font-size:22px">{{ c }}</text>
+      </g>
+      <text x="602" y="132" class="heavy" style="font-size:21px">4 个 Token</text>
+      <path d="M734 108V140" class="fine"/>
+      <text x="766" y="132" class="tok-codec">o200k_base</text>
+      <g v-for="(c, j) in ['无人', '预约']" :key="c">
+        <rect :x="924 + 76 * j" y="107" width="72" height="34" rx="4" fill="var(--tint)"/>
+        <text :x="960 + 76 * j" y="132" text-anchor="middle" class="accent heavy" style="font-size:22px">{{ c }}</text>
+      </g>
+      <text x="1096" y="132" class="heavy" style="font-size:21px">2 个 Token</text>
+
       <!-- 1. Five-stage pipeline + autoregressive prefix feedback arc -->
       <g>
         <g v-for="(st, i) in stages" :key="st.label">
-          <path v-if="i > 0"
-                :d="`M${stages[i - 1].x + stages[i - 1].w} 174H${st.x - 2}`"
-                :stroke="st.active(step) && stages[i - 1].active(step) ? 'var(--blue)' : '#66758A'"
-                :stroke-width="st.active(step) && stages[i - 1].active(step) ? 2.8 : 2.1"
-                fill="none" :marker-end="`url(#${st.active(step) && stages[i - 1].active(step) ? blueArrowId : arrowId})`"/>
+          <FlowArrow v-if="i > 0" :points="[[st.x - 36, 174], [st.x - 16, 174]]" kind="chevron"
+                     :head="13" :color="st.active(step) && stages[i - 1].active(step) ? 'var(--blue)' : 'var(--line)'"/>
           <rect :x="st.x" y="152" :width="st.w" height="44" rx="8"
                 :fill="st.active(step) ? 'var(--tint)' : '#FFFFFF'"
                 :stroke="st.active(step) ? 'var(--blue)' : '#66758A'"
@@ -160,23 +156,16 @@ const stages = [
         </g>
 
         <!-- Autoregressive loopback: 解码选择 -> 已有前缀 -->
-        <path d="M1125 196V214Q1125 224 1115 224H162Q152 224 152 214V199"
-              :stroke="step === 3 ? 'var(--blue)' : '#66758A'"
-              :stroke-width="step === 3 ? 2.8 : 1.8"
-              :stroke-dasharray="step === 3 ? 'none' : '6 4'"
-              fill="none" :marker-end="`url(#${step === 3 ? blueArrowId : arrowId})`"/>
-        <rect x="498" y="211" width="284" height="25" rx="12.5"
-              :fill="step === 3 ? 'var(--tint)' : '#FFFFFF'"
-              :stroke="step === 3 ? 'var(--blue)' : '#CFD7E2'" stroke-width="1.2"/>
-        <text x="640" y="229" text-anchor="middle" style="font-size:16.5px"
-              :class="step === 3 ? 'accent heavy' : 'hint'">接回前缀，重算下一步条件分布</text>
+        <FlowArrow :points="[[1125, 200], [1125, 228], [152, 228], [152, 202]]"
+                   :color="step === 3 ? 'var(--blue)' : 'var(--line)'"
+                   :weight="step === 3 ? 3 : 2" :dash="step === 3 ? null : '6 4'"/>
       </g>
 
       <!-- 2. Live Tokenized Prefix Strip (stable across steps 2–4) -->
       <g>
         <rect x="64" y="248" width="1152" height="82" rx="10" fill="#F8FAFC" stroke="#CFD7E2" stroke-width="1.6"/>
         <text x="84" y="274" class="hint heavy" style="font-size:18px">
-          已有前缀序列 x<tspan style="font-size:14px" dy="3">&lt;t</tspan><tspan dy="-3">（逐步接回更新）</tspan>
+          每选出一个 Token，就把它接回前缀，再计算下一步概率
         </text>
         <text x="84" y="314" class="heavy" style="font-size:31px">小周检查投影设备，截止时间</text>
 
@@ -184,7 +173,7 @@ const stages = [
         <g v-if="step === 2">
           <rect x="504" y="280" width="66" height="42" rx="7" fill="var(--tint)" stroke="var(--blue)" stroke-width="2" stroke-dasharray="5 4"/>
           <text x="537" y="311" text-anchor="middle" class="accent heavy" style="font-size:26px">?</text>
-          <text x="586" y="310" class="accent heavy" style="font-size:19.5px">← 第 1 步预测位（先计算分布，再解码选择）</text>
+          <text x="586" y="310" class="accent heavy" style="font-size:19.5px">第 1 步，预测第一个 Token</text>
         </g>
 
         <!-- Step 3: Token "未" appended into prefix, opening slot 2 -->
@@ -193,7 +182,7 @@ const stages = [
           <text x="530" y="312" text-anchor="middle" class="accent heavy" style="font-size:30px">未</text>
           <rect x="566" y="280" width="76" height="42" rx="7" fill="#FFFFFF" stroke="#66758A" stroke-width="1.8" stroke-dasharray="5 4"/>
           <text x="604" y="311" text-anchor="middle" class="hint heavy" style="font-size:26px">?</text>
-          <text x="658" y="310" class="accent heavy" style="font-size:19.5px">← 选出“未”接回前缀，重算第 2 步分布</text>
+          <text x="658" y="310" class="accent heavy" style="font-size:19.5px">选出“未”后，重新计算下一步概率</text>
         </g>
 
         <!-- Step 4: Token "明确" selected and appended -->
@@ -202,7 +191,7 @@ const stages = [
           <text x="530" y="312" text-anchor="middle" class="heavy" style="font-size:30px">未</text>
           <rect x="564" y="280" width="84" height="42" rx="7" fill="var(--tint)" stroke="var(--blue)" stroke-width="2.4"/>
           <text x="606" y="312" text-anchor="middle" class="accent heavy" style="font-size:30px">明确</text>
-          <text x="664" y="310" class="accent heavy" style="font-size:19.5px">← 继而选出“明确”并接回序列</text>
+          <text x="664" y="310" class="accent heavy" style="font-size:19.5px">第 2 步，选出“明确”</text>
         </g>
       </g>
 
@@ -212,33 +201,28 @@ const stages = [
         <text x="84" y="379" class="heavy" style="font-size:20.5px">
           {{ step === 2 ? '第 1 步选择前的候选分布' : step === 3 ? '第 2 步选择前的候选分布（重算）' : '第 2 步选择前的候选分布' }}
         </text>
-        <rect x="444" y="357" width="126" height="27" rx="13.5" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.2"/>
-        <text x="507" y="376" text-anchor="middle" class="hint" style="font-size:16.5px">仅示部分候选</text>
-
         <!-- Column headers -->
         <text x="84" y="416" class="hint" style="font-size:17px">候选 Token</text>
         <text x="208" y="416" text-anchor="middle" class="hint" style="font-size:17.5px">logits</text>
-        <text x="252" y="416" class="hint" style="font-size:17.5px">Softmax 分布（条长示意）</text>
+        <text x="252" y="416" class="hint" style="font-size:17.5px">Softmax 概率分布</text>
         <line x1="84" y1="426" x2="566" y2="426" stroke="#E2E8F0" stroke-width="1.4"/>
-        <line x1="238" y1="426" x2="238" y2="594" stroke="#CBD5E1" stroke-width="1.6"/>
+        <line x1="238" y1="426" x2="238" y2="618" stroke="#CBD5E1" stroke-width="1.6"/>
 
         <!-- Candidate rows (VS01: neutral uniform visual emphasis before selection in steps 2 & 3, while bar lengths still differ) -->
-        <g v-for="(c, i) in candidates" :key="c.word" :transform="`translate(0 ${460 + i * 48})`">
+        <g v-for="(c, i) in candidates" :key="c.word" :transform="`translate(0 ${466 + i * 50})`">
           <text x="84" y="7" style="font-size:24px"
                 :class="step === 4 && i === 0 ? 'accent heavy' : 'heavy'">{{ c.word }}</text>
           <text x="208" y="6" text-anchor="middle" class="tok-math-sm"
                 :class="{ accent: step === 4 && i === 0 }">{{ c.logit }}</text>
           <rect x="252" y="-12" :width="c.width" height="22" rx="4"
                 :fill="step === 4 && i === 0 ? 'var(--blue)' : '#66758A'"/>
-          <text v-if="step === 4 && i === 0" :x="252 + c.width + 12" y="6" class="accent heavy" style="font-size:18.5px">← 选出</text>
         </g>
 
         <!-- R08 ellipsis row reminding audience of full vocabulary -->
-        <text x="84" y="592" class="hint" style="font-size:20px">…</text>
-        <text x="208" y="592" text-anchor="middle" class="hint" style="font-size:19px">…</text>
-        <text x="252" y="592" class="source" style="font-size:18px">词表其余候选（完整词表归一化）</text>
+        <text x="84" y="612" class="hint" style="font-size:20px">…</text>
+        <text x="208" y="612" text-anchor="middle" class="hint" style="font-size:19px">…</text>
+        <text x="252" y="612" class="source" style="font-size:18px">其余候选也参与计算</text>
 
-        <text x="84" y="627" class="source" style="font-size:18px">条长为教学示意，非 DeepSeek 实测概率。</text>
       </g>
 
       <!-- 3B. Right Scientific Panel: D03 Callout-Annotated Formulas & Probability vs. Factuality -->
@@ -251,11 +235,13 @@ const stages = [
 
           <rect x="630" y="398" width="562" height="162" rx="8" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1.4"/>
           <!-- Callout annotations (D03 p.22 style, pointed dead-center on z_i, tau, p_i) -->
-          <text x="872" y="424" text-anchor="middle" class="hint" style="font-size:17.5px">词表原始打分</text>
-          <path d="M872 429V445" stroke="#66758A" stroke-width="1.6" fill="none" :marker-end="`url(#${arrowId})`"/>
+          <text x="864" y="424" text-anchor="middle" class="hint" style="font-size:17.5px">词表原始打分</text>
+          <path d="M864 431V440" stroke="var(--line)" stroke-width="1.8"/>
+          <circle cx="864" cy="440" r="3.2" fill="var(--line)"/>
 
-          <text x="1092" y="424" text-anchor="middle" class="accent heavy" style="font-size:17.5px">正温度参数</text>
-          <path d="M1078 430L1052 465" stroke="#0033FF" stroke-width="1.6" fill="none" :marker-end="`url(#${blueArrowId})`"/>
+          <text x="1046" y="424" text-anchor="middle" class="accent heavy" style="font-size:17.5px">正温度参数</text>
+          <path d="M1046 431V459" stroke="var(--blue)" stroke-width="1.8"/>
+          <circle cx="1046" cy="459" r="3.2" fill="var(--blue)"/>
 
           <g class="tok-math">
             <text x="656" y="492" style="font-size:31px">p<tspan style="font-size:20px" dy="6">i</tspan><tspan dy="-6"> =</tspan></text>
@@ -265,11 +251,12 @@ const stages = [
             <text x="1006" y="492" style="font-size:27px">,　τ &gt; 0</text>
           </g>
 
-          <text x="688" y="548" text-anchor="middle" class="accent heavy" style="font-size:17.5px">候选概率</text>
-          <path d="M674 528V505" stroke="#0033FF" stroke-width="1.6" fill="none" :marker-end="`url(#${blueArrowId})`"/>
+          <text x="677" y="548" text-anchor="middle" class="accent heavy" style="font-size:17.5px">候选概率</text>
+          <path d="M669 525V507" stroke="var(--blue)" stroke-width="1.8"/>
+          <circle cx="669" cy="507" r="3.2" fill="var(--blue)"/>
 
-          <text x="630" y="592" style="font-size:20.5px">z 为给定前缀的原始打分；温度 τ 调节分布陡峭程度，</text>
-          <text x="630" y="624" style="font-size:20.5px">与采样、截断等解码策略共同决定实际选出的 Token。</text>
+          <text x="630" y="592" style="font-size:20.5px">温度 τ 调节分布的陡峭程度。解码时，采样和截断</text>
+          <text x="630" y="624" style="font-size:20.5px">等策略也会影响最后选出的 Token。</text>
         </g>
 
         <!-- Step 3: Annotated Autoregressive Chain Rule -->
@@ -278,7 +265,8 @@ const stages = [
 
           <rect x="630" y="398" width="562" height="150" rx="8" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1.4"/>
           <text x="928" y="424" text-anchor="middle" class="accent heavy" style="font-size:17.5px">第 t 步待选 Token</text>
-          <path d="M928 430V455" stroke="#0033FF" stroke-width="1.6" fill="none" :marker-end="`url(#${blueArrowId})`"/>
+          <path d="M928 431V451" stroke="var(--blue)" stroke-width="1.8"/>
+          <circle cx="928" cy="451" r="3.2" fill="var(--blue)"/>
 
           <g class="tok-math">
             <text x="676" y="487" style="font-size:31px">P(x<tspan style="font-size:20px" dy="6">1:T</tspan><tspan dy="-6">) =</tspan></text>
@@ -288,8 +276,9 @@ const stages = [
             <text x="886" y="487" style="font-size:31px">P(x<tspan style="font-size:20px" dy="6">t</tspan><tspan dy="-6"> | x</tspan><tspan style="font-size:20px" dy="6">&lt;t</tspan><tspan dy="-6">)</tspan></text>
           </g>
 
-          <text x="1038" y="537" text-anchor="middle" class="hint" style="font-size:17.5px">已更新的前缀序列</text>
-          <path d="M1018 518L984 498" stroke="#66758A" stroke-width="1.6" fill="none" :marker-end="`url(#${arrowId})`"/>
+          <text x="987" y="537" text-anchor="middle" class="hint" style="font-size:17.5px">已更新的前缀序列</text>
+          <path d="M978 514V502" stroke="var(--line)" stroke-width="1.8"/>
+          <circle cx="978" cy="502" r="3.2" fill="var(--line)"/>
 
           <rect x="630" y="560" width="562" height="36" rx="6" fill="var(--tint)"/>
           <text x="646" y="585" class="accent heavy" style="font-size:20.5px">下一步重算条件分布：P(xₜ | …截止时间未)</text>
@@ -298,25 +287,18 @@ const stages = [
 
         <!-- Step 4: Probability vs Factuality Engineering Boundary -->
         <g v-else>
-          <text x="630" y="382" class="heavy" style="font-size:23.5px">继而选出“明确”——核对概率与事实边界</text>
-
-          <rect x="630" y="402" width="562" height="68" rx="8" fill="var(--tint)" stroke="var(--blue)" stroke-width="1.8"/>
-          <text x="650" y="431" class="accent heavy" style="font-size:21px">续写“未明确”</text>
-          <text x="650" y="458" style="font-size:19.5px">与会议原文“时间还没定”保持一致。</text>
-
-          <rect x="630" y="484" width="562" height="68" rx="8" fill="#F8FAFC" stroke="#94A3B8" stroke-width="1.5" stroke-dasharray="5 4"/>
-          <text x="650" y="512" class="heavy" style="font-size:20px">若从原始前缀“截止时间”另一路续写“周五前”</text>
-          <text x="650" y="540" class="hint" style="font-size:18.5px">非追加“未”后同一步候选；连贯但归属小林，须核原文。</text>
-
-          <rect x="630" y="570" width="5" height="54" rx="2.5" fill="var(--blue)"/>
-          <text x="650" y="594" class="accent heavy" style="font-size:22.5px">语言生成概率与事实正确率分属不同维度。</text>
-          <text x="650" y="622" class="hint" style="font-size:19px">高概率不保证事实正确，须由任务指令与原文证据约束。</text>
+          <text x="630" y="382" class="heavy" style="font-size:23.5px">生成概率再高，也要核对原文</text>
+          <text x="630" y="430" class="hint">会议记录</text>
+          <text x="770" y="430" style="font-size:22px">小周检查投影设备，时间还没定。</text>
+          <path d="M630 453H1192" class="fine"/>
+          <text x="630" y="497" class="accent heavy" style="font-size:25px">未明确</text>
+          <text x="770" y="497" style="font-size:22px">原文没给出日期，这样填写符合原意。</text>
+          <path d="M630 522H1192" class="fine"/>
+          <text x="630" y="567" class="heavy" style="font-size:25px">周五前</text>
+          <text x="770" y="567" style="font-size:22px">从“截止时间”开始也可以这样续写，</text>
+          <text x="770" y="606" style="font-size:22px">但周五前要完成任务的是小林。</text>
         </g>
       </g>
-
-      <text x="64" y="680" class="source" style="font-size:19px">
-        示例续写按 o200k_base 切分；示意分布独立于课堂 DeepSeek 实测概率与计费。
-      </text>
     </g>
   </svg>
 </template>

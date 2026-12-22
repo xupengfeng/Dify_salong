@@ -1,255 +1,130 @@
 <script setup>
-import { computed, useId } from 'vue'
+import DialogueAvatar from './DialogueAvatar.vue'
+import DialogueShot from './DialogueShot.vue'
+import FlowArrow from './FlowArrow.vue'
+import { computed } from 'vue'
 import { useSlideContext } from '@slidev/client'
 
 const { $clicks: step } = useSlideContext()
-const tipLine = 'p32-tip-line-' + useId()
-const tipBlue = 'p32-tip-blue-' + useId()
-const tipRed = 'p32-tip-red-' + useId()
 
 const cases = [
-  {
-    id: 'V11',
-    session: 'S09',
-    lib: 'B 库 · 库内阈值关',
-    rewrite: '普通图书还没到期且没人预约时，在哪里续借？',
-    ret: '非空 3 段（#3/#4/#5）',
-    branch: 'ELSE · 7 步',
-    isIf: false,
-    title: 'V11：程序判非空放行 → 回答 LLM 核对条件按甲作答',
-    detail: 'result 非空进入 ELSE；回答模型核对普通图书、未到期、无人预约三项条件，依据表一第 2 行给出申请入口。',
-  },
-  {
-    id: 'V12',
-    session: 'S10',
-    lib: '原缺项库 · 库内 0.99',
-    rewrite: '普通图书还没到期且无人预约时，在哪里续借？',
-    ret: '检索成功 · 空数组 []',
-    branch: 'IF · 6 步',
-    isIf: true,
-    title: 'V12：确定性程序判空 → 直接回复 4（仅跳过回答 LLM）',
-    detail: '原缺项库库内阈值 0.99 成功返回 []；IF 分支走固定回复 4 仅跳过下游回答 LLM（前置分类与改写仍已执行）。',
-  },
-  {
-    id: 'V13',
-    session: 'S11',
-    lib: '新缺项库 · 库内阈值关',
-    rewrite: '普通图书尚未到期且无人预约时，在哪里续借？',
-    ret: '非空 2 段（#2 逾期/#1 标题）',
-    branch: 'ELSE · 7 步',
-    isIf: false,
-    title: 'V13：非空但缺适用依据 → 回答 LLM 语义拒绝套用',
-    detail: '新缺项库关阈值返回逾期(#2, 0.61297)与标题(#1, 0.38615)；程序放行至 ELSE，模型识别“未到期”矛盾而拒答。',
-  },
+  { result: '3 段，含适用条款', route: 'ELSE', steps: 7, answer: '按表一第 2 行指引申请' },
+  { result: '空数组 []', route: 'IF', steps: 6, answer: '直接回复，跳过回答模型' },
+  { result: '2 段，逾期条款与标题', route: 'ELSE', steps: 7, answer: '条件不符，拒绝套用' },
 ]
-
-const current = computed(() => cases[step.value])
+const branch = computed(() => cases[step.value].route)
 </script>
 
 <template>
-  <p class="scope">实验四 · 十节点 Chatflow（V11–V13）</p>
-  <svg class="lesson-figure" viewBox="0 0 1280 720" role="img" aria-label="V11、V12、V13 三类检索结果的 IF/ELSE 条件分支路径图、三条真实改写句与实机双证对照图">
+  <svg class="lesson-figure" viewBox="0 0 1280 720" role="img" aria-label="程序判空与模型核对条款的分工，检索失败单独处理">
     <title>条件判空分支与条款适用性判定</title>
-    <desc v-if="step === 0">首态聚焦 V11（B 库阈值关）：result 非空走 ELSE（7 步）调用回答 LLM 按表一第 2 行作答，右侧配 p32-base.jpg 原图。</desc>
-    <desc v-else-if="step === 1">第二态聚焦 V12（原缺项库库内阈值 0.99）：检索成功返回空数组 [] 触发 IF 确定性判空走直接回复 4（6 步，仅跳过下游回答 LLM），右侧配 p32-empty.jpg 与 p32-empty-run.jpg 双证原图。</desc>
-    <desc v-else>第三态聚焦 V13（新缺项库阈值关）：返回逾期条款（0.61297）与标题（0.38615）非空放行至 ELSE（7 步），由回答模型语义拒套用，右侧配 p32-limit-only/title/run.jpg；明确调用失败不自动进入判空路径，并落实 T05 差异边界。</desc>
-    <defs>
-      <marker :id="tipLine" markerWidth="10" markerHeight="9" refX="9" refY="4.5" markerUnits="userSpaceOnUse" orient="auto">
-        <path d="M0 0.8L9.5 4.5L0 8.2Z" fill="#94A3B8"/>
-      </marker>
-      <marker :id="tipBlue" markerWidth="10" markerHeight="9" refX="9" refY="4.5" markerUnits="userSpaceOnUse" orient="auto">
-        <path d="M0 0.8L9.5 4.5L0 8.2Z" fill="#0033FF"/>
-      </marker>
-      <marker :id="tipRed" markerWidth="10" markerHeight="9" refX="9" refY="4.5" markerUnits="userSpaceOnUse" orient="auto">
-        <path d="M0 0.8L9.5 4.5L0 8.2Z" fill="#B42318"/>
-      </marker>
-    </defs>
+    <desc>检索返回{{ cases[step].result }}，{{ cases[step].answer }}。</desc>
 
-    <!-- ==================== FIXED TOP PREMISE BANNER ==================== -->
+    <DialogueAvatar speaker="user" x="64" y="145"/>
+    <text x="116" y="175" class="heavy" style="font-size:26px">普通图书还没到期，也没人预约，我在哪里续借？</text>
+    <line x1="64" y1="197" x2="1216" y2="197" class="fine"/>
+
+    <!-- Each branch runs directly into its destination. Keep all labels inside the nodes. -->
     <g>
-      <rect x="64" y="140" width="1152" height="42" rx="8" fill="var(--tint)" stroke="var(--blue)" stroke-width="1.3"/>
-      <rect x="76" y="148" width="98" height="26" rx="13" fill="#FFFFFF" stroke="var(--blue)" stroke-width="1.2"/>
-      <text x="125" y="167" text-anchor="middle" class="accent heavy" style="font-size:15.5px">同一原问</text>
-      <text x="186" y="168" class="heavy" style="font-size:19.5px">
-        普通图书还没到期，也没人预约，我在哪里续借？
-      </text>
-      <text x="1202" y="167" text-anchor="end" class="accent heavy" style="font-size:15.5px">
-        三次节点阈值均关 · 三次检索均成功
-      </text>
-    </g>
+      <rect x="64" y="254" width="108" height="62" rx="7" fill="#F8FAFC" stroke="#66758A" stroke-width="1.6"/>
+      <text x="118" y="292" text-anchor="middle" class="heavy" style="font-size:21px">知识检索</text>
+      <FlowArrow :points="[[178, 285], [200, 285]]" :head="11" :weight="3" color="var(--blue)"/>
+      <path d="M320 211L434 285L320 359L206 285Z" stroke-linejoin="round"
+            fill="var(--tint)" stroke="var(--blue)" stroke-width="2"/>
+      <text x="320" y="279" text-anchor="middle" class="heavy" style="font-size:21px">结果为空吗？</text>
+      <text x="320" y="303" text-anchor="middle" class="p32-mono">result is empty</text>
 
-    <!-- ==================== LEFT ZONE: IF/ELSE BRANCH DIAGRAM + 3-RUN TABLE + T05 BOUNDARY ==================== -->
-    <g>
-      <!-- Upper Left: Exact Conditional Branch Diagram (distinguishing IF, ELSE, and Error-not-in-gate) -->
-      <rect x="64" y="190" width="698" height="198" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
-      <text x="78" y="216" class="heavy" style="font-size:17px">
-        十节点判空逻辑（确定性判空 vs 语义核对 vs 运行失败隔离）
-      </text>
-      <line x1="78" y1="226" x2="748" y2="226" stroke="#E2E8F0" stroke-width="1.2"/>
-
-      <!-- Knowledge Retrieval node -->
-      <rect x="76" y="250" width="108" height="62" rx="8" fill="#F8FAFC" stroke="#11673E" stroke-width="1.5"/>
-      <text x="130" y="277" text-anchor="middle" class="heavy" style="font-size:16.5px">知识检索</text>
-      <text x="130" y="300" text-anchor="middle" style="font-size:14.5px; fill:#11673E" class="heavy">✓ 三次成功</text>
-
-      <!-- Separate isolated error branch downward (NOT entering IF/ELSE) -->
-      <path d="M130 312V352H178" stroke="#B42318" stroke-width="1.5" stroke-dasharray="4 3" fill="none" :marker-end="`url(#${tipRed})`"/>
-      <rect x="182" y="334" width="568" height="46" rx="7" fill="#FEF2F2" stroke="#FCA5A5" stroke-width="1.2" stroke-dasharray="5 4"/>
-      <text x="194" y="354" style="font-size:15px; fill:#B42318" class="heavy">
-        × 接口调用失败（报错 / 401）不自动进入判空 IF 分支
-      </text>
-      <text x="194" y="374" class="source" style="font-size:14.5px">
-        判空仅对成功返回的 result 数组；失败走节点失败策略（详见 P34）。
-      </text>
-
-      <!-- Success arrow to IF/ELSE Gate -->
-      <path d="M184 281H214" class="emphasis" :marker-end="`url(#${tipBlue})`"/>
-
-      <!-- IF/ELSE Gate -->
-      <rect x="218" y="246" width="146" height="70" rx="8" fill="var(--tint)" stroke="var(--blue)" stroke-width="1.8"/>
-      <text x="291" y="270" text-anchor="middle" class="accent heavy" style="font-size:16.5px">条件分支</text>
-      <text x="291" y="291" text-anchor="middle" class="heavy p32-mono">result is empty?</text>
-      <text x="291" y="309" text-anchor="middle" class="source" style="font-size:14px">确定性程序判定</text>
-
-      <!-- IF Branch (Top, active on V12 step === 1) -->
-      <path d="M364 266H408V254H466"
-            :class="current.isIf ? 'emphasis' : 'fine'"
-            :stroke-dasharray="current.isIf ? 'none' : '5 4'"
-            :marker-end="`url(#${current.isIf ? tipBlue : tipLine})`"/>
-      <rect x="376" y="236" width="84" height="23" rx="11.5" fill="#FFFFFF" :stroke="current.isIf ? '#0033FF' : '#CBD5E1'" stroke-width="1.1"/>
-      <text x="418" y="253" text-anchor="middle" :class="current.isIf ? 'accent heavy' : 'source'" style="font-size:14.5px">IF: []</text>
-
-      <rect x="470" y="234" width="280" height="40" rx="7"
-            :fill="current.isIf ? 'var(--tint)' : '#F8FAFC'"
-            :stroke="current.isIf ? 'var(--blue)' : '#CBD5E1'"
-            :stroke-width="current.isIf ? 1.8 : 1.2"/>
-      <text x="480" y="260" :class="current.isIf ? 'accent heavy' : 'hint'" style="font-size:15.5px">
-        直接回复 4（6 步 · 仅跳回答 LLM）
-      </text>
-
-      <!-- ELSE Branch (Bottom, active on V11 step === 0 & V13 step === 2) -->
-      <path d="M364 298H408V306H466"
-            :class="!current.isIf ? 'emphasis' : 'fine'"
-            :stroke-dasharray="!current.isIf ? 'none' : '5 4'"
-            :marker-end="`url(#${!current.isIf ? tipBlue : tipLine})`"/>
-      <rect x="374" y="294" width="88" height="23" rx="11.5" fill="#FFFFFF" :stroke="!current.isIf ? '#0033FF' : '#CBD5E1'" stroke-width="1.1"/>
-      <text x="418" y="311" text-anchor="middle" :class="!current.isIf ? 'accent heavy' : 'source'" style="font-size:14px">ELSE:非空</text>
-
-      <rect x="470" y="284" width="280" height="40" rx="7"
-            :fill="!current.isIf ? 'var(--tint)' : '#F8FAFC'"
-            :stroke="!current.isIf ? 'var(--blue)' : '#CBD5E1'"
-            :stroke-width="!current.isIf ? 1.8 : 1.2"/>
-      <text x="480" y="310" :class="!current.isIf ? 'accent heavy' : 'hint'" style="font-size:15.5px">
-        回答 LLM 核对适用 → 回复（7 步）
-      </text>
-
-      <!-- Lower Left: 3-Run Comparison Matrix WITH actual runs.json rewrite wording (T05) -->
-      <rect x="64" y="396" width="698" height="230" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
-
-      <!-- Table Header -->
-      <rect x="74" y="404" width="678" height="30" rx="5" fill="#F1F5F9"/>
-      <text x="84" y="424" class="hint heavy" style="font-size:15px">运行</text>
-      <text x="130" y="424" class="hint heavy" style="font-size:15px">库实例与库内阈值</text>
-      <text x="304" y="424" class="hint heavy" style="font-size:15px">实测改写送检句（runs.json）</text>
-      <text x="702" y="424" text-anchor="middle" class="hint heavy" style="font-size:15px">路径</text>
-
-      <!-- 3 Run Rows -->
-      <g v-for="(c, i) in cases" :key="c.id" :transform="`translate(74 ${439 + i * 44})`">
-        <rect x="0" y="0" width="678" height="39" rx="6"
-              :fill="step === i ? 'var(--tint)' : '#FFFFFF'"
-              :stroke="step === i ? 'var(--blue)' : '#E2E8F0'"
-              :stroke-width="step === i ? 1.6 : 1.1"/>
-        <text x="8" y="26" class="heavy" :class="{ accent: step === i }" style="font-size:16px">{{ c.id }}</text>
-        <text x="54" y="26" :class="step === i ? 'heavy' : 'hint'" style="font-size:15px">{{ c.lib }}</text>
-        <text x="230" y="26" :class="step === i ? 'accent heavy' : 'hint'" style="font-size:14.5px">{{ c.rewrite }}</text>
-        <rect x="580" y="6" width="92" height="27" rx="13.5"
-              :fill="step === i ? '#FFFFFF' : '#F8FAFC'"
-              :stroke="step === i ? 'var(--blue)' : '#CBD5E1'" stroke-width="1.2"/>
-        <text x="626" y="25" text-anchor="middle" :class="step === i ? 'accent heavy' : 'hint heavy'" style="font-size:14.5px">
-          {{ c.branch }}
+      <g v-for="(route, i) in ['IF', 'ELSE']" :key="route" :transform="'translate(0 ' + (254 + 62 * i) + ')'">
+        <FlowArrow :points="[[396, 0], [460, 0]]" :color="branch === route ? 'var(--blue)' : '#94A3B8'"
+                   :weight="branch === route ? 4 : 2" :head="branch === route ? 14 : 11"/>
+        <rect x="467" y="-25" width="291" height="50" rx="7"
+              :fill="branch === route ? 'var(--tint)' : '#FFFFFF'"
+              :stroke="branch === route ? 'var(--blue)' : '#CBD5E1'" stroke-width="1.6"/>
+        <text x="483" y="7" style="font-size:19px" :class="branch === route ? 'accent heavy' : 'hint'">
+          {{ i === 0 ? 'IF　空数组，直接回复' : 'ELSE　非空，模型核对条款' }}
         </text>
       </g>
-
-      <!-- T05 Explicit Scientific Boundary Box -->
-      <rect x="74" y="572" width="678" height="46" rx="7" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.2" stroke-dasharray="5 4"/>
-      <text x="86" y="592" class="heavy" style="font-size:14.5px">
-        对照边界（T05）：原问相同、节点阈值均关；库实例、库内阈值与改写措辞均存在差异，
-      </text>
-      <text x="86" y="612" class="source" style="font-size:14.5px">
-        本组仅验程序判空与模型核对分工，不量化阈值独立效应；缺项库宜课前备妥。
-      </text>
+      <FlowArrow :points="[[118, 322], [118, 383], [221, 383]]" color="#B42318" :weight="2.4" dash="6 4"/>
+      <text x="236" y="390" style="font-size:19px;fill:#B42318" class="heavy">调用失败</text>
+      <text x="332" y="390" style="font-size:19px">按节点失败策略处理，不进入判空分支。</text>
     </g>
 
-    <!-- ==================== RIGHT ZONE: ENLARGED PER-CASE NATIVE SCREENSHOTS ==================== -->
     <g>
-      <rect x="776" y="190" width="440" height="436" rx="11" fill="#FFFFFF" stroke="var(--blue)" stroke-width="1.6"/>
+      <text x="64" y="458" class="heavy" style="font-size:23px">同一问题的三种检索结果</text>
+      <text x="758" y="457" text-anchor="end" class="hint" style="font-size:17px">知识库和改写句不同，无法单独判断阈值的影响</text>
+      <path d="M64 478H758" stroke="#66758A" stroke-width="1.6"/>
+      <g class="hint" style="font-size:19px">
+        <text x="76" y="509">检索结果</text>
+        <text x="338" y="509">执行分支</text><text x="488" y="509">处理方式</text>
+      </g>
+      <g v-for="(c, i) in cases" :key="c.result" :transform="'translate(0 ' + (522 + 50 * i) + ')'">
+        <rect v-if="i === step" x="64" width="694" height="50" fill="var(--tint)"/>
+        <path d="M64 0H758" class="fine"/>
+        <g style="font-size:20px" :class="{ 'p32-active': i === step }">
+          <text x="76" y="32" class="heavy">{{ c.result }}</text>
+          <text x="338" y="32">{{ c.route }}，{{ c.steps }} 步</text>
+          <text x="488" y="32">{{ c.answer }}</text>
+        </g>
+      </g>
+      <path d="M64 672H758" class="fine"/>
+    </g>
 
-      <!-- Step 0 (V11): p32-base.jpg -->
+    <line x1="770" y1="223" x2="770" y2="672" class="fine"/>
+    <g transform="translate(0 30)">
       <g v-if="step === 0">
-        <text x="794" y="216" class="accent heavy" style="font-size:17.5px">V11 · B 库正常非空（ELSE · 7 步）</text>
+        <text x="794" y="211" class="accent heavy" style="font-size:22px">找到适用条款，按原文作答</text>
         <!-- Crop 358×327 -> 394×360, scale 1.10x -->
-        <rect x="798" y="226" width="396" height="362" rx="7" fill="#181B20" stroke="#94A3B8" stroke-width="1"/>
-        <svg x="799" y="227" width="394" height="360" viewBox="0 277 358 327" overflow="hidden">
-          <image href="/practicum/p32-base.jpg" width="358" height="604"/>
-        </svg>
-        <text x="996" y="612" text-anchor="middle" class="hint" style="font-size:15.5px">
-          返回 #3/#4/#5 非空 → 按表一第 2 行给出入口
-        </text>
+        <rect x="820" y="226" width="396" height="362" rx="7" fill="#181B20" stroke="#94A3B8" stroke-width="1"/>
+        <DialogueShot file="p32-base.jpg" x="821" y="227" :width="394" :crop="[0, 277, 358, 327]"
+                      :assistant-y="420" alt="找到适用条款时的工作流步骤及回答"/>
+        <text x="958" y="616" text-anchor="end" class="hint" style="font-size:18px">返回 #3/#4/#5 非空</text>
+        <FlowArrow :points="[[970, 609], [999, 609]]" :head="10" kind="block"/>
+        <text x="1011" y="616" class="hint" style="font-size:18px">按表一第 2 行给出入口</text>
       </g>
 
-      <!-- Step 1 (V12): ENLARGED p32-empty.jpg (result: []) + p32-empty-run.jpg (6-step IF path) -->
       <g v-else-if="step === 1">
-        <text x="794" y="213" class="accent heavy" style="font-size:16.5px">V12 证据 ①：检索成功返回空数组 []</text>
+        <text x="794" y="211" class="accent heavy" style="font-size:22px">检索成功，返回空数组</text>
         <!-- Tighter crop on 输出 { "result": [] } (308×92 -> 386×115, scale 1.25x, +40% larger!) -->
         <rect x="802" y="221" width="388" height="117" rx="6" fill="#181B20" stroke="var(--blue)" stroke-width="1.2"/>
         <svg x="803" y="222" width="386" height="115" viewBox="14 6 308 92" overflow="hidden">
           <image href="/practicum/p32-empty.jpg" width="336" height="346"/>
         </svg>
 
-        <text x="794" y="359" class="accent heavy" style="font-size:16.5px">V12 证据 ②：6 步直达直接回复 4</text>
-        <!-- Tighter crop on 6-step list + reply (332×316 -> 266×253, scale 0.80x) -->
-        <rect x="862" y="366" width="268" height="255" rx="6" fill="#181B20" stroke="#94A3B8" stroke-width="1"/>
-        <svg x="863" y="367" width="266" height="253" viewBox="12 98 332 316" overflow="hidden">
-          <image href="/practicum/p32-empty-run.jpg" width="356" height="419"/>
-        </svg>
+        <text x="794" y="366" class="accent heavy" style="font-size:16.5px">第 6 步执行「直接回复 4」</text>
+        <!-- Two crops of the same run keep all six nodes and enlarge the actual reply. -->
+        <LabShot file="p32-empty-run.jpg" x="858" y="380" :width="276" :crop="[20, 134, 316, 220]"
+                 alt="空数组分支共执行六个节点，最后一步为直接回复 4"/>
+        <DialogueShot file="p32-empty-run.jpg" x="822" y="584" :width="376" :crop="[12, 367, 332, 48]"
+                      :assistant-y="382" alt="检索结果为空时的直接回复"/>
       </g>
 
-      <!-- Step 2 (V13): ENLARGED p32-limit-only + p32-limit-title + p32-limit-run -->
       <g v-else>
-        <text x="794" y="214" class="accent heavy" style="font-size:17px">V13 · 非空两段候选与模型拒套用</text>
+        <text x="794" y="211" class="accent heavy" style="font-size:22px">检索到两段，都不适用</text>
 
-        <text x="794" y="236" class="hint heavy" style="font-size:15px">候选 #2（逾期条款 · 0.61297）</text>
+        <text x="794" y="242" class="hint heavy" style="font-size:17px">片段 #2　逾期条款</text>
         <!-- #2 overdue 352×86 -> 396×97, scale 1.13x -->
-        <rect x="797" y="242" width="398" height="99" rx="5" fill="#181B20" stroke="#94A3B8" stroke-width="1"/>
-        <svg x="798" y="243" width="396" height="97" viewBox="0 0 352 86" overflow="hidden">
+        <rect x="797" y="251" width="398" height="99" rx="5" fill="#181B20" stroke="#94A3B8" stroke-width="1"/>
+        <svg x="798" y="252" width="396" height="97" viewBox="0 0 352 86" overflow="hidden">
           <image href="/practicum/p32-limit-only.jpg" width="352" height="86"/>
         </svg>
 
-        <text x="794" y="360" class="hint heavy" style="font-size:15px">候选 #1（文档标题 · 0.38615）</text>
+        <text x="794" y="376" class="hint heavy" style="font-size:17px">片段 #1　文档标题</text>
         <!-- #1 title 352×62 -> 396×70, scale 1.13x -->
-        <rect x="797" y="366" width="398" height="72" rx="5" fill="#181B20" stroke="#94A3B8" stroke-width="1"/>
-        <svg x="798" y="367" width="396" height="70" viewBox="0 0 352 62" overflow="hidden">
+        <rect x="797" y="383" width="398" height="72" rx="5" fill="#181B20" stroke="#94A3B8" stroke-width="1"/>
+        <svg x="798" y="384" width="396" height="70" viewBox="0 0 352 62" overflow="hidden">
           <image href="/practicum/p32-limit-title.jpg" width="352" height="62"/>
         </svg>
 
         <!-- Model rejection answer 356×180 -> 346×175, centered cleanly with zero clip -->
-        <rect x="822" y="444" width="348" height="177" rx="6" fill="#181B20" stroke="var(--blue)" stroke-width="1.3"/>
-        <svg x="823" y="445" width="346" height="175" viewBox="0 400 356 180" overflow="hidden">
-          <image href="/practicum/p32-limit-run.jpg" width="356" height="638"/>
-        </svg>
+        <rect x="822" y="465" width="348" height="177" rx="6" fill="#181B20" stroke="var(--blue)" stroke-width="1.3"/>
+        <DialogueShot file="p32-limit-run.jpg" x="823" y="466" :width="346" :crop="[0, 400, 356, 180]"
+                      :assistant-y="419" alt="助手指出检索到的条款不适用"/>
       </g>
     </g>
-
-    <!-- ==================== BOTTOM CONCLUSION & FOOTER ==================== -->
-    <text x="64" y="660" class="heavy" :class="{ accent: step === 1 || step === 2 }" style="font-size:21px">
-      {{ current.title }}
-    </text>
-    <text x="64" y="692" class="source" style="font-size:16.5px">
-      证据来源：本机 Dify 1.18.0 十节点预览 V11（S09）/ V12（S10）/ V13（S11）与 runs.json；原/新缺项库须课前备好。
-    </text>
   </svg>
 </template>
 
 <style scoped>
-.lecture .lesson-figure .p32-mono { font: 700 14.5px Consolas, var(--sans); }
+.lecture .lesson-figure .p32-mono { font: 600 18px Consolas, var(--sans); fill: var(--blue); }
+.lecture .lesson-figure .p32-active text { fill: var(--blue); font-weight: 650; }
 </style>

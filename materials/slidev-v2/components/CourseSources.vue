@@ -18,23 +18,23 @@ const groups = [
     ['原始文献', doc(sources + '#literature')],
     ['技术选型矩阵', doc(sources + '#p37')],
     ['版本与实现依据', doc('沙龙核心技术证据与来源台账.md#retrieval')],
-    ['4.7 知识修订', doc('沙龙第四阶段4.7知识专项评审与分批修订实施方案.md')],
+    ['知识修订记录', doc('沙龙第四阶段4.7知识专项评审与分批修订实施方案.md')],
   ]],
-  ['实验文件下载', [
+  ['实验语料（随包）', [
     ['L1 原始表格', '/practicum/guide-original.md'],
     ['清洗稿 · B 库', '/practicum/guide-clean.md'],
     ['缺项对照稿', '/practicum/guide-limited.md'],
   ]],
   ['实机记录', [
-    ['V01–V16', doc(lab + 'README.md')],
+    ['问答实验记录', doc(lab + 'README.md')],
     ['脱敏运行数据', doc(lab + 'runs.json')],
     ['六次召回对照', doc('沙龙核心技术证据与来源台账.md#ranking')],
     ['引用与历史故障', doc('沙龙核心技术证据与来源台账.md#trace')],
   ]],
   ['图例与署名', [
-    ['D01–D13', doc('视觉案例库/整页课件与章节节奏.md#index')],
-    ['R01–R12', doc('沙龙核心技术证据与来源台账.md#references')],
-    ['R13–R21', doc('视觉案例库/技术图例补充索引.md#index')],
+    ['课件版式案例', doc('视觉案例库/整页课件与章节节奏.md#index')],
+    ['原理图例', doc('沙龙核心技术证据与来源台账.md#references')],
+    ['补充图例', doc('视觉案例库/技术图例补充索引.md#index')],
     ['实验截图', doc('runs/本机Dify实验复现与课件截图索引.md')],
     ['标识与出处', doc(sources + '#p40')],
   ]],
@@ -42,7 +42,6 @@ const groups = [
 </script>
 
 <template>
-  <p class="scope">Dify 1.18.0 · 课后查阅</p>
   <div class="salon resources">
     <section v-for="([label, links], i) in groups" :key="label">
       <h2>{{ label }}</h2>
@@ -51,16 +50,16 @@ const groups = [
            :target="i === 2 ? '_self' : '_blank'" rel="noopener noreferrer" @click.stop="$event.currentTarget.blur()">{{ text }}</a>
       </div>
     </section>
-    <p class="summary">三份 L1 语料随包离线提供；仓库资料锚定已核验冻结提交 193c70b（需联网），原始图例与署名按索引回查。</p>
   </div>
 </template>
 
 <style scoped>
-.resources section { display:grid; grid-template-columns:230px 1fr; align-items:center; min-height:86px; border-bottom:1.5px solid var(--rule); }
+.resources section { display:grid; grid-template-columns:243px 1fr; align-items:center; min-height:98px; border-bottom:1.5px solid var(--rule); }
 .resources section:first-child { border-top:2px solid var(--line); }
 .resources h2 { font-size:25px; font-weight:700; }
 .resources section div { display:flex; gap:26px; align-items:center; }
 .resources a { font-size:22px; line-height:1.55; font-weight:500; color:var(--blue); text-decoration:underline; text-decoration-thickness:1px; text-underline-offset:6px; white-space:nowrap; }
 .resources a:hover, .resources a:focus-visible { background:var(--tint); }
-.resources .summary { color:var(--muted); font-size:21px; font-weight:400; }
+.resources a[download] { color:var(--ink); text-decoration:none; }
+.resources a[download]:is(:hover, :focus-visible) { color:var(--blue); text-decoration:underline; }
 </style>

@@ -1,11 +1,10 @@
 <script setup>
-import { useId } from 'vue'
+import DialogueAvatar from './DialogueAvatar.vue'
+import FlowArrow from './FlowArrow.vue'
 import { useSlideContext } from '@slidev/client'
 import { question, rules } from '../data/loanRules'
 
 const { $clicks: step } = useSlideContext()
-const arrow = 'p14-arrow-' + useId()
-const focus = 'p14-focus-' + useId()
 
 // T01 implemented: fine-tuning adapts stable task patterns/output style and does not guarantee knowledge freshness;
 // RAG updates still require index synchronization (not automatically instantaneous).
@@ -18,89 +17,67 @@ const approaches = [
 </script>
 
 <template>
-  <p class="scope">检索增强生成 · RAG</p>
   <svg class="lesson-figure" viewBox="0 0 1280 720" role="img" aria-label="RAG 离线入库建索引与在线检索生成双阶段架构，以及四种知识利用方式对比与原问证据汇合">
     <title>RAG 的知识索引与在线生成机制</title>
     <desc v-if="step === 0">上部展示离线入库构建 L1 外部索引（不训练模型权重）；下部按改变对象与适用条件比较直接上下文输入、RAG、微调与实时工具查询。</desc>
     <desc v-else-if="step === 1">上部离线索引独立于单次请求；下部展示在线问答中检索句查询已有索引并将候选条款经模板引用注入回答模型的 Context 槽。</desc>
     <desc v-else>在线问答末态展示原问业务条件与检索条款乙在回答模型内汇合，依据 L1 表一第 3 行给出无法续借结论。</desc>
-    <defs>
-      <marker :id="arrow" markerWidth="12" markerHeight="11" refX="10.5" refY="5.5" markerUnits="userSpaceOnUse" orient="auto">
-        <path d="M0 0.8L11.5 5.5L0 10.2Z" fill="#66758A"/>
-      </marker>
-      <marker :id="focus" markerWidth="12" markerHeight="11" refX="10.5" refY="5.5" markerUnits="userSpaceOnUse" orient="auto">
-        <path d="M0 0.8L11.5 5.5L0 10.2Z" fill="#0033FF"/>
-      </marker>
-    </defs>
 
-    <!-- ==================== SHARED PROBLEM BANNER ==================== -->
-    <g>
-      <rect x="64" y="155" width="90" height="28" rx="14" fill="var(--tint)" stroke="var(--blue)" stroke-width="1.3"/>
-      <text x="109" y="175" text-anchor="middle" class="accent heavy" style="font-size:16.5px">本课问题</text>
-      <text x="168" y="178" class="heavy" style="font-size:25px">{{ question }}</text>
-      <text x="1216" y="176" text-anchor="end" class="source" style="font-size:17.5px">
-        L1 课堂虚构规则 · 离线入库不训练模型权重
-      </text>
-    </g>
+    <DialogueAvatar speaker="user" x="64" y="144"/>
+    <text x="116" y="174" class="heavy" style="font-size:25px">{{ question }}</text>
 
     <!-- ==================== UPPER ZONE: OFFLINE DATA PREPARATION & INDEXING ==================== -->
     <g>
       <rect x="64" y="198" width="1152" height="152" rx="12" fill="#F8FAFC" stroke="#94A3B8" stroke-width="1.6"/>
 
       <!-- Left phase label -->
-      <rect x="82" y="214" width="154" height="28" rx="14"
-            :fill="step === 0 ? 'var(--tint)' : '#FFFFFF'"
-            :stroke="step === 0 ? 'var(--blue)' : '#CBD5E1'" stroke-width="1.4"/>
-      <text x="159" y="234" text-anchor="middle" style="font-size:16.5px"
-            :class="step === 0 ? 'accent heavy' : 'hint heavy'">提问前 · 离线入库</text>
-      <text x="84" y="274" class="heavy" style="font-size:18px">预先准备外部索引</text>
-      <text x="84" y="301" class="hint" style="font-size:16.5px">不随每次问答重建</text>
-      <text x="84" y="326" class="hint" style="font-size:16.5px">不修改模型权重</text>
+      <text x="86" y="249" style="font-size:22px" :class="step === 0 ? 'accent heavy' : 'heavy'">离线入库</text>
+      <text x="86" y="285" class="hint" style="font-size:18px">预先建立索引</text>
+      <text x="86" y="315" class="hint" style="font-size:18px">不修改模型权重</text>
 
       <!-- Step 1: L1 Source Document -->
-      <rect x="258" y="214" width="166" height="120" rx="10" fill="#FFFFFF" stroke="#66758A" stroke-width="1.5"/>
+      <path d="M236 216V332 M892 216V332" class="fine"/>
       <g stroke="#485568" stroke-width="2" fill="none" stroke-linejoin="round">
-        <path d="M321 226H353L365 238V274H321Z M353 226V238H365"/>
-        <path d="M330 247H356 M330 256H356 M330 265H346" stroke-width="1.6"/>
+        <path d="M316 216H352L368 232V274H316Z M352 216V232H368"/>
+        <path d="M326 242H358 M326 253H358 M326 264H346" stroke-width="1.6"/>
       </g>
       <text x="341" y="301" text-anchor="middle" class="heavy" style="font-size:19.5px">L1 借阅指南</text>
       <text x="341" y="323" text-anchor="middle" class="hint" style="font-size:16px">原始规则文档</text>
 
       <!-- Arrow 1 -> 2 -->
-      <path d="M424 274H458" class="line" :marker-end="`url(#${arrow})`"/>
+      <FlowArrow :points="[[402, 247], [480, 247]]" kind="outline" :head="16" :weight="2"
+                 :color="step === 0 ? 'var(--blue)' : 'var(--line)'"/>
 
       <!-- Step 2: Clean & Chunk -->
-      <rect x="462" y="214" width="176" height="120" rx="10" fill="#FFFFFF" stroke="#66758A" stroke-width="1.5"/>
-      <g fill="#EDF2FF" stroke="#485568" stroke-width="1.6">
-        <rect x="520" y="228" width="60" height="12" rx="2"/>
-        <rect x="520" y="245" width="60" height="12" rx="2"/>
-        <rect x="520" y="262" width="60" height="12" rx="2"/>
+      <g v-for="i in 3" :key="i" :transform="`translate(510 ${198 + i * 20})`">
+        <rect width="80" height="15" rx="2" :fill="i === 2 ? '#DCE6FF' : '#FFFFFF'" stroke="var(--line)" stroke-width="1.5"/>
+        <path d="M8 7.5H16 M22 7.5H70" stroke="var(--line)" stroke-width="1.6"/>
       </g>
       <text x="550" y="301" text-anchor="middle" class="heavy" style="font-size:19.5px">清洗与分段</text>
       <text x="550" y="323" text-anchor="middle" class="hint" style="font-size:16px">独立片段＋保留出处</text>
 
       <!-- Arrow 2 -> 3 -->
-      <path d="M638 274H672" class="line" :marker-end="`url(#${arrow})`"/>
+      <FlowArrow :points="[[612, 247], [662, 247]]" kind="outline" :head="16" :weight="2"
+                 :color="step === 0 ? 'var(--blue)' : 'var(--line)'"/>
 
       <!-- Step 3: External Index Container (reusing G1 p39-rag.png anchor) -->
-      <rect x="676" y="214" width="204" height="120" rx="10"
-            :fill="step === 1 ? 'var(--tint)' : '#FFFFFF'"
-            :stroke="step === 1 ? 'var(--blue)' : '#66758A'"
-            :stroke-width="step === 1 ? 2.2 : 1.6"/>
-      <image href="/art/p39-rag.png" x="688" y="224" width="50" height="46" preserveAspectRatio="xMidYMid meet"/>
-      <text x="744" y="255" class="heavy" :class="{ accent: step === 1 }" style="font-size:20px">外部索引库</text>
-      <text x="778" y="298" text-anchor="middle" class="hint" style="font-size:16.5px">向量 / 词项索引容器</text>
-      <text x="778" y="322" text-anchor="middle" class="source" style="font-size:16px">文档变更须同步更新索引</text>
+      <g :stroke="step === 1 ? 'var(--blue)' : 'var(--line)'" :stroke-width="step === 1 ? 2.2 : 1.6">
+        <path d="M676 222V322C676 340 880 340 880 322V222Z" :fill="step === 1 ? 'var(--tint)' : 'white'"/>
+        <ellipse cx="778" cy="222" rx="102" ry="12" :fill="step === 1 ? '#D9E4FF' : '#ECF0F6'"/>
+      </g>
+      <image href="/art/p39-rag.png" x="690" y="239" width="48" height="39" preserveAspectRatio="xMidYMid meet"/>
+      <text x="744" y="266" class="heavy" :class="{ accent: step === 1 }" style="font-size:20px">外部索引库</text>
+      <text x="778" y="296" text-anchor="middle" class="hint" style="font-size:16.5px">向量 / 词项索引容器</text>
+      <text x="778" y="318" text-anchor="middle" class="source" style="font-size:16px">文档变更须同步更新索引</text>
 
       <!-- Right Reference Clauses Card (shared identity 甲 / 乙) -->
-      <rect x="894" y="214" width="306" height="120" rx="9" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.4" stroke-dasharray="5 4"/>
       <text x="910" y="242" class="hint heavy" style="font-size:17.5px">索引出处 · 第一节 表一</text>
       <line x1="910" y1="252" x2="1184" y2="252" stroke="#E2E8F0" stroke-width="1.2"/>
-      <text x="910" y="284" style="font-size:17px">
-        <tspan class="heavy">甲</tspan><tspan dx="8" class="hint">第 {{ rules.甲.row }} 行 · 未到期、{{ rules.甲.brief }}</tspan>
+      <text x="910" y="284" class="hint" style="font-size:18px">
+        <tspan class="heavy">甲</tspan><tspan dx="8">第 {{ rules.甲.row }} 行 · 未到期、{{ rules.甲.brief }}</tspan>
       </text>
-      <text x="910" y="317" style="font-size:17px">
-        <tspan class="heavy" :class="{ accent: step === 2 }">乙</tspan><tspan dx="8" :class="step === 2 ? 'accent heavy' : 'hint'">第 {{ rules.乙.row }} 行 · 未到期、{{ rules.乙.brief }}</tspan>
+      <text x="910" y="317" :class="step === 2 ? 'accent heavy' : 'hint'" style="font-size:18px">
+        <tspan class="heavy">乙</tspan><tspan dx="8">第 {{ rules.乙.row }} 行 · 未到期、{{ rules.乙.brief }}</tspan>
       </text>
     </g>
 
@@ -120,26 +97,13 @@ const approaches = [
         <text x="606" :class="{ 'accent heavy': i === 1 }" style="font-size:19.5px">{{ fit }}</text>
       </g>
 
-      <text x="64" y="660" class="heavy" style="font-size:22.5px">
-        离线入库仅构建外部索引而非训练模型权重；本课借短指南解剖 RAG 链路。
-      </text>
-      <text x="64" y="692" class="source" style="font-size:17.5px">
-        微调用于适配稳定任务模式与输出风格，不保证知识时效；RAG 亦须同步重建索引，不自动保证更新即时生效。
-      </text>
+      <text x="64" y="665" class="heavy" style="font-size:24px">规则已经入库，回答模型怎样才能读到它？</text>
     </g>
 
     <!-- ==================== STEPS 1–2: ONLINE RUNTIME ARCHITECTURE & P10-CONSISTENT CONTEXT INJECTION ==================== -->
     <g v-else>
-      <!-- Architectural temporal boundary between Offline Preparation and Online Execution -->
-      <line x1="64" y1="368" x2="1216" y2="368" stroke="#CBD5E1" stroke-width="1.6" stroke-dasharray="6 5"/>
-      <rect x="966" y="354" width="234" height="28" rx="14" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2"/>
-      <text x="1083" y="373" text-anchor="middle" class="source" style="font-size:16px">离线准备 / 在线执行时序边界</text>
-
-      <!-- Online Runtime Container -->
-      <rect x="64" y="386" width="1152" height="240" rx="12" fill="#FFFFFF" stroke="#66758A" stroke-width="1.8"/>
-      <rect x="82" y="398" width="152" height="26" rx="13" fill="var(--tint)" stroke="var(--blue)" stroke-width="1.4"/>
-      <text x="158" y="417" text-anchor="middle" class="accent heavy" style="font-size:16px">提问后 · 在线问答</text>
-      <text x="244" y="417" class="hint" style="font-size:16.5px">每次提问只查询已有索引，不重建知识库</text>
+      <text x="86" y="420" class="accent heavy" style="font-size:22px">在线问答</text>
+      <text x="210" y="420" class="hint" style="font-size:18px">每次提问只查询已有索引</text>
 
       <!-- Station 1: User Original Question (widened 212 -> 232 so subtitle has generous padding) -->
       <rect x="82" y="460" width="232" height="86" rx="10"
@@ -150,8 +114,9 @@ const approaches = [
       <text x="198" y="527" text-anchor="middle" class="hint" style="font-size:16px">普通图书 · 未到期 · 已被预约</text>
 
       <!-- Arrow: Question -> Retrieval -->
-      <path d="M314 503H380" :class="step === 1 ? 'emphasis' : 'line'" :marker-end="`url(#${step === 1 ? focus : arrow})`"/>
-      <text x="347" y="490" text-anchor="middle" :class="step === 1 ? 'accent heavy' : 'hint'" style="font-size:17px">检索句</text>
+      <FlowArrow :points="[[321, 506], [377, 506]]" :head="13" :weight="step === 1 ? 3.5 : 2.5"
+                 :color="step === 1 ? 'var(--blue)' : 'var(--line)'"/>
+      <text x="349" y="488" text-anchor="middle" :class="step === 1 ? 'accent heavy' : 'hint'" style="font-size:17px">检索句</text>
 
       <!-- Station 2: Retrieval -->
       <rect x="384" y="460" width="162" height="86" rx="10"
@@ -163,28 +128,22 @@ const approaches = [
 
       <!-- G3-R01: Clean dual cross-boundary routes (Request solid UP + Return dashed DOWN) with ZERO text intersection -->
       <!-- Track A: Request (solid) Retrieval -> External Index -->
-      <path d="M518 460V448Q518 440 526 440H686Q694 440 694 432V338"
-            :class="step === 1 ? 'emphasis' : 'line'"
-            :marker-end="`url(#${step === 1 ? focus : arrow})`"/>
-      <rect x="550" y="354" width="136" height="28" rx="14" fill="#FFFFFF"
-            :stroke="step === 1 ? 'var(--blue)' : '#CBD5E1'" stroke-width="1.2"/>
-      <text x="618" y="373" text-anchor="middle" style="font-size:16px"
-            :class="step === 1 ? 'accent heavy' : 'hint'">↑ 查询已有索引</text>
+      <path d="M692 350H716 M738 350H762" stroke="white" stroke-width="5"/>
+      <FlowArrow :points="[[500, 455], [500, 436], [704, 436], [704, 339]]" :head="13"
+                 :weight="step === 1 ? 3.5 : 2.5" :color="step === 1 ? 'var(--blue)' : 'var(--line)'"/>
+      <text x="688" y="384" text-anchor="end" style="font-size:18px"
+            :class="step === 1 ? 'accent heavy' : 'hint'">请求查询</text>
 
       <!-- Track B: Return (dashed) External Index -> Retrieval -->
-      <path d="M732 334V462Q732 470 724 470H550"
-            stroke-dasharray="6 4"
-            :class="step === 1 ? 'emphasis' : 'line'"
-            :marker-end="`url(#${step === 1 ? focus : arrow})`"/>
-      <rect x="742" y="354" width="112" height="28" rx="14" fill="#FFFFFF"
-            :stroke="step === 1 ? 'var(--blue)' : '#CBD5E1'" stroke-width="1.2"/>
-      <text x="798" y="373" text-anchor="middle" style="font-size:16px"
-            :class="step === 1 ? 'accent heavy' : 'hint'">↓ 返回候选</text>
+      <FlowArrow :points="[[750, 340], [750, 470], [554, 470]]" :head="13" dash="7 5"
+                 :weight="step === 1 ? 3.5 : 2.5" :color="step === 1 ? 'var(--blue)' : 'var(--line)'"/>
+      <text x="766" y="384" style="font-size:18px"
+            :class="step === 1 ? 'accent heavy' : 'hint'">返回候选片段</text>
 
       <!-- Station 3: Answer Model (Teaching Message Layout Diagram — G3-R01) -->
       <rect x="772" y="402" width="426" height="208" rx="12" fill="#F8FAFC" stroke="#66758A" stroke-width="1.8"/>
       <image href="/art/p39-llm.png" x="786" y="410" width="40" height="34" preserveAspectRatio="xMidYMid meet"/>
-      <text x="834" y="435" class="heavy" style="font-size:19.5px">回答模型（教学消息布局示意）</text>
+      <text x="834" y="435" class="heavy" style="font-size:20px">回答模型收到的消息（示意）</text>
 
       <!-- Inner Message 1: system + embedded dashed Context slot (consistent with P10) -->
       <rect x="788" y="458" width="394" height="62" rx="8" fill="#FFFFFF"
@@ -192,7 +151,7 @@ const approaches = [
       <rect x="798" y="475" width="74" height="28" rx="5" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1.1"/>
       <text x="835" y="494" text-anchor="middle" class="rag-role">system</text>
       <rect x="880" y="466" width="292" height="46" rx="6" fill="var(--tint)" stroke="var(--blue)" stroke-width="1.5" stroke-dasharray="5 4"/>
-      <text x="1026" y="495" text-anchor="middle" class="accent heavy" style="font-size:16.5px">+ Context 引用：乙（表一第 3 行）</text>
+      <text x="1026" y="495" text-anchor="middle" class="accent heavy" style="font-size:18px">Context 引用乙（表一第 3 行）</text>
 
       <!-- Inner Message 2: user (original question business conditions) -->
       <rect x="788" y="532" width="394" height="62" rx="8"
@@ -202,32 +161,32 @@ const approaches = [
       <rect x="798" y="549" width="74" height="28" rx="5" fill="#FFFFFF"
             :stroke="step === 2 ? 'var(--blue)' : '#CBD5E1'" stroke-width="1.1"/>
       <text x="835" y="568" text-anchor="middle" class="rag-role" :class="{ accent: step === 2 }">user</text>
-      <text x="884" y="569" style="font-size:16px" :class="step === 2 ? 'accent heavy' : 'hint'">
-        {{ step === 1 ? '分步揭示（实际调用一并含原问）' : '原问：普通图书 · 未到期 · 已被预约' }}
+      <DialogueAvatar speaker="user" x="880" y="546" :size="34"/>
+      <text x="922" y="569" style="font-size:16px" :class="step === 2 ? 'accent heavy' : 'hint'">
+        {{ step === 1 ? '本轮读者原问' : '普通图书 · 未到期 · 已被预约' }}
       </text>
 
       <!-- Arrow: Retrieval -> system Context slot -->
-      <path d="M546 510H784" class="emphasis" :marker-end="`url(#${focus})`"/>
-      <text x="658" y="498" text-anchor="middle" class="accent heavy" style="font-size:17px">选入条款与出处</text>
-      <text x="658" y="532" text-anchor="middle" class="source" style="font-size:16px">经模板注入 Context 槽</text>
+      <path d="M772 478V500" stroke="white" stroke-width="6"/>
+      <FlowArrow :points="[[553, 504], [586, 504], [586, 489], [781, 489]]" :head="13" :weight="3.5" color="var(--blue)"/>
+      <text x="664" y="531" text-anchor="middle" class="accent heavy" style="font-size:18px">模板引用条款与出处</text>
 
       <!-- Step 2 Convergence Path: User Original Question -> user message -->
       <g v-if="step === 2">
-        <path d="M198 546V570Q198 578 206 578H784" class="emphasis" :marker-end="`url(#${focus})`"/>
-        <rect x="348" y="564" width="302" height="28" rx="14" fill="var(--tint)" stroke="var(--blue)" stroke-width="1.3"/>
-        <text x="499" y="584" text-anchor="middle" class="accent heavy" style="font-size:17px">原问携带业务条件 → 与条款汇合</text>
+        <path d="M772 552V574" stroke="white" stroke-width="6"/>
+        <FlowArrow :points="[[198, 550], [198, 566], [781, 566]]" :head="13" :weight="3.5" color="var(--blue)"/>
+        <text x="488" y="596" text-anchor="middle" class="accent heavy" style="font-size:18px">原问提供书种、到期与预约条件</text>
       </g>
 
-      <!-- Bottom Conclusion & Technical Scope Qualifier -->
-      <text v-if="step === 1" x="64" y="660" class="heavy" style="font-size:22.5px">
-        检索查询已有索引并返回候选，经模板注入回答消息；排错先查是否召回，再查模型是否收到。
+      <text v-if="step === 1" x="64" y="660" class="heavy" style="font-size:23px">
+        先看检索有没有召回目标条款，再核对模型收到的消息。
       </text>
-      <text v-else x="64" y="660" class="accent heavy" style="font-size:22.5px">
-        原问条件与规则在回答模型汇合：依据乙（表一第 {{ rules.乙.row }} 行），{{ rules.乙.action }}
-      </text>
-      <text x="64" y="692" class="source" style="font-size:17px">
-        教学通用 RAG 路径与消息布局示意（实线请求、虚线返回；分步揭示不等于先发送缺原问消息）；Context 语法同 P10。
-      </text>
+      <g v-else>
+        <DialogueAvatar speaker="assistant" x="64" y="630"/>
+        <text x="116" y="660" class="heavy" style="font-size:24px">
+          普通图书未到期但已被预约，适用乙（表一第 {{ rules.乙.row }} 行）。<tspan class="accent">{{ rules.乙.action }}</tspan>
+        </text>
+      </g>
     </g>
   </svg>
 </template>

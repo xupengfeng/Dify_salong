@@ -1,5 +1,5 @@
 <script setup>
-const topics = ['平台认知', '核心原理', '应用设计', '工程实践', '场景迁移']
+const topics = ['平台认知', '核心原理', '应用设计', '问答助手实战', '场景迁移']
 </script>
 
 <template>
@@ -7,7 +7,7 @@ const topics = ['平台认知', '核心原理', '应用设计', '工程实践', 
     <div>
       <h1><img src="/dify.svg" alt="Dify">与大模型应用开发</h1>
       <p class="subtitle">核心原理、平台能力与实践</p>
-      <p class="example">以智能知识库问答助手为例</p>
+      <p class="example">以图书馆借阅问答助手为例</p>
     </div>
     <ol aria-label="课程导览">
       <li v-for="(topic, i) in topics" :key="topic">

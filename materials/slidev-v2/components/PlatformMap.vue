@@ -1,10 +1,8 @@
 <script setup>
-import { useId } from 'vue'
+import FlowArrow from './FlowArrow.vue'
 import { useSlideContext } from '@slidev/client'
 
 const { $clicks: step } = useSlideContext()
-const tip = 'p04-call-' + useId()
-const focus = 'p04-focus-' + useId()
 
 const govItems = [
   '工作区与权限',
@@ -16,18 +14,9 @@ const govItems = [
 </script>
 
 <template>
-  <p class="scope">以 Workflow / Chatflow 为例</p>
   <svg class="lesson-figure" viewBox="0 0 1280 720" role="img" aria-label="Dify 平台分层架构、逻辑职责边界、三类按需资源及右侧贯穿式管理与运行治理">
     <title>Dify 平台总体能力架构</title>
     <desc>上方为平台外的网页用户与调用方系统；中间为 Dify 逻辑职责边界，内部依次为应用入口、应用编排与执行、三类按需调用资源（模型接入、知识库、工具与插件），右侧管理与运行以贯穿式治理关系覆盖全周期而非请求末端节点；下方边界外为模型服务与外部业务系统。</desc>
-    <defs>
-      <marker :id="tip" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="11" refX="10.5" refY="5.5" orient="auto">
-        <path d="M0 0.8L11.5 5.5L0 10.2Z" fill="#66758A"/>
-      </marker>
-      <marker :id="focus" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="11" refX="10.5" refY="5.5" orient="auto">
-        <path d="M0 0.8L11.5 5.5L0 10.2Z" fill="#0033FF"/>
-      </marker>
-    </defs>
 
     <!-- ==================== EXTERNAL TOP ROW: CALLERS (OUTSIDE PLATFORM BOUNDARY) ==================== -->
     <g>
@@ -52,14 +41,16 @@ const govItems = [
 
     <!-- ==================== PLATFORM LOGICAL BOUNDARY (D08 p.5 + R13 CONTAINMENT) ==================== -->
     <g>
-      <rect x="64" y="212" width="1152" height="370" rx="12" fill="#FFFFFF" stroke="#66758A" stroke-width="2.2"/>
+      <!-- Keep the platform boundary out of the four external connection lanes. -->
+      <path d="M346 212H76Q64 212 64 224V592Q64 604 76 604H288
+               M312 604H752 M776 604H1204Q1216 604 1216 592V224Q1216 212 1204 212H718 M686 212H378"
+            fill="none" stroke="var(--line)" stroke-width="1.8"/>
       <!-- Clean top-left boundary title tab -->
       <rect x="82" y="198" width="206" height="28" rx="6" fill="#FFFFFF" stroke="#66758A" stroke-width="1.5"/>
       <text x="185" y="218" text-anchor="middle" class="heavy" style="font-size:19px">Dify 逻辑职责边界</text>
 
-      <!-- Subtle internal layer dividers (left-center execution zone only, stopping before governance band) -->
-      <line x1="84" y1="297" x2="900" y2="297" stroke="#E2E8F0" stroke-width="1.4" stroke-dasharray="5 5"/>
-      <line x1="84" y1="415" x2="900" y2="415" stroke="#E2E8F0" stroke-width="1.4" stroke-dasharray="5 5"/>
+      <!-- Short rules divide the captions only, leaving every arrow on clear paper. -->
+      <path d="M84 297H176 M84 415H176" class="fine"/>
 
       <!-- Left layer role captions -->
       <text x="86" y="268" class="hint heavy" style="font-size:20px">应用入口</text>
@@ -70,8 +61,8 @@ const govItems = [
     <!-- ==================== LAYER 1: APPLICATION ENTRY POINTS ==================== -->
     <g>
       <!-- Arrows: Callers -> Entries (crossing top boundary) -->
-      <path d="M362 192V235" :class="step === 0 ? 'emphasis' : 'line'" :marker-end="`url(#${step === 0 ? focus : tip})`"/>
-      <path d="M702 192V235" :class="step === 0 ? 'emphasis' : 'line'" :marker-end="`url(#${step === 0 ? focus : tip})`"/>
+      <FlowArrow v-for="x in [362, 702]" :key="'entry-' + x" :points="[[x, 198], [x, 231]]"
+                 kind="outline" :head="13" :weight="2" :color="step === 0 ? 'var(--blue)' : 'var(--line)'"/>
 
       <!-- Web App entry card -->
       <rect x="256" y="238" width="212" height="46" rx="8"
@@ -90,8 +81,8 @@ const govItems = [
             :class="step === 0 ? 'accent heavy' : 'heavy'">应用 API</text>
 
       <!-- Arrows: Entries -> Orchestration Hub -->
-      <path d="M362 284V310" :class="step === 0 ? 'emphasis' : 'line'" :marker-end="`url(#${step === 0 ? focus : tip})`"/>
-      <path d="M702 284V310" :class="step === 0 ? 'emphasis' : 'line'" :marker-end="`url(#${step === 0 ? focus : tip})`"/>
+      <FlowArrow v-for="x in [362, 702]" :key="'hub-' + x" :points="[[x, 289], [x, 308]]"
+                 kind="block" :head="11" :color="step === 0 ? 'var(--blue)' : 'var(--line)'"/>
     </g>
 
     <!-- ==================== LAYER 2: ORCHESTRATION & EXECUTION HUB ==================== -->
@@ -108,8 +99,8 @@ const govItems = [
     <!-- ==================== LAYER 3: ON-DEMAND CAPABILITY RESOURCES ==================== -->
     <g>
       <!-- Dispatch arrows from Orchestration Hub -> 3 Resources -->
-      <path v-for="rx in [300, 532, 764]" :key="'disp-' + rx" :d="`M${rx} 401V432`"
-            :class="step === 1 ? 'emphasis' : 'line'" :marker-end="`url(#${step === 1 ? focus : tip})`"/>
+      <FlowArrow v-for="x in [300, 532, 764]" :key="x" :points="[[x, 407], [x, 429]]"
+                 kind="block" :head="12" :color="step === 1 ? 'var(--blue)' : 'var(--line)'"/>
 
       <!-- Resource 1: 模型接入 (x=194..406, cx=300) -->
       <rect x="194" y="435" width="212" height="106" rx="10"
@@ -139,12 +130,9 @@ const govItems = [
       <text x="764" y="522" text-anchor="middle" class="hint" style="font-size:19.5px">API / 插件 / MCP</text>
 
       <!-- K01 Conditional Vector-Index Dependency Cue (知识库 -> 模型接入, strictly inside x=350..740 clear corridor) -->
-      <path d="M532 541V562Q532 569 525 569H366Q359 569 359 562V544"
-            :stroke="step === 1 ? 'var(--blue)' : '#66758A'"
-            :stroke-width="step === 1 ? 2.2 : 1.6" stroke-dasharray="5 4" fill="none"
-            :marker-end="`url(#${step === 1 ? focus : tip})`"/>
-      <rect x="403" y="554" width="288" height="24" rx="5" fill="#FFFFFF"/>
-      <text x="547" y="572" text-anchor="middle" style="font-size:17.5px" :class="step === 1 ? 'accent heavy' : 'source'">
+      <FlowArrow :points="[[532, 545], [532, 565], [357, 565], [357, 547]]" dash="5 4"
+                 :head="10" :weight="2" :color="step === 1 ? 'var(--blue)' : 'var(--line)'"/>
+      <text x="492" y="591" text-anchor="middle" style="font-size:18px" :class="step === 1 ? 'accent heavy' : 'source'">
         向量索引与向量检索依赖向量模型
       </text>
     </g>
@@ -152,53 +140,42 @@ const govItems = [
     <!-- ==================== RIGHT CROSS-CUTTING GOVERNANCE BAND (NO REQUEST ARROWS IN) ==================== -->
     <g>
       <!-- Spanning left architectural bracket showing governance cuts across all 3 tiers -->
-      <path d="M926 238H910V564H926"
+      <path d="M926 238H910V578H926"
             :stroke="step >= 2 ? 'var(--blue)' : '#66758A'"
             :stroke-width="step >= 2 ? 3.5 : 2.4" fill="none"/>
 
       <!-- Governance vertical container (widened for generous right padding) -->
-      <rect x="932" y="232" width="268" height="336" rx="10"
+      <rect x="932" y="232" width="268" height="350" rx="10"
             :fill="step >= 2 ? 'var(--tint)' : '#F8FAFC'"
             :stroke="step >= 2 ? 'var(--blue)' : '#CFD7E2'"
             :stroke-width="step >= 2 ? 2.2 : 1.5"/>
 
-      <text x="954" y="268" class="heavy" :class="{ accent: step >= 2 }" style="font-size:25px">管理与运行</text>
-      <text x="954" y="297" style="font-size:17.5px" :class="step >= 2 ? 'accent' : 'source'">贯穿全周期 · 非请求末端节点</text>
-      <line x1="954" y1="312" x2="1178" y2="312" :stroke="step >= 2 ? '#93B4FF' : '#DCE3EE'" stroke-width="1.4"/>
+      <text x="954" y="268" class="heavy" :class="{ accent: step >= 2 }" style="font-size:25px">全周期管理</text>
+      <line x1="954" y1="299" x2="1178" y2="299" :stroke="step >= 2 ? '#93B4FF' : '#DCE3EE'" stroke-width="1.4"/>
 
       <g v-for="(item, idx) in govItems" :key="item">
-        <circle cx="962" :cy="346 + idx * 46" r="4" :fill="step >= 2 ? 'var(--blue)' : '#66758A'"/>
-        <text x="978" :y="353 + idx * 46" style="font-size:22px" :class="{ 'accent heavy': step >= 2 }">{{ item }}</text>
+        <circle cx="962" :cy="334 + idx * 52" r="4" :fill="step >= 2 ? 'var(--blue)' : '#66758A'"/>
+        <text x="978" :y="341 + idx * 52" style="font-size:22px" class="heavy">{{ item }}</text>
       </g>
     </g>
 
     <!-- ==================== EXTERNAL BOTTOM ROW: EXTERNAL PROVIDERS (OUTSIDE PLATFORM BOUNDARY) ==================== -->
     <g>
-      <text x="64" y="630" class="hint" style="font-size:20px">外部服务方</text>
+      <text x="64" y="664" class="hint" style="font-size:20px">外部服务方</text>
 
       <!-- Cross-boundary arrows downward into external services -->
-      <path d="M300 541V596" :class="step === 1 ? 'emphasis' : 'line'" :marker-end="`url(#${step === 1 ? focus : tip})`"/>
-      <path d="M764 541V596" :class="step === 1 ? 'emphasis' : 'line'" :marker-end="`url(#${step === 1 ? focus : tip})`"/>
+      <FlowArrow v-for="x in [300, 764]" :key="x" :points="[[x, 547], [x, 627]]"
+                 :weight="step === 1 ? 3.5 : 2.5" :head="14" :color="step === 1 ? 'var(--blue)' : 'var(--line)'"/>
 
       <!-- External Provider 1: 模型服务 -->
-      <rect x="194" y="600" width="212" height="42" rx="8" fill="#F8FAFC" stroke="#66758A" stroke-width="1.6" stroke-dasharray="6 4"/>
-      <text x="300" y="628" text-anchor="middle" style="font-size:22px" class="heavy">模型服务</text>
+      <rect x="194" y="634" width="212" height="42" rx="8" fill="#F8FAFC" stroke="#66758A" stroke-width="1.6" stroke-dasharray="6 4"/>
+      <text x="300" y="662" text-anchor="middle" style="font-size:22px" class="heavy">模型服务</text>
 
       <!-- External Provider 2: 外部业务系统 -->
-      <rect x="658" y="600" width="212" height="42" rx="8" fill="#F8FAFC" stroke="#66758A" stroke-width="1.6" stroke-dasharray="6 4"/>
-      <text x="764" y="628" text-anchor="middle" style="font-size:22px" class="heavy">外部业务系统</text>
+      <rect x="658" y="634" width="212" height="42" rx="8" fill="#F8FAFC" stroke="#66758A" stroke-width="1.6" stroke-dasharray="6 4"/>
+      <text x="764" y="662" text-anchor="middle" style="font-size:22px" class="heavy">外部业务系统</text>
 
-      <!-- Cleanly spaced external deployment note (generous horizontal clearance) -->
-      <text x="532" y="628" text-anchor="middle" class="source" style="font-size:18px">本地 / 云端部署</text>
-      <text x="1066" y="628" text-anchor="middle" class="source" style="font-size:18px">均位于平台逻辑边界之外</text>
+      <text x="426" y="662" class="hint" style="font-size:18px">可本地或云端部署</text>
     </g>
-
-    <!-- ==================== BOTTOM TECHNICAL QUALIFIER FOOTER ==================== -->
-    <text x="64" y="670" class="source" style="font-size:18px">
-      箭头表调用方向（略去返回路径），框线表逻辑职责；模型服务支持本地或外部部署（固定版本经典知识库路径）。
-    </text>
-    <text x="64" y="695" class="source" style="font-size:18px">
-      向量索引与向量检索依赖相应向量表示；经济索引或纯全文检索路径不以向量模型为必需条件。
-    </text>
   </svg>
 </template>

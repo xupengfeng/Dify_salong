@@ -16,18 +16,18 @@ const tasks = [
 ]
 const col = computed(() => step.value === 1 ? 3 : step.value === 2 ? 4 : -1)
 const guidance = [
-  '以会议待办提取为例，说明业务需求如何映射至最小必要技术组合。',
-  '面向同一会议室，查询空闲与提交预订对应不同的系统操作权限。',
-  '查询空闲核验指定时点返回值，提交预订须核验服务端有效回执。',
-  '需求变更：将待办结果直接写入项目系统，仅增补必要能力。',
-  '最小必要组合原则：从业务需求出发，按数据来源、决策复杂度、权限与验收证据选型。',
+  '整理会议待办，需要哪些模型和数据？',
+  '查空闲和提交预订，分别需要什么权限？',
+  '怎样证明会议室已经订好？',
+  '如果要把待办直接写入项目系统，还要增加什么？',
+  '先明确用户需要的结果，再选择数据、工具和编排方式。',
 ]
 const findings = [
-  '短纪要已包含全部原文，LLM 直读即可满足需求；验收时将负责人与期限逐项回指原句。',
-  '只读权限支持状态查询；写操作须具备明确授权，并在提交前经本人核准对象与参数。',
-  '空闲状态仅在查询时点成立；确认预订成功须核验服务端返回的有效回执。',
-  '写入项目系统时增配授权写工具、确认环节与任务编号回执，无须同步引入 RAG 或 Agent。',
-  '结构化查询未必用 LLM，短文档未必用 RAG，固定工具调用未必用 Agent；依反馈动态决策再选 Agent。',
+  '让模型直接阅读短纪要，核对负责人和期限能否对应到原句。',
+  '用户确认房间和时段后，应用还需取得写权限才能提交。',
+  '只有服务端返回了有效回执，才能告诉用户预订成功。',
+  '增加有写权限的工具和用户确认步骤，写入后核对项目系统返回的任务编号。',
+  '查询空闲看当时的返回值，确认预订要看服务端回执。',
 ]
 </script>
 
@@ -55,8 +55,11 @@ const findings = [
 .matrix td, .matrix th { padding:0 11px; border-bottom:1.5px solid var(--rule); font-size:24px; white-space:nowrap; height:58px; }
 .matrix th { font-weight:600; font-size:21px; color:var(--muted); height:53px; border-bottom:2px solid var(--line); }
 .matrix td:first-child { font-weight:600; }
-.matrix .horizontal, .matrix .strip, .matrix .variant, .matrix .chosen { background: var(--tint); }
+.matrix .horizontal, .matrix .strip, .matrix .variant { background: var(--tint); }
 .matrix .chosen, .matrix .variant, .matrix .colFocus, .matrix .horizontal td:first-child { color:var(--blue); font-weight:700; }
 .matrix .colFocus { border-bottom-color:var(--blue); }
+.matrix .chosen { background: #DFE9FF; }
+.matrix tr:nth-last-child(2) .chosen { border-top: 2px solid var(--blue); }
+.matrix tr:last-child .chosen { border-bottom: 2px solid var(--blue); }
 .matrix .summary { font-size:23px; }
 </style>

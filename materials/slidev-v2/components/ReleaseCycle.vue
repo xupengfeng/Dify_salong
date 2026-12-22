@@ -1,16 +1,14 @@
 <script setup>
-import { useId } from 'vue'
+import FlowArrow from './FlowArrow.vue'
 import { useSlideContext } from '@slidev/client'
 
 const { $clicks: step } = useSlideContext()
-const arrow = 'p07-next-' + useId()
-const back = 'p07-return-' + useId()
 const milestones = [
-  { x: 149, name: '明确需求', check: '写出验收样例' },
-  { x: 385, name: '设计与搭建', check: '设定规则和流程' },
-  { x: 622, name: '草稿预览', check: '核对输入与路径' },
-  { x: 861, name: '发布试用', check: '从用户端看结果' },
-  { x: 1106, name: '运行追踪', check: '定位同一次请求' },
+  { name: '明确需求', check: '写出验收样例' },
+  { name: '设计与搭建', check: '设定规则和流程' },
+  { name: '草稿预览', check: '核对输入与路径' },
+  { name: '发布试用', check: '从用户端看结果' },
+  { name: '运行追踪', check: '定位同一次请求' },
 ]
 </script>
 
@@ -18,39 +16,43 @@ const milestones = [
   <svg class="lesson-figure" viewBox="0 0 1280 720" role="img" aria-label="从验收样例到同一问题复测">
     <title>会议待办的验收与迭代</title>
     <desc>先定义使用者需要的结果，再设计应用、预览调试、发布试用和追踪运行。请对照原文核查清单。</desc>
-    <defs>
-      <marker :id="arrow" markerWidth="13" markerHeight="14" refX="12" refY="7" orient="auto" markerUnits="userSpaceOnUse">
-        <path d="M0 0L13 7L0 14Z" fill="var(--line)"/>
-      </marker>
-      <marker :id="back" markerWidth="16" markerHeight="16" refX="15" refY="8" orient="auto" markerUnits="userSpaceOnUse">
-        <path d="M0 0L16 8L0 16Z" fill="var(--blue)"/>
-      </marker>
-    </defs>
-    <text x="64" y="182" style="font-size: 27px">草稿预览用于开发期调试；发布后，用户与业务系统统一调用已发布版本快照。</text>
+    <text x="64" y="182" style="font-size: 27px">开发时用草稿预览调试，用户和业务系统调用已发布的版本。</text>
 
-    <path v-for="(m, i) in milestones.slice(1)" :key="m.name" class="line"
-          :d="`M${milestones[i].x + 15} 286H${m.x - 17}`" :marker-end="`url(#${arrow})`"/>
-    <g v-for="m in milestones" :key="m.x" text-anchor="middle" :transform="`translate(${m.x},0)`">
-      <text x="0" y="254" class="heavy" style="font-size: 26px">{{ m.name }}</text>
-      <circle cx="0" cy="286" r="8" :fill="step >= 2 && (m.x === 385 || m.x === 1106) ? 'var(--blue)' : 'var(--ink)'"/>
-      <text x="0" y="331" class="hint">{{ m.check }}</text>
+    <!-- One contiguous series for the five stages, a distinct route for the return. -->
+    <g v-for="(m, i) in milestones" :key="m.name" text-anchor="middle"
+       :transform="`translate(${64 + i * 230} 0)`">
+      <path :d="`M0 218H210L232 249L210 280H0${i ? 'L22 249' : ''}Z`"
+            :fill="step >= 2 && (i === 1 || i === 4) ? 'var(--blue)' : i === 4 && step === 1 ? 'var(--ink)' : '#E8EEFA'"/>
+      <text x="116" y="258" class="heavy" style="font-size: 26px"
+            :style="{ fill: ((step >= 2 && i === 1) || (step >= 1 && i === 4)) ? '#fff' : 'var(--ink)' }">{{ m.name }}</text>
+      <text x="116" y="324" class="hint">{{ m.check }}</text>
     </g>
     <g v-if="step >= 2">
-      <path d="M1106 351V403Q1106 415 1094 415H397Q385 415 385 403V351"
-            class="emphasis" :marker-end="`url(#${back})`"/>
-      <text x="745" y="397" text-anchor="middle" style="font-size: 24px" class="accent heavy">依据运行记录定位偏差，修订后以原题复测</text>
+      <circle cx="1100" cy="350" r="5" fill="var(--blue)"/>
+      <FlowArrow :points="[[1100, 350], [1100, 415], [410, 415], [410, 346]]" color="var(--blue)" :head="17" :weight="4"/>
+      <text x="755" y="397" text-anchor="middle" style="font-size: 24px" class="accent heavy">找出偏差，修改流程后用原题复测</text>
     </g>
     <g v-else-if="step === 1">
-      <text x="1106" y="398" text-anchor="end" style="font-size: 24px" class="heavy">由异常输出回溯至同次请求的原始输入。</text>
+      <text x="1106" y="398" text-anchor="end" style="font-size: 24px" class="heavy">从异常输出回查这次请求的原始输入。</text>
     </g>
 
-    <text x="64" y="483" class="source">会议记录节选</text>
-    <text x="709" y="483" class="source">待核对清单（教学假设输出）</text>
-    <path d="M64 499H589 M709 499H1216" class="fine"/>
-    <text x="64" y="556" style="font-size: 26px">小周负责检查投影设备，<tspan :class="{ accent: step === 1, heavy: step > 0 }">时间还没定</tspan>。</text>
-    <text x="709" y="556" style="font-size: 26px">检查投影设备　｜　小周　｜　<tspan :class="{ accent: step === 1, heavy: step > 0 }">周五前</tspan></text>
-
-    <text v-if="step === 1" x="64" y="656" style="font-size: 27px" class="heavy">原文未载明小周期限；流程执行成功须与业务字段核验区分。</text>
-    <text v-if="step >= 2" x="64" y="656" style="font-size: 27px" class="heavy">复测判据：保留“检查投影设备”与“小周”，期限字段输出“未明确”。</text>
+    <text x="64" y="477" class="hint">会议记录原文</text>
+    <text x="380" y="477" class="hint">假设输出</text>
+    <text v-if="step >= 2" x="380" y="609" class="hint">复测目标</text>
+    <path d="M64 493H346 M380 493H1216" class="fine"/>
+    <text x="64" y="540" style="font-size:26px">小周负责检查投影设备，</text>
+    <text x="64" y="582" style="font-size:26px" :class="{ heavy: step > 0 }">时间还没定。</text>
+    <g style="font-size:26px">
+      <text x="380" y="540">检查投影设备</text>
+      <text x="750" y="540">小周</text>
+      <text x="987" y="540" :class="{ heavy: step > 0 }" :style="{ fill: step > 0 ? '#B42318' : 'var(--ink)' }">周五前</text>
+    </g>
+    <g v-if="step >= 2" style="font-size:26px">
+      <path d="M380 624H1216" class="fine"/>
+      <text x="380" y="667">检查投影设备</text>
+      <text x="750" y="667">小周</text>
+      <text x="987" y="667" class="heavy accent">未明确</text>
+    </g>
+    <text v-if="step === 1" x="64" y="659" style="font-size:26px" class="heavy">小周没有承诺周五前完成。核查执行记录时，还要逐项对照原文。</text>
   </svg>
 </template>
