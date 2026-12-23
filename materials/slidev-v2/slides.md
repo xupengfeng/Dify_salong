@@ -826,7 +826,7 @@ clicks: 1
 
 ---
 layout: lecture
-title: 参考资料、实验语料与出处索引
+title: Dify 官方文档与技术参考资料
 section: 课后资源
 folio: P40
 clicks: 0
@@ -835,9 +835,9 @@ clicks: 0
 <CourseSources />
 
 <!--
-**P40 · 实验语料与参考资料**
+**P40 · Dify 官方文档与技术参考资料**
 
-三份 L1 实验语料随 Slidev 离线播放包提供，可在 Slidev 的资源页下载，或从 `dist/practicum` 读取。文件名为 `guide-original.md`、`guide-clean.md` 和 `guide-limited.md`。
+复现借阅助手时，可以先对照 Dify 官方文档，检查知识检索节点的输出如何传入 LLM 节点。在线文档会随版本更新，课堂演示使用 Dify 1.18.0。
 
-本页另有 18 项在线链接，包含 4 项 Dify 官方资料和 14 项仓库资料。仓库文档指向提交 `193c70b`，图例和署名见 D、R 索引。在线文档会随版本更新，课程依据 Dify 1.18.0 的源码、配置和实测记录。
+想了解检索结果为什么会改变，可以从检索增强生成、向量表示和重排三篇论文读起。想比较预设工作流与智能体的决策方式，可以对照阅读 ReAct 和 Anthropic 的《Building effective agents》。
 -->

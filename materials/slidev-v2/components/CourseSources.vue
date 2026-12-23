@@ -1,65 +1,71 @@
 <script setup>
 import '../salon.css'
 
-const repo = 'https://github.com/xupengfeng/Dify_salong/blob/193c70ba05cc292dd30f0c0c265aaf5dc717d5d7/'
-const doc = path => repo + 'docs/' + path
 const dify = 'https://docs.dify.ai/en/cloud/use-dify/'
-const lab = 'runs/2026-12-15-p29-p34/'
-const sources = '沙龙第三阶段第五章与资源索引教学内容设计稿.md'
 const groups = [
-  ['Dify 官方资料', [
-    ['1.18.0 发行说明', 'https://github.com/langgenius/dify/releases/tag/1.18.0'],
-    ['Workflow 与 Chatflow', dify + 'build/workflow-chatflow'],
+  ['Dify 官方文档', [
+    ['工作流与对话流', dify + 'build/workflow-chatflow'],
     ['LLM 节点', dify + 'nodes/llm'],
-    ['知识检索', dify + 'nodes/knowledge-retrieval'],
+    ['知识检索节点', dify + 'nodes/knowledge-retrieval'],
   ]],
-  ['原理与方法', [
-    ['核心技术调研', doc('沙龙核心技术知识调研.md')],
-    ['原始文献', doc(sources + '#literature')],
-    ['技术选型矩阵', doc(sources + '#p37')],
-    ['版本与实现依据', doc('沙龙核心技术证据与来源台账.md#retrieval')],
-    ['知识修订记录', doc('沙龙第四阶段4.7知识专项评审与分批修订实施方案.md')],
+  ['学术论文', [
+    ['长上下文与信息利用', 'https://aclanthology.org/2024.tacl-1.9/', 'Lost in the Middle: How Language Models Use Long Contexts'],
+    ['检索增强生成', 'https://arxiv.org/abs/2005.11401', 'Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks'],
+    ['向量表示与检索', 'https://arxiv.org/abs/2402.03216', 'M3-Embedding (BGE-M3)'],
+    ['检索重排', 'https://arxiv.org/abs/1901.04085', 'Passage Re-ranking with BERT'],
+    ['智能体推理与行动', 'https://arxiv.org/abs/2210.03629', 'ReAct: Synergizing Reasoning and Acting in Language Models'],
   ]],
-  ['实验语料（随包）', [
-    ['L1 原始表格', '/practicum/guide-original.md'],
-    ['清洗稿 · B 库', '/practicum/guide-clean.md'],
-    ['缺项对照稿', '/practicum/guide-limited.md'],
-  ]],
-  ['实机记录', [
-    ['问答实验记录', doc(lab + 'README.md')],
-    ['脱敏运行数据', doc(lab + 'runs.json')],
-    ['六次召回对照', doc('沙龙核心技术证据与来源台账.md#ranking')],
-    ['引用与历史故障', doc('沙龙核心技术证据与来源台账.md#trace')],
-  ]],
-  ['图例与署名', [
-    ['课件版式案例', doc('视觉案例库/整页课件与章节节奏.md#index')],
-    ['原理图例', doc('沙龙核心技术证据与来源台账.md#references')],
-    ['补充图例', doc('视觉案例库/技术图例补充索引.md#index')],
-    ['实验截图', doc('runs/本机Dify实验复现与课件截图索引.md')],
-    ['标识与出处', doc(sources + '#p40')],
+  ['技术博客', [
+    ['工作流与智能体设计', 'https://www.anthropic.com/research/building-effective-agents', 'Building effective agents (Anthropic)'],
+    ['上下文工程', 'https://www.anthropic.com/research/effective-context-engineering-for-ai-agents', 'Effective context engineering for AI agents (Anthropic)'],
   ]],
 ]
 </script>
 
 <template>
   <div class="salon resources">
-    <section v-for="([label, links], i) in groups" :key="label">
-      <h2>{{ label }}</h2>
-      <div>
-        <a v-for="[text, href] in links" :key="text" :href="href" :download="i === 2 ? '' : null"
-           :target="i === 2 ? '_self' : '_blank'" rel="noopener noreferrer" @click.stop="$event.currentTarget.blur()">{{ text }}</a>
-      </div>
-    </section>
+    <table class="lab-table" aria-label="课后资源">
+      <colgroup>
+        <col class="category">
+        <col class="topic">
+        <col>
+      </colgroup>
+      <thead>
+        <tr>
+          <th scope="col">资源类别</th>
+          <th scope="col">技术主题</th>
+          <th scope="col">资料名称或链接</th>
+        </tr>
+      </thead>
+      <tbody v-for="[category, links] in groups" :key="category">
+        <tr v-for="([topic, href, title], index) in links" :key="href">
+          <th v-if="index === 0" scope="rowgroup" :rowspan="links.length">{{ category }}</th>
+          <td>{{ topic }}</td>
+          <td>
+            <a :href="href" target="_blank" rel="noopener noreferrer" @click.stop>{{ title || href }}</a>
+          </td>
+        </tr>
+      </tbody>
+    </table>
   </div>
 </template>
 
 <style scoped>
-.resources section { display:grid; grid-template-columns:243px 1fr; align-items:center; min-height:98px; border-bottom:1.5px solid var(--rule); }
-.resources section:first-child { border-top:2px solid var(--line); }
-.resources h2 { font-size:25px; font-weight:700; }
-.resources section div { display:flex; gap:26px; align-items:center; }
-.resources a { font-size:22px; line-height:1.55; font-weight:500; color:var(--blue); text-decoration:underline; text-decoration-thickness:1px; text-underline-offset:6px; white-space:nowrap; }
-.resources a:hover, .resources a:focus-visible { background:var(--tint); }
-.resources a[download] { color:var(--ink); text-decoration:none; }
-.resources a[download]:is(:hover, :focus-visible) { color:var(--blue); text-decoration:underline; }
+.resources .lab-table { height: 100%; font-size: 22px; line-height: 1.35; }
+.category { width: 174px; }
+.topic { width: 231px; }
+.resources .lab-table :is(th, td) { padding: 0 10px; }
+.resources .lab-table thead th { padding-bottom: 9px; }
+.resources tbody th { font-size: 23px; }
+.resources tbody + tbody { border-top: 2px solid #a4afc0; }
+.resources a {
+  display: inline-block;
+  font-family: var(--digits);
+  color: var(--blue);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+  user-select: text;
+}
+.resources a:hover, .resources a:focus-visible { background: var(--tint); }
 </style>
