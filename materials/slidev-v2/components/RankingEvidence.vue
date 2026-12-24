@@ -1,6 +1,5 @@
 <script setup>
 import DialogueAvatar from './DialogueAvatar.vue'
-import FlowArrow from './FlowArrow.vue'
 import { useSlideContext } from '@slidev/client'
 import '../salon.css'
 
@@ -42,14 +41,16 @@ const configs = [
       <div class="pairs">
         <section>
           <svg class="pair-link" viewBox="0 0 80 40" aria-hidden="true">
-            <FlowArrow :points="[[10, 20], [68, 20]]" kind="outline" :head="17" :weight="2.3" color="var(--line)"/>
+            <path d="M10 22 Q39 15 68 20.5 M56.5 12.8 Q62.5 17.5 68.5 20.5 Q62 23.5 55.8 28.5"
+                  fill="none" stroke="var(--line)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
           </svg>
           <h2>第 1 名　甲（0.95）</h2>
           <p>表一第 2 行适用于未到期且<em class="opposite">无人预约</em>的图书。条款写了申请入口，预约条件却与原问相反。</p>
         </section>
         <section>
           <svg class="pair-link" viewBox="0 0 80 40" aria-hidden="true">
-            <FlowArrow :points="[[10, 20], [68, 20]]" kind="outline" :head="17" :weight="2.3" color="var(--blue)"/>
+            <path d="M10 21.5 Q39 15.5 68 20.5 M56.5 12.5 Q62.5 17.5 68.5 20.5 Q62 23.5 55.8 28.8"
+                  fill="none" stroke="var(--blue)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
           </svg>
           <h2>第 2 名　乙（0.90）</h2>
           <p>表一第 3 行适用于未到期但<em>已被预约</em>的普通图书。按这一条，读者无法续借。</p>

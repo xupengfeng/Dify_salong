@@ -41,16 +41,21 @@ const govItems = [
 
     <!-- ==================== PLATFORM LOGICAL BOUNDARY (D08 p.5 + R13 CONTAINMENT) ==================== -->
     <g>
-      <!-- Keep the platform boundary out of the four external connection lanes. -->
-      <path d="M346 212H76Q64 212 64 224V592Q64 604 76 604H288
-               M312 604H752 M776 604H1204Q1216 604 1216 592V224Q1216 212 1204 212H718 M686 212H378"
-            fill="none" stroke="var(--line)" stroke-width="1.8"/>
-      <!-- Clean top-left boundary title tab -->
-      <rect x="82" y="198" width="206" height="28" rx="6" fill="#FFFFFF" stroke="#66758A" stroke-width="1.5"/>
+      <!-- Single-line hand-drawn pen boundary preserving exact gaps for all four external connection lanes. -->
+      <g fill="none" stroke="var(--line)" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M346 212C256 211.2 166 212.8 76.5 212C68.2 212 64.1 216.2 64 224.2C63.1 347 64.9 470 64.1 592C64.1 599.8 68.3 603.9 76.2 604C147 604.9 218 603.2 288 604"/>
+        <path d="M312 604C458 603.1 606 604.9 752 604"/>
+        <path d="M776 604C918 604.8 1062 603.2 1203.8 604C1211.8 603.9 1215.9 599.8 1216 592C1216.9 469 1215.1 346 1215.9 224C1215.9 216.2 1211.7 212.1 1203.8 212C1042 211.2 880 212.8 718 212"/>
+        <path d="M686 212C584 212.7 480 211.3 378 212"/>
+      </g>
+      <!-- Clean top-left boundary title tab with matching soft ink contour -->
+      <path d="M88 198.2C152 197.6 218 198.6 282 198.1C285.8 198.1 288 200.4 288 204.2C288.4 210 287.7 215.8 288 220.2C288 223.8 285.8 226 282 226C218 226.5 152 225.6 88 226C84.2 226 82 223.8 82 220.1C81.6 214.2 82.3 208.5 82 204.1C82 200.4 84.2 198.2 88 198.2Z"
+            fill="#FFFFFF" stroke="#66758A" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
       <text x="185" y="218" text-anchor="middle" class="heavy" style="font-size:19px">Dify 逻辑职责边界</text>
 
       <!-- Short rules divide the captions only, leaving every arrow on clear paper. -->
-      <path d="M84 297H176 M84 415H176" class="fine"/>
+      <path d="M84 297.2C115 296.6 146 297.6 176 296.9 M84 415.2C115 414.6 146 415.6 176 414.9"
+            class="fine" stroke-linecap="round"/>
 
       <!-- Left layer role captions -->
       <text x="86" y="268" class="hint heavy" style="font-size:20px">应用入口</text>
@@ -139,10 +144,10 @@ const govItems = [
 
     <!-- ==================== RIGHT CROSS-CUTTING GOVERNANCE BAND (NO REQUEST ARROWS IN) ==================== -->
     <g>
-      <!-- Spanning left architectural bracket showing governance cuts across all 3 tiers -->
-      <path d="M926 238H910V578H926"
+      <!-- Hand-drawn calligraphic cross-cutting curly brace spanning all 3 tiers -->
+      <path d="M924 238C911 238.5 908.5 247 908.5 262C908.5 314 909.6 355 907.8 386C907 399 902.2 405.5 894 408C902.4 410.5 907.2 417 908 430C909.6 462 908.4 503 908.6 554C908.6 569.5 911.2 577.5 924 578"
             :stroke="step >= 2 ? 'var(--blue)' : '#66758A'"
-            :stroke-width="step >= 2 ? 3.5 : 2.4" fill="none"/>
+            :stroke-width="step >= 2 ? 3.3 : 2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
 
       <!-- Governance vertical container (widened for generous right padding) -->
       <rect x="932" y="232" width="268" height="350" rx="10"

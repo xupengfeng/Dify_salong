@@ -113,13 +113,15 @@ const outcomes = [
         </text>
       </g>
       <g v-else>
-        <!-- Bracket joins cleanly into the left & right edges of the race-window pill (zero text crossing) -->
-        <path d="M534 376V396H546 M1060 396H1072V376" fill="none"
-              :stroke="step === 1 ? 'var(--blue)' : '#66758A'"
-              :stroke-width="step === 1 ? 2.4 : 1.6"/>
-        <rect x="546" y="381" width="514" height="30" rx="6"
+        <!-- The two tips mark the query and the submission. Keep the label clear of both arms. -->
+        <path d="M534 377 C534 391 541 395 558 396 Q594 398 644 396
+                 M962 396 Q1003 398 1047 396 C1064 395 1072 390 1072 377"
+              fill="none" stroke-linecap="round" :stroke="step === 1 ? 'var(--blue)' : 'var(--line)'"
+              :stroke-width="step === 1 ? 3 : 2"/>
+        <path d="M656 380 Q799 378.5 950 380 C961 380 963 386 963 396
+                 Q963 412 950 412 Q804 414 656 412 Q643 412 643 396 Q643 380 656 380Z"
               :fill="step === 1 ? 'var(--tint)' : '#F8FAFC'"
-              :stroke="step === 1 ? 'var(--blue)' : '#CBD5E1'" stroke-width="1.3"/>
+              :stroke="step === 1 ? 'var(--blue)' : 'var(--rule)'" stroke-width="1.5"/>
         <text x="803" y="402" text-anchor="middle" style="font-size:17px"
               :class="step === 1 ? 'accent heavy' : 'hint heavy'">
           查到空闲后，其他人仍可能抢先预订。

@@ -1,4 +1,5 @@
 <script setup>
+import SketchBracket from './SketchBracket.vue'
 import { useSlideContext } from '@slidev/client'
 
 const { $clicks: step } = useSlideContext()
@@ -21,8 +22,8 @@ const elements = [
       <image href="/evidence/meeting-prompt.jpg" width="400" height="745"/>
     </svg>
     <!-- Margin bracket highlights the relevant rule without painting over screenshot pixels. -->
-    <path v-if="step === 1" class="emphasis" d="M671 433h12v45h-12"/>
-    <path v-if="step >= 2" class="emphasis" d="M671 371h12v59h-12"/>
+    <SketchBracket v-if="step === 1" class="emphasis" side="right" :x="671" :top="433" :bottom="478"/>
+    <SketchBracket v-if="step >= 2" class="emphasis" side="right" :x="671" :top="371" :bottom="430"/>
 
     <g v-if="step === 0">
       <text x="710" y="240" class="source">会议记录节选</text>

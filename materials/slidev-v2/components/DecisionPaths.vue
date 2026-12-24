@@ -116,14 +116,17 @@ const conclusions = [
         <text x="757" y="352" text-anchor="middle" class="heavy" style="font-size:19px">用户</text>
         <text x="735" y="385" text-anchor="middle" class="hint" style="font-size:16px">补充需求</text>
 
-        <FlowArrow :points="[[856, 340], [809, 340]]"
-                   :color="step === 2 ? 'var(--blue)' : 'var(--line)'" :weight="step === 2 ? 3.5 : 2.5"/>
-        <text x="832" y="326" text-anchor="middle" class="hint" style="font-size:17px">追问</text>
-        <FlowArrow :points="[[808, 386], [855, 386]]" dash="6 4"
-                   :color="step === 2 ? 'var(--blue)' : 'var(--line)'" :weight="step === 2 ? 3.5 : 2.5"/>
-        <text x="832" y="412" text-anchor="middle" class="hint" style="font-size:17px">答复</text>
+        <!-- Subtle opposing curved hand-drawn feedback loop: LLM <-> User (solid clarify / dashed reply) -->
+        <g fill="none" :stroke="step === 2 ? 'var(--blue)' : 'var(--line)'" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M856 341.5Q832 332 809 341" :stroke-width="step === 2 ? 3 : 2.3"/>
+          <path d="M819 333.5C815.5 336.8 812 339.2 808.5 341C812.4 342.4 816 344.8 820 347.5" :stroke-width="step === 2 ? 3 : 2.3"/>
+          <path d="M808 384.5Q832 394 855 385" stroke-dasharray="6 6" :stroke-width="step === 2 ? 3 : 2.3"/>
+          <path d="M845 378.5C848.5 381.4 852 383.5 855.5 385C851.8 387.2 848.2 389.8 844.5 392.8" :stroke-width="step === 2 ? 3 : 2.3"/>
+        </g>
+        <text x="832" y="324" text-anchor="middle" class="hint" style="font-size:17px">追问</text>
+        <text x="832" y="415" text-anchor="middle" class="hint" style="font-size:17px">答复</text>
 
-        <!-- Center decision hub: LLM Decision -->
+        <!-- Center decision hub: LLM Decision (kept crisp and aligned) -->
         <rect x="862" y="314" width="144" height="94" rx="10"
               :fill="step === 2 ? 'var(--tint)' : '#FFFFFF'"
               :stroke="step === 2 ? 'var(--blue)' : '#141923'"
@@ -132,7 +135,7 @@ const conclusions = [
         <text x="934" y="379" text-anchor="middle" class="hint" style="font-size:16px">依当前证据</text>
         <text x="934" y="400" text-anchor="middle" class="hint" style="font-size:16px">选下一步行动</text>
 
-        <!-- Right tool execution node (authorized read-only tool set) -->
+        <!-- Right tool execution node (authorized read-only tool set, kept crisp) -->
         <rect x="1072" y="316" width="132" height="90" rx="9"
               :fill="step === 2 ? '#FFFFFF' : '#F8FAFC'"
               :stroke="step === 2 ? 'var(--blue)' : '#66758A'" stroke-width="1.6"/>
@@ -140,21 +143,23 @@ const conclusions = [
         <text x="1138" y="374" text-anchor="middle" class="hint" style="font-size:15.5px">查其他 6 人间</text>
         <text x="1138" y="396" text-anchor="middle" class="source" style="font-size:15px">仅限只读权限</text>
 
-        <!-- Upper loop arrow: Decision -> Tool (Action, solid) -->
-        <FlowArrow :points="[[1012, 340], [1065, 340]]"
-                   :color="step === 2 ? 'var(--blue)' : 'var(--line)'" :weight="step === 2 ? 3.5 : 2.5"/>
-        <text x="1039" y="326" text-anchor="middle" style="font-size:17px"
+        <!-- Subtle opposing curved hand-drawn feedback loop: LLM <-> Authorized Tool (solid call / dashed feedback) -->
+        <g fill="none" :stroke="step === 2 ? 'var(--blue)' : 'var(--line)'" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M1012 341.5Q1039 331.5 1065 341" :stroke-width="step === 2 ? 3 : 2.3"/>
+          <path d="M1054.5 333.5C1058.2 336.8 1061.8 339.2 1065.5 341C1061.6 342.4 1057.8 344.8 1054 347.5" :stroke-width="step === 2 ? 3 : 2.3"/>
+          <path d="M1066 384.5Q1039 394.5 1013 385" stroke-dasharray="6 6" :stroke-width="step === 2 ? 3 : 2.3"/>
+          <path d="M1023.5 378.5C1019.8 381.4 1016.2 383.5 1012.5 385C1016.4 387.2 1020 389.8 1023.8 392.8" :stroke-width="step === 2 ? 3 : 2.3"/>
+        </g>
+        <text x="1039" y="324" text-anchor="middle" style="font-size:17px"
               :class="step === 2 ? 'accent heavy' : 'hint'">调用</text>
-
-        <!-- Lower loop arrow: Tool -> Decision (Observation/Feedback, dashed) -->
-        <FlowArrow :points="[[1066, 386], [1013, 386]]" dash="6 4"
-                   :color="step === 2 ? 'var(--blue)' : 'var(--line)'" :weight="step === 2 ? 3.5 : 2.5"/>
-        <text x="1039" y="412" text-anchor="middle" style="font-size:17px"
+        <text x="1039" y="415" text-anchor="middle" style="font-size:17px"
               :class="step === 2 ? 'accent heavy' : 'hint'">反馈</text>
 
-        <!-- Stop / Handoff exit downward from Decision -->
-        <FlowArrow :points="[[934, 414], [934, 454]]" kind="outline" :head="15" :weight="2.3"
-                   :color="step === 3 ? 'var(--blue)' : 'var(--line)'"/>
+        <!-- Softened vertical hand-drawn stop / handoff exit downward from Decision -->
+        <g fill="none" :stroke="step === 3 ? 'var(--blue)' : 'var(--line)'" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M934 414C933.2 428 934.6 441 934 454.5" :stroke-width="step === 3 ? 3.2 : 2.4"/>
+          <path d="M926.2 444.5C929.2 448.2 931.8 451.8 934 455.2C936.4 451.8 939 448.2 942 444.5" :stroke-width="step === 3 ? 3.2 : 2.4"/>
+        </g>
         <text x="956" y="440" style="font-size:16px" :class="step === 3 ? 'accent heavy' : 'hint'">满足停止 / 移交条件</text>
 
         <rect x="808" y="462" width="252" height="48" rx="9"

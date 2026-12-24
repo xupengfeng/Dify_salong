@@ -1,7 +1,6 @@
 <script setup>
 import DialogueAvatar from './DialogueAvatar.vue'
 import DialogueShot from './DialogueShot.vue'
-import FlowArrow from './FlowArrow.vue'
 import { useSlideContext } from '@slidev/client'
 
 const { $clicks: step } = useSlideContext()
@@ -24,7 +23,10 @@ const { $clicks: step } = useSlideContext()
       <!-- Anchor each number to the relevant paragraph. Leave a clear gap before both source images. -->
       <circle cx="479" cy="489" r="15" fill="#0033FF"/>
       <text x="479" y="495" text-anchor="middle" style="font-size:17px; fill:#FFF" class="heavy">1</text>
-      <FlowArrow :points="[[500, 489], [526, 489], [526, 309], [553, 309]]" color="var(--blue)" :weight="4" :head="16"/>
+      <path class="source-arrow" stroke="var(--blue)"
+            d="M501 489 C521 489.4 526 485 526 467
+               C526.8 423 524.7 372 526 332 C526.5 314 530 308 551.5 309
+               M539 301 Q545 306 551.5 309 Q545 312 539.5 317.5"/>
       <circle cx="479" cy="550" r="15" :fill="step ? '#11673E' : '#CBD5E1'"/>
       <text x="479" y="556" text-anchor="middle" style="font-size:17px; fill:#FFF" class="heavy">2</text>
 
@@ -45,7 +47,8 @@ const { $clicks: step } = useSlideContext()
         <text x="562" y="578" class="hint">表一第 2 行只给出了申请入口。</text>
       </g>
       <g v-else>
-        <FlowArrow :points="[[500, 550], [553, 550]]" color="#11673E" :weight="4" :head="16"/>
+        <path class="source-arrow" stroke="#11673E"
+              d="M501 550 Q524 544 551.5 550 M540 541 Q545 546 551.5 550 Q545 552.5 538 557"/>
         <text x="562" y="482" class="heavy" style="font-size:22px">
           <tspan style="fill:#11673E">② 核对到期日</tspan>　片段 #5，第二节
         </text>
@@ -59,3 +62,12 @@ const { $clicks: step } = useSlideContext()
     </g>
   </svg>
 </template>
+
+<style scoped>
+.source-arrow {
+  fill: none;
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+</style>

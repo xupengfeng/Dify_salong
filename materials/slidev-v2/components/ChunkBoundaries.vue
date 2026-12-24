@@ -1,5 +1,6 @@
 <script setup>
 import FlowArrow from './FlowArrow.vue'
+import SketchBracket from './SketchBracket.vue'
 import { useSlideContext } from '@slidev/client'
 import { rules } from '../data/loanRules'
 
@@ -23,18 +24,19 @@ const rowY = rowNum => 232 + (rowNum - 1) * 49
 
       <!-- Left dynamic chunk / overlap / trace bracket (x=64..158) -->
       <g v-if="step === 0">
-        <path d="M156 333H144V377H156" stroke="var(--blue)" stroke-width="3" fill="none"/>
+        <SketchBracket :x="156" :top="333" :bottom="377"/>
         <rect x="64" y="339" width="74" height="32" rx="6" fill="var(--tint)" stroke="var(--blue)" stroke-width="1.3"/>
         <text x="101" y="361" text-anchor="middle" class="accent heavy" style="font-size:16px">孤立段</text>
       </g>
       <g v-else-if="step === 1">
-        <path d="M156 284H144V377H156" stroke="var(--blue)" stroke-width="2.8" stroke-dasharray="6 4" fill="none"/>
+        <!-- Nine dashes and eight gaps keep both tips and the midpoint inked. -->
+        <SketchBracket :x="156" :top="284" :bottom="377" stroke-width="2.8" pathLength="102" stroke-dasharray="6 6"/>
         <rect x="64" y="294" width="76" height="68" rx="6" fill="var(--tint)" stroke="var(--blue)" stroke-width="1.3"/>
         <text x="102" y="321" text-anchor="middle" class="accent heavy" style="font-size:16px">重叠</text>
         <text x="102" y="347" text-anchor="middle" class="accent" style="font-size:16px">一行</text>
       </g>
       <g v-else-if="step === 2">
-        <path d="M156 235H144V377H156" stroke="var(--blue)" stroke-width="3" fill="none"/>
+        <SketchBracket :x="156" :top="235" :bottom="377"/>
         <rect x="64" y="282" width="76" height="48" rx="6" fill="var(--tint)" stroke="var(--blue)" stroke-width="1.3"/>
         <text x="102" y="303" text-anchor="middle" class="accent heavy" style="font-size:15.5px">跨两行</text>
         <text x="102" y="323" text-anchor="middle" class="accent" style="font-size:15px">才闭合</text>

@@ -19,8 +19,13 @@ const { $clicks: step } = useSlideContext()
     </section>
 
     <svg class="role-group" viewBox="0 0 46 490" aria-hidden="true">
-      <path d="M42 64H25Q16 64 16 73V417Q16 426 25 426H42 M16 185H42 M16 305H42 M0 245H16"
-            stroke="var(--line)" stroke-width="2" fill="none"/>
+      <g fill="none" stroke="var(--line)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M42 64 C22 63.5 17 70 17 91
+                 C17 127 17.8 154 17 185 C16.6 216 18 239 2 245
+                 C18 251 17.5 276 17 305 C16.5 342 17.4 371 17 400
+                 C16.8 420 24 426.5 42 426"/>
+        <path d="M17 185 Q29 183.5 42 185 M17 305 Q28 306.5 42 305"/>
+      </g>
       <circle v-for="y in [64, 185, 305, 426]" :key="y" cx="42" :cy="y" r="4" fill="var(--blue)"/>
     </svg>
     <dl class="role-list">

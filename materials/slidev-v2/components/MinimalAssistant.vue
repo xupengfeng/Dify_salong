@@ -79,7 +79,8 @@ const candidates = [
       <text x="608" y="359" class="heavy" style="font-size:22px">回答引用的原文　<tspan class="accent">片段 #3 对应表一第 2 行</tspan></text>
       <DialogueShot file="p29-run.jpg" x="106" y="376" :width="410" :crop="[0, 275, 371, 277]"
                     :assistant-y="294" alt="助手的回答与本次引用入口"/>
-      <FlowArrow :points="[[528, 477], [596, 477]]" kind="outline" color="var(--blue)" :head="23" :weight="2.8"/>
+      <path d="M527 479 Q562 471.5 595 477 M582.5 468.5 Q589 473.5 595.5 477 Q589 480.5 582 486"
+            fill="none" stroke="var(--blue)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
       <svg x="608" y="376" width="503" height="202" viewBox="0 0 351 141" overflow="hidden">
         <image href="/practicum/p29-clause.jpg" width="351" height="141"/>
       </svg>

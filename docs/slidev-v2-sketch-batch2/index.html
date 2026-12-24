@@ -1,0 +1,266 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dify 技术沙龙 · 第二批手绘风格对照</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#141923;--blue:#03f;--muted:#526178;--line:#d4dce8;font:15px/1.5 "Segoe UI","Microsoft YaHei",sans-serif;color:var(--ink);background:#f5f7fb}
+body,h1,figure,p{margin:0}
+header{background:white;border-bottom:1px solid var(--line)}
+header>div,main{width:min(96%,1850px);margin:auto}
+header>div,nav,.controls,.line,footer,.blend,.switch{display:flex;align-items:center;gap:12px}
+header>div,.line,footer{justify-content:space-between}
+header>div{min-height:66px;flex-wrap:wrap;padding:10px 0}
+.brand{font-weight:650;font-size:17px}
+.brand span{color:var(--blue);padding-right:14px;border-right:1px solid var(--line);margin-right:14px}
+button,a{color:var(--muted);font:inherit;text-decoration:none;cursor:pointer}
+button{border:0;background:none;padding:6px 13px;border-radius:6px;font-weight:600}
+nav a{padding:6px 12px;font-weight:650;border-radius:6px}
+button:hover:not(:disabled),nav a:hover,a:hover{color:var(--blue)}
+nav a[aria-current],.switch button[aria-pressed=true]{background:#eaf0ff;color:var(--blue)}
+:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+button:disabled{cursor:default;color:#a9b3c4}
+.line{margin:26px 0 18px;gap:18px;flex-wrap:wrap}
+h1{font-size:clamp(21px,1.65vw,31px);line-height:1.4}
+h1 span{color:var(--blue);margin-right:12px;font-variant-numeric:tabular-nums}
+.switch{border-radius:9px;padding:3px;gap:0;background:white;border:1px solid var(--line)}
+.caption{margin:7px 0 0;color:var(--muted);font-size:15px}
+.frame{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:start}
+figcaption{display:flex;gap:12px;align-items:center;font-weight:650;margin-bottom:9px}
+figcaption small{color:var(--muted);font:14px Consolas,monospace}
+figcaption:before{content:"";height:16px;width:3px;background:#93a2b7}
+figure+figure figcaption{color:var(--blue)}
+figure+figure figcaption:before{background:var(--blue)}
+.crop{position:relative;overflow:hidden;outline:1px solid var(--line);background:white;aspect-ratio:var(--ar)}
+.crop img{position:absolute;display:block;max-width:none;width:var(--width);top:var(--top);left:var(--left)}
+.crop img.new{left:var(--right)}
+.overlay .frame{grid-template-columns:1fr;max-width:min(1100px,116vh);margin:auto}
+.overlay figure+figure,.overlay figcaption,body:not(.overlay) .blend,body:not(.overlay) .crop img+img{display:none}
+.blend{max-width:560px;margin:14px auto 0;color:var(--muted);gap:10px}
+.blend input{width:100%;flex:1;accent-color:var(--blue);min-width:80px;cursor:ew-resize}
+.blend button:last-child{color:var(--blue)}
+footer{margin:22px auto;flex-wrap:wrap}
+.steps{display:flex;gap:8px;align-items:center}
+.steps button{font-size:14px;background:white;border:1px solid var(--line)}
+.steps button[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:white}
+.pager{display:flex;align-items:center;gap:8px;font-variant-numeric:tabular-nums}
+.pager span{font-family:Consolas,monospace;color:var(--muted)}
+footer>a{font-size:14px;border-bottom:1px solid var(--line)}
+@media(max-width:850px){
+  header>div,main{width:93%}
+  header>div,.line{gap:10px}
+  .line{margin:16px 0}
+  .frame{grid-template-columns:1fr}
+  nav{gap:2px;flex-wrap:wrap}
+  nav a,button{padding:5px 9px}
+  .steps{gap:4px}
+  .caption{font-size:14px}
+  footer{margin-top:16px}
+}
+</style>
+</head>
+<body>
+<header><div>
+  <div class="brand"><span>Dify 技术沙龙</span>第二批手绘对照</div>
+  <nav aria-label="跳转到课件页"></nav>
+</div></header>
+<main>
+  <div class="line">
+    <div aria-live="polite"><h1><span id="page"></span><b></b></h1><p class="caption"></p></div>
+    <div class="controls">
+      <div class="switch" role="group" aria-label="取景范围">
+        <button id="full" aria-pressed="true">整页</button><button id="detail" aria-pressed="false">局部放大</button>
+      </div>
+      <div class="switch" role="group" aria-label="对照模式">
+        <button id="pair" aria-pressed="true">并排</button><button id="fade" aria-pressed="false">叠化</button>
+      </div>
+    </div>
+  </div>
+  <div class="frame">
+    <figure><figcaption>原版 <small>ec439cf</small></figcaption><div class="crop"><img alt="原版"><img class="new" id="layer" alt="优化版叠层"></div></figure>
+    <figure><figcaption>手绘优化版</figcaption><div class="crop"><img class="new" alt="手绘优化版"></div></figure>
+  </div>
+  <div class="blend">
+    <button id="before">原版</button><input aria-label="优化版不透明度" type="range" value="100" min="0" max="100"><button id="after">优化版</button>
+  </div>
+  <footer>
+    <div class="steps" role="group" aria-label="页内步骤"></div>
+    <a id="original" target="_blank" rel="noopener">查看并排原图 ↗</a>
+    <div class="pager"><button id="prev" title="方向键 ←">← 上一态</button><span></span><button id="next" title="方向键 →">下一态 →</button></div>
+  </footer>
+  <noscript>请启用 JavaScript，或打开同目录的 README.md 查看全部 18 张并排对照图。</noscript>
+</main>
+<script>
+const slides = [
+  {
+    "page": "P03",
+    "title": "Dify 的平台定位与工程分工",
+    "focus": [
+      160,
+      193,
+      736,
+      414
+    ],
+    "notes": [
+      "分支线沿四个蓝点展开，中央弧线指向左侧的编排流程。",
+      "左侧切换到 Dify 应用平台，右侧四类角色与连线端点保持原位。"
+    ]
+  },
+  {
+    "page": "P09",
+    "title": "Prompt 任务规则与输出约束",
+    "focus": [
+      474,
+      330,
+      384,
+      216
+    ],
+    "notes": [
+      "首屏保留完整指令，不提前标注规则。两版画面一致。",
+      "右括号指向“只讨论、尚未决定的事项不列入待办”。",
+      "右括号向上移，定位截止时间缺失时的填写规则。"
+    ]
+  },
+  {
+    "page": "P11",
+    "title": "向量化、重排与生成各做什么",
+    "focus": [
+      814,
+      299,
+      448,
+      252
+    ],
+    "notes": [
+      "右侧回复气泡采用浅蓝单线，尾尖朝向助手头像。",
+      "三列显示模型名称，气泡与两行答复保持原位。",
+      "强调“没人预约”和适用条款，气泡描边保持原有层级。"
+    ]
+  },
+  {
+    "page": "P13",
+    "title": "Chatflow 会话状态与历史信息",
+    "focus": [
+      112,
+      128,
+      864,
+      234
+    ],
+    "notes": [
+      "只显示本轮追问，暖色气泡与读者头像对应。",
+      "下方列出已知和未知条件，追问气泡保持原位。",
+      "恢复首轮发言，长短气泡的左缘和尾尖分别对齐。",
+      "首轮和本轮的预约状态加重，表中保留原有更新箭头。"
+    ]
+  },
+  {
+    "page": "P15",
+    "title": "文档治理、指代补全与分段机制",
+    "focus": [
+      22,
+      181,
+      416,
+      234
+    ],
+    "notes": [
+      "左括号只标出原表第 3 行，保留“同上”的指代问题。",
+      "虚线括号覆盖第 2、3 行，表示向上重叠一行。",
+      "实线括号延伸到第 1 行，将“同上”追溯到“普通图书”。",
+      "收起括号，改看清洗后的片段甲和乙。两版画面一致。"
+    ]
+  },
+  {
+    "page": "P33",
+    "title": "跨段多依据回答与原文核验",
+    "focus": [
+      256,
+      234,
+      688,
+      387
+    ],
+    "notes": [
+      "蓝色折返箭头从编号 ① 指向片段 #3，保留第二问。",
+      "绿色短箭头从编号 ② 指向片段 #5，两支箭头都停在截图外。"
+    ]
+  }
+]
+const $ = s => document.querySelector(s)
+const frames = slides.flatMap(slide => slide.notes.map((note, step) =>
+  ({...slide, step, note, id:slide.page.toLowerCase()+'-step'+step})))
+let index = 0
+let detail = false
+function crop(){
+  const [x,y,w,h] = detail ? frames[index].focus : [0,0,1280,720]
+  // Each lossless comparison plate holds two 1280 × 720 frames, starting at (16,64) and (1312,64).
+  const style = $('.frame').style
+  style.setProperty('--ar', w+' / '+h)
+  style.setProperty('--width',2608/w*100+'%')
+  style.setProperty('--top',-(64+y)/h*100+'%')
+  style.setProperty('--left',-(16+x)/w*100+'%')
+  style.setProperty('--right',-(1312+x)/w*100+'%')
+}
+function show(){
+  index = Math.max(0,frames.findIndex(f => '#'+f.id === location.hash))
+  const f = frames[index]
+  $('#page').textContent = f.page
+  $('h1 b').textContent = f.title
+  $('.caption').textContent = f.note
+  const src = 'pairs/'+f.id+'.png'
+  for(const img of document.images) img.src = src
+  $('#original').href = src
+  for(const a of document.querySelectorAll('nav a')){
+    if(a.textContent===f.page)a.setAttribute('aria-current','page')
+    else a.removeAttribute('aria-current')
+  }
+  const samePage = $('.steps').dataset.page === f.page
+  if(!samePage){
+    $('.steps').dataset.page = f.page
+    $('.steps').replaceChildren(...f.notes.map((_,i)=>{
+      const button = document.createElement('button')
+      button.textContent = 'Step '+i
+      button.onclick = () => location.hash = f.page.toLowerCase()+'-step'+i
+      return button
+    }))
+  }
+  Array.from($('.steps').children).forEach((b,i)=>b.setAttribute('aria-pressed',i===f.step))
+  $('#prev').disabled = index === 0
+  $('#next').disabled = index === frames.length-1
+  $('.pager span').textContent = String(index+1).padStart(2,'0')+' / '+frames.length
+  crop()
+}
+function jump(offset){
+  const f=frames[index+offset]
+  if (f) location.hash=f.id
+}
+for(const {page} of slides){
+  const a=document.createElement('a')
+  a.href='#'+page.toLowerCase()+'-step0'
+  a.textContent=page
+  $('nav').append(a)
+}
+function toggle(first,second,onChange){
+  for(const id of [first,second]) $(id).onclick=()=>{
+    $(first).setAttribute('aria-pressed',id===first)
+    $(second).setAttribute('aria-pressed',id===second)
+    onChange(id===second)
+  }
+}
+toggle('#full','#detail',v=>{detail=v;crop()})
+toggle('#pair','#fade',v=>document.body.classList.toggle('overlay',v))
+function blend(value){$('input').value=value;$('#layer').style.opacity=Number(value)/100}
+$('input').oninput = e=>blend(e.target.value)
+$('#before').onclick = ()=>blend(0)
+$('#after').onclick = ()=>blend(100)
+$('#prev').onclick = ()=>jump(-1)
+$('#next').onclick = ()=>jump(1)
+document.addEventListener('keydown',e=>{
+  if(e.target.tagName==='INPUT'||e.altKey||e.metaKey||e.ctrlKey)return
+  if(e.key==='ArrowRight')jump(1)
+  if(e.key==='ArrowLeft')jump(-1)
+})
+window.addEventListener('hashchange',show)
+show()
+</script>
+</body>
+</html>

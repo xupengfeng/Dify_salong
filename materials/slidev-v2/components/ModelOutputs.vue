@@ -1,5 +1,6 @@
 <script setup>
 import DialogueAvatar from './DialogueAvatar.vue'
+import SketchBubble from './SketchBubble.vue'
 import { useSlideContext } from '@slidev/client'
 
 const { $clicks: step } = useSlideContext()
@@ -46,8 +47,8 @@ const sample = [0.3, -0.2, 0.5]
 
     <g transform="translate(846 100)">
       <DialogueAvatar speaker="assistant" x="-3" y="281" :size="52"/>
-      <path d="M82 256H354Q370 256 370 272V388Q370 404 354 404H82Q66 404 66 388V318L54 307L66 296V272Q66 256 82 256Z"
-            fill="var(--tint)" stroke="#B7C9F4" stroke-width="1.6" stroke-linejoin="round"/>
+      <SketchBubble transform="translate(66 256)" :width="304" :height="148" :tail-y="51" :tail-length="12"
+                    fill="var(--tint)" stroke="#93ADE5"/>
       <text x="84" y="316" style="font-size: 28px">在“我的借阅”中</text>
       <text x="84" y="362" style="font-size: 28px">选择“申请续借”。</text>
       <text x="0" y="452" class="hint">{{ step ? '依据指令和上下文组织答复' : '依据条款组织的答复' }}</text>

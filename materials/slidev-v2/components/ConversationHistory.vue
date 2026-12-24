@@ -1,6 +1,7 @@
 <script setup>
 import DialogueAvatar from './DialogueAvatar.vue'
 import FlowArrow from './FlowArrow.vue'
+import SketchBubble from './SketchBubble.vue'
 import { useSlideContext } from '@slidev/client'
 
 const { $clicks: step } = useSlideContext()
@@ -28,16 +29,14 @@ const mechanisms = [
       <circle cx="83" cy="200" r="8" fill="var(--paper)" stroke="var(--line)" stroke-width="3"/>
       <text x="114" y="208" class="hint">首轮</text>
       <DialogueAvatar speaker="user" x="191" y="174" :size="48"/>
-      <path d="M268 167H902Q916 167 916 181V215Q916 229 902 229H268Q254 229 254 215V206L245 198L254 190V181Q254 167 268 167Z"
-            fill="#FFF5EB" stroke="#F0D5BD" stroke-width="1.5" stroke-linejoin="round"/>
+      <SketchBubble transform="translate(254 167)" :width="662" :height="62" fill="#FFF5EB" stroke="#DDAE83"/>
       <text x="271" y="208" style="font-size: 27px">普通图书还没到期，也<tspan :class="{ heavy: step >= 3 }">没人预约</tspan>，我在哪里续借？</text>
     </g>
     <circle cx="83" cy="276" r="13" fill="var(--tint)" stroke="var(--blue)" stroke-width="2"/>
     <circle cx="83" cy="276" r="6" fill="var(--blue)"/>
     <text x="114" y="284" class="hint">本轮</text>
     <DialogueAvatar speaker="user" x="191" y="251" :size="48"/>
-    <path d="M268 243H516Q530 243 530 257V293Q530 307 516 307H268Q254 307 254 293V284L245 275L254 266V257Q254 243 268 243Z"
-          fill="#FFF5EB" stroke="#F0D5BD" stroke-width="1.5" stroke-linejoin="round"/>
+    <SketchBubble transform="translate(254 243)" :width="276" :height="64" fill="#FFF5EB" stroke="#DDAE83"/>
     <text x="271" y="288" style="font-size: 36px" class="heavy">那<tspan :class="{ accent: step >= 3 }">被预约</tspan>了呢？</text>
 
     <g v-if="step === 0">

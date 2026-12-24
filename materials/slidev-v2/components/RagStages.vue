@@ -37,9 +37,12 @@ const approaches = [
 
       <!-- Step 1: L1 Source Document -->
       <path d="M236 216V332 M892 216V332" class="fine"/>
-      <g stroke="#485568" stroke-width="2" fill="none" stroke-linejoin="round">
-        <path d="M316 216H352L368 232V274H316Z M352 216V232H368"/>
-        <path d="M326 242H358 M326 253H358 M326 264H346" stroke-width="1.6"/>
+      <g stroke="var(--muted)" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M316 216.4Q333 215.3 352 216Q360.7 223.5 368 232Q367.3 252 368.2 273.9
+                 C351 275 334 273.1 316 274Q316.9 242 316 216.4Z" fill="white"/>
+        <path d="M352 216Q351.6 224.3 352 232Q360.4 231.5 368 232" fill="#E6EEFC"/>
+        <path d="M352 237l3 -3 M358 237l3 -3 M364 236l2 -2" stroke-width="1.3" stroke-opacity="0.5"/>
+        <path d="M326 242.5Q341 241.3 358 242 M326 253Q341 253.7 357 252.7 M326 264Q336 263.3 346 264" stroke-width="1.7"/>
       </g>
       <text x="341" y="301" text-anchor="middle" class="heavy" style="font-size:19.5px">L1 借阅指南</text>
       <text x="341" y="323" text-anchor="middle" class="hint" style="font-size:16px">原始规则文档</text>
@@ -49,9 +52,11 @@ const approaches = [
                  :color="step === 0 ? 'var(--blue)' : 'var(--line)'"/>
 
       <!-- Step 2: Clean & Chunk -->
-      <g v-for="i in 3" :key="i" :transform="`translate(510 ${198 + i * 20})`">
-        <rect width="80" height="15" rx="2" :fill="i === 2 ? '#DCE6FF' : '#FFFFFF'" stroke="var(--line)" stroke-width="1.5"/>
-        <path d="M8 7.5H16 M22 7.5H70" stroke="var(--line)" stroke-width="1.6"/>
+      <g v-for="(x, i) in [508, 513, 509]" :key="i" :transform="`translate(${x} ${218 + i * 20})`"
+         stroke="var(--line)" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M3 0Q39 -1 77 0Q80 0 80 3L79.8 12Q80 15 77 15Q39 14.2 3 15.3Q0 15 0 12L0.2 3Q0 0 3 0Z"
+              :fill="i === 1 ? '#DCE6FF' : 'white'" stroke-width="1.8"/>
+        <path d="M8 7.6l4 -4 M13 11.2l6 -6 M26 7.6Q48 6.8 71 7.7" stroke-width="1.6" fill="none"/>
       </g>
       <text x="550" y="301" text-anchor="middle" class="heavy" style="font-size:19.5px">清洗与分段</text>
       <text x="550" y="323" text-anchor="middle" class="hint" style="font-size:16px">独立片段＋保留出处</text>
@@ -61,9 +66,16 @@ const approaches = [
                  :color="step === 0 ? 'var(--blue)' : 'var(--line)'"/>
 
       <!-- Step 3: External Index Container (reusing G1 p39-rag.png anchor) -->
-      <g :stroke="step === 1 ? 'var(--blue)' : 'var(--line)'" :stroke-width="step === 1 ? 2.2 : 1.6">
-        <path d="M676 222V322C676 340 880 340 880 322V222Z" :fill="step === 1 ? 'var(--tint)' : 'white'"/>
-        <ellipse cx="778" cy="222" rx="102" ry="12" :fill="step === 1 ? '#D9E4FF' : '#ECF0F6'"/>
+      <g :stroke="step === 1 ? 'var(--blue)' : 'var(--line)'" :stroke-width="step === 1 ? 2.2 : 1.8" stroke-linecap="round">
+        <path d="M676 222C676.8 255 675.2 289 676 322C676 340 880 340 880 322Q881 272 880 222"
+              :fill="step === 1 ? 'var(--tint)' : 'white'"/>
+        <path d="M676 222C676 215 722 209.4 778 210C834 210.5 880 214.8 880 222
+                 C880 228.3 834 234.5 778 234C722 233.6 676 229.2 676 222Z"
+              :fill="step === 1 ? '#D9E4FF' : '#ECF0F6'"/>
+        <path d="M689 225l6 -6 M700 227l11 -11 M711 228l14 -14 M723 229l15 -15 M735 230l17 -17
+                 M747 231l18 -18 M759 231l18 -18 M771 231l18 -18 M783 231l18 -18 M795 231l18 -18
+                 M807 231l17 -17 M819 230l15 -15 M831 229l13 -13 M843 228l10 -10 M855 226l7 -7"
+              stroke-width="1.5" stroke-opacity="0.30" fill="none"/>
       </g>
       <image href="/art/p39-rag.png" x="690" y="239" width="48" height="39" preserveAspectRatio="xMidYMid meet"/>
       <text x="744" y="266" class="heavy" :class="{ accent: step === 1 }" style="font-size:20px">外部索引库</text>

@@ -149,9 +149,19 @@ const loopActivities = [
     <!-- ==================== TIER 3 (STEP 1): ENGINEERING FEEDBACK CLOSED LOOP ==================== -->
     <g v-else>
       <!-- One return path branches back to scope and orchestration. The activities below are peers. -->
-      <FlowArrow :points="[[1198, 320], [1198, 532], [80, 532], [80, 321]]"
-                 color="var(--blue)" :head="14" :weight="3.5"/>
-      <FlowArrow :points="[[80, 346], [455, 346], [455, 325]]" color="var(--blue)" :head="12" :weight="3"/>
+      <g fill="none" stroke="var(--blue)" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M1198 321 C1199 374 1201 439 1198 492
+                 C1196 521 1184 531 1149 532
+                 C873 539 396 538 127 532
+                 C92 531 81 520 80 492
+                 C78 448 80 398 80 346 Q79.8 334 80 323
+                 M70.5 338 Q76 331 80 323 Q84 331 90 337"
+              stroke-width="3.5"/>
+        <path d="M80 346 C177 343.5 319 348 430 346
+                 Q455 346 455 327
+                 M446.5 338 Q452 332 455 327 Q458 333 463 339"
+              stroke-width="3"/>
+      </g>
       <circle cx="80" cy="346" r="4.5" fill="var(--blue)"/>
       <text x="93" y="371" class="accent heavy" style="font-size:17px">修正方案</text>
       <g v-for="s in loopActivities" :key="s.badge">

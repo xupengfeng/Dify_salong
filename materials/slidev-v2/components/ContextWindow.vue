@@ -37,8 +37,12 @@ const { $clicks: step } = useSlideContext()
       <text x="82" y="538" class="heavy" style="font-size:19.5px">先确认资料进入了本轮消息，</text>
       <text x="82" y="568" class="hint" style="font-size:19px">再核对回答是否用对了资料。</text>
 
-      <!-- Right outer container: Concept 1 — Context Window (Capacity Boundary) -->
-      <rect x="498" y="200" width="718" height="384" rx="12" fill="#FFFFFF" stroke="#66758A" stroke-width="2.2"/>
+      <!-- Right outer container: Concept 1 — Context Window (single-line subtle pen frame matching P04) -->
+      <path d="M510 200.2 C740 199.1 974 201.0 1204 200.1 Q1215.8 200.2 1216 212
+               C1216.9 332 1215.1 452 1216 572 Q1215.8 583.8 1204 584
+               C974 584.9 740 583.1 510 584 Q498.2 583.8 498 572
+               C497.1 452 498.8 332 498 212 Q498.2 200.2 510 200.2 Z"
+            fill="#FFFFFF" stroke="#66758A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
       <text x="518" y="233" class="heavy" style="font-size:22.5px">Context Window（上下文窗口）</text>
 
       <!-- Right inner tray: Concept 2 — Actual Context (Assembled Messages) -->
@@ -80,8 +84,10 @@ const { $clicks: step } = useSlideContext()
       </text>
 
       <!-- Explicit reference arrow from Dify Context -> system message embedded slot -->
-      <path d="M498 310V336 M518 306V340" stroke="white" stroke-width="5"/>
-      <FlowArrow :points="[[427, 323], [528, 323]]" kind="outline" color="var(--blue)" :head="16" :weight="2.4"/>
+      <path d="M498 310V336 M518 306V340" stroke="white" stroke-width="6"/>
+      <path d="M426 325 C460 318.5 495 318.5 527 323
+               M514 314.5 Q520.5 319.5 527.5 323 Q520.5 326.5 513.5 332"
+            fill="none" stroke="var(--blue)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
     </g>
 
     <!-- ==================== STEPS 1–3: LEFT RESOURCE POOL -> RIGHT CAPACITY CONTAINER ==================== -->
@@ -98,8 +104,12 @@ const { $clicks: step } = useSlideContext()
         {{ step < 3 ? '可用的会议记录' : '借阅助手的节点配置' }}
       </text>
 
-      <!-- Shared Right Context Window Capacity Container -->
-      <rect x="520" y="204" width="696" height="382" rx="12" fill="#FFFFFF" stroke="#66758A" stroke-width="2.2"/>
+      <!-- Shared Right Context Window Capacity Container (single-line subtle pen frame matching P04) -->
+      <path d="M532 204.2 C754 203.2 982 205.0 1204 204.1 Q1215.8 204.2 1216 216
+               C1216.9 335 1215.1 455 1216 574 Q1215.8 585.8 1204 586
+               C982 586.9 754 585.1 532 586 Q520.2 585.8 520 574
+               C519.1 455 520.8 335 520 216 Q520.2 204.2 532 204.2 Z"
+            fill="#FFFFFF" stroke="#66758A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
       <text x="542" y="236" class="heavy" style="font-size:19.5px">
         Context Window（上下文窗口）
       </text>
@@ -208,7 +218,9 @@ const { $clicks: step } = useSlideContext()
 
         <!-- Connecting arrows rendered ABOVE right blocks so arrowheads remain 100% crisp and visible -->
         <path d="M520 326V352 M542 322V356 M520 409V431" stroke="white" stroke-width="6"/>
-        <FlowArrow :points="[[435, 339], [552, 339]]" kind="outline" color="var(--blue)" :head="16" :weight="2.4"/>
+        <path d="M434 341 C474 334 514 334 551 339
+                 M538 330.5 Q544.5 335.5 551.5 339 Q544.5 342.5 537.5 348"
+              fill="none" stroke="var(--blue)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
         <FlowArrow :points="[[433, 495], [480, 495], [480, 420], [535, 420]]" :head="13"/>
       </g>
     </g>

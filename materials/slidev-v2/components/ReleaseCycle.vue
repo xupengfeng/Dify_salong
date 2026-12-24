@@ -1,5 +1,4 @@
 <script setup>
-import FlowArrow from './FlowArrow.vue'
 import { useSlideContext } from '@slidev/client'
 
 const { $clicks: step } = useSlideContext()
@@ -29,7 +28,13 @@ const milestones = [
     </g>
     <g v-if="step >= 2">
       <circle cx="1100" cy="350" r="5" fill="var(--blue)"/>
-      <FlowArrow :points="[[1100, 350], [1100, 415], [410, 415], [410, 346]]" color="var(--blue)" :head="17" :weight="4"/>
+      <!-- Return from the trace to the design stage, below the retest instruction. -->
+      <path d="M1100 350 C1101 396 1095 411 1044 415
+               C877 427 626 425 467 415
+               C419 412 407 399 410 348
+               M398 365 Q405 357 410 348 Q414 357 421 366"
+            fill="none" stroke="var(--blue)" stroke-width="3.6"
+            stroke-linecap="round" stroke-linejoin="round"/>
       <text x="755" y="397" text-anchor="middle" style="font-size: 24px" class="accent heavy">找出偏差，修改流程后用原题复测</text>
     </g>
     <g v-else-if="step === 1">

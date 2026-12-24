@@ -155,10 +155,13 @@ const stages = [
                 :class="st.active(step) ? 'accent heavy' : 'heavy'">{{ st.label }}</text>
         </g>
 
-        <!-- Autoregressive loopback: 解码选择 -> 已有前缀 -->
-        <FlowArrow :points="[[1125, 200], [1125, 228], [152, 228], [152, 202]]"
-                   :color="step === 3 ? 'var(--blue)' : 'var(--line)'"
-                   :weight="step === 3 ? 3 : 2" :dash="step === 3 ? null : '6 4'"/>
+        <!-- Autoregressive loopback: 解码选择 -> 已有前缀 (sweeping pen arc matching P07/P39) -->
+        <g fill="none" :stroke="step === 3 ? 'var(--blue)' : 'var(--line)'"
+           :stroke-width="step === 3 ? 3 : 2.1" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M1125 200 C1126 221 1118 228 1084 229 C810 234 468 234 192 229 C159 228 151 221 152 203"
+                :stroke-dasharray="step === 3 ? null : '7 6'"/>
+          <path d="M143.5 213.5 Q148.5 208 152 202.5 Q155.5 208 160.5 213.5"/>
+        </g>
       </g>
 
       <!-- 2. Live Tokenized Prefix Strip (stable across steps 2–4) -->
@@ -234,13 +237,13 @@ const stages = [
           <text x="630" y="381" class="heavy" style="font-size:22.5px">词表打分经正温度 Softmax 转为分布</text>
 
           <rect x="630" y="398" width="562" height="162" rx="8" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1.4"/>
-          <!-- Callout annotations (D03 p.22 style, pointed dead-center on z_i, tau, p_i) -->
+          <!-- Callout annotations (D03 p.22 style, subtle pen leader lines anchored dead-center on z_i, tau, p_i) -->
           <text x="864" y="424" text-anchor="middle" class="hint" style="font-size:17.5px">词表原始打分</text>
-          <path d="M864 431V440" stroke="var(--line)" stroke-width="1.8"/>
+          <path d="M862.5 429.5Q865.5 434.8 864 440" fill="none" stroke="var(--line)" stroke-width="1.8" stroke-linecap="round"/>
           <circle cx="864" cy="440" r="3.2" fill="var(--line)"/>
 
           <text x="1046" y="424" text-anchor="middle" class="accent heavy" style="font-size:17.5px">正温度参数</text>
-          <path d="M1046 431V459" stroke="var(--blue)" stroke-width="1.8"/>
+          <path d="M1044.5 429.5C1048 439 1047.5 449 1046 459" fill="none" stroke="var(--blue)" stroke-width="2" stroke-linecap="round"/>
           <circle cx="1046" cy="459" r="3.2" fill="var(--blue)"/>
 
           <g class="tok-math">
@@ -252,7 +255,7 @@ const stages = [
           </g>
 
           <text x="677" y="548" text-anchor="middle" class="accent heavy" style="font-size:17.5px">候选概率</text>
-          <path d="M669 525V507" stroke="var(--blue)" stroke-width="1.8"/>
+          <path d="M673.5 526Q668 517 669 507" fill="none" stroke="var(--blue)" stroke-width="2" stroke-linecap="round"/>
           <circle cx="669" cy="507" r="3.2" fill="var(--blue)"/>
 
           <text x="630" y="592" style="font-size:20.5px">温度 τ 调节分布的陡峭程度。解码时，采样和截断</text>
@@ -265,7 +268,7 @@ const stages = [
 
           <rect x="630" y="398" width="562" height="150" rx="8" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1.4"/>
           <text x="928" y="424" text-anchor="middle" class="accent heavy" style="font-size:17.5px">第 t 步待选 Token</text>
-          <path d="M928 431V451" stroke="var(--blue)" stroke-width="1.8"/>
+          <path d="M926.5 429.5Q930.5 440 928 451" fill="none" stroke="var(--blue)" stroke-width="2" stroke-linecap="round"/>
           <circle cx="928" cy="451" r="3.2" fill="var(--blue)"/>
 
           <g class="tok-math">
@@ -277,7 +280,7 @@ const stages = [
           </g>
 
           <text x="987" y="537" text-anchor="middle" class="hint" style="font-size:17.5px">已更新的前缀序列</text>
-          <path d="M978 514V502" stroke="var(--line)" stroke-width="1.8"/>
+          <path d="M983 516Q977.5 509 978 502" fill="none" stroke="var(--line)" stroke-width="1.8" stroke-linecap="round"/>
           <circle cx="978" cy="502" r="3.2" fill="var(--line)"/>
 
           <rect x="630" y="560" width="562" height="36" rx="6" fill="var(--tint)"/>
